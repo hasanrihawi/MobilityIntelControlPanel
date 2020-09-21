@@ -1,0 +1,22 @@
+<td>
+    <span class="item-title text-color h-1x bold">{{ value.name }}</span>
+    <div class="item-except text-sm h-1x">
+        <span class="brand_color"> {{ value.brand }}</span> /
+        <span class="category_color">{{ value.category }}</span>
+    </div>
+</td>
+<td>
+    <span *ngIf="value.isActive" class="text-success"> Activated</span>
+    <span *ngIf="!value.isActive" class="text-danger"> Not Active</span>
+</td>
+<td style="max-width: 40px;">
+    <div class="row row-sm">
+        <div class="col-12 center">
+            <a style="color: #ed5fd6; font-size: 10px;" class="bold text-sm">
+                <div class="row row-sm">
+                    <div  [routerLink]="['/ProductSpecification',{ id: value.referenceId} ]"  class="col-12 text-center">View</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</td>

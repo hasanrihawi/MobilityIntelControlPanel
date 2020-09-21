@@ -1,0 +1,73 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
+
+import { CoreModule } from '@core';
+import { SharedModule } from '@shared';
+import { NgsRevealModule } from 'ngx-scrollreveal';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { FormsModule } from '@angular/forms';
+import { SlickCarouselModule } from 'ngx-slick-carousel';
+import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { DataTablesModule } from 'angular-datatables';
+import { NgApexchartsModule } from 'ng-apexcharts';
+import { AddProductResourcesComponent } from './product-resources/add-product-resources/add-product-resources.component';
+import { MainRoutingModule } from './main-routing.module';
+import {SelectModule} from 'ng-select';
+import { DiscoverSpecificationResourcesComponent } from './product-resources/discover-specification-resources/discover-specification-resources.component';
+import { LinkActivityRowComponent } from './product-resources/discover-specification-resources/link-activity-row/link-activity-row.component';
+import { ProductDefinitionComponent } from './product-definition/product-definition.component';
+import { ProductDefinitionRowComponent } from './product-definition/product-definition-row/product-definition-row.component';
+import { ProductSpecificationComponent } from './product-specification/product-specification.component';
+import { ProductSpecRowComponent } from './product-specification/product-spec-row/product-spec-row.component';
+import { ManageProductResourcesComponent } from './product-resources/manage-product-resources/manage-product-resources.component';
+import { ReportedUrlsComponent } from './product-resources/manage-product-resources/reported-urls/reported-urls.component';
+import { NewProductComponent } from './product-definition/new-product/new-product.component';
+import { NewSpecificationComponent } from './product-specification/new-specification/new-specification.component';
+const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
+  suppressScrollX: true,
+};
+@NgModule({
+  imports: [
+    CommonModule,
+    TranslateModule,
+    CoreModule,
+    SharedModule,
+    NgsRevealModule,
+    MainRoutingModule,
+    NgbModule,
+    NgxSpinnerModule,
+    FormsModule,
+    SlickCarouselModule,
+    PerfectScrollbarModule,
+    DataTablesModule,
+    NgApexchartsModule,
+    NgxSkeletonLoaderModule,
+    SelectModule
+  ],
+  declarations: [
+    AddProductResourcesComponent,
+    DiscoverSpecificationResourcesComponent,
+    LinkActivityRowComponent,
+    ProductDefinitionComponent,
+    ProductDefinitionRowComponent,
+    ProductSpecificationComponent,
+    ProductSpecRowComponent,
+    ManageProductResourcesComponent,
+    ReportedUrlsComponent,
+    NewProductComponent,
+    NewSpecificationComponent
+  ],
+  providers: [
+    {
+      provide: PERFECT_SCROLLBAR_CONFIG,
+      useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG,
+    },
+  ],
+})
+export class MainModule {}

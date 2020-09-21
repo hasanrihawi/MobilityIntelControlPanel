@@ -1,0 +1,105 @@
+<app-loader></app-loader>
+<div class="page-hero" id="page-hero">
+    <div class="padding d-flex" style="padding-top: 0px;">
+        <div class="page-title">
+            <h2 class="text-md text-highlight">Add Product Resources</h2>
+            <small class="text-muted">Adding new product links
+            </small>
+        </div>
+        <div class="flex"></div>
+    </div>
+</div>
+<div class="padding" style="padding-top: 0px;">
+    <div class="row">
+        <div class="col-12">
+            <div style="min-height: 550px; overflow: hidden; " [ngsReveal]="{ reset: false }" class="card pb-3">
+                <ngx-spinner [name]="'loader'" [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)"
+                    type="ball-grid-pulse" size="default">
+                    <p style="margin-top: 45px; color: white;"></p>
+                </ngx-spinner>
+                <form>
+                    <div [ngsReveal]="{ reset: false }" class="card">
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group col-sm-6">
+                                    <label>*Category</label>
+                                    <select [(ngModel)]="selectedCategory" name="Category" (change)="getProducts()"
+                                        class="form-control form-control-sm select2-hidden-accessible"
+                                        data-minimum-results-for-search="Infinity" aria-hidden="true">
+                                        <option *ngFor="let item of categories | async" [ngValue]="item.name">
+                                            {{item.name}}</option>
+                                    </select>
+                                    <!-- <input type="text" [ngClass]="{ 'is-invalid': submitted && b.businessName.errors }"
+                                        formControlName="businessName" class="form-control" id="businessName" /> -->
+                                    <!-- <div *ngIf="submitted && b.businessName.errors" class="invalid-feedback">
+                                        <div *ngIf="b.businessName.errors.required">Business Name is required</div>
+                                    </div> -->
+                                </div>
+                                <div class="form-group col-sm-6">
+                                    <label>*Brand</label>
+                                    <select [(ngModel)]="selectedBrand" name="Brand" (change)="getProducts()"
+                                        class="form-control form-control-sm select2-hidden-accessible"
+                                        data-minimum-results-for-search="Infinity" aria-hidden="true">
+                                        <option *ngFor="let item of brands | async" [ngValue]="item.name">{{item.name}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-lg-6 col-sm-12">
+                                    <label>*Product</label>
+                                    <ng-select  [(ngModel)]="selectedProduct" name="Product" [options]="productList"  (selected)="getSpec()" >
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-lg-12 col-sm-12">
+                                    <label>*Product Specification</label>
+                                  
+                                    <ng-select  [(ngModel)]="selectedSpec"  name="Specification" [options]="specList"  >
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-sm-6">
+                                    <label>*Resource Provider</label>
+                                    <select name="Provider" [(ngModel)]="selectedProvider"
+                                        class="form-control form-control-sm select2-hidden-accessible"
+                                        data-minimum-results-for-search="Infinity" aria-hidden="true">
+                                        <option *ngFor="let item of providers | async" [ngValue]="item.referenceId">
+                                            {{item.name}}
+                                    </select>
+                                    <!-- <input type="text" [ngClass]="{ 'is-invalid': submitted && b.businessName.errors }"
+                                        formControlName="businessName" class="form-control" id="businessName" /> -->
+                                    <!-- <div *ngIf="submitted && b.businessName.errors" class="invalid-feedback">
+                                        <div *ngIf="b.businessName.errors.required">Business Name is required</div>
+                                    </div> -->
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-sm-6">
+                                    <label>*URLs</label>
+                                    <textarea name="urls" (input)="checkText()" [(ngModel)]="urls"  placeholder="Product URL here" rows="5" cols="10"
+                                        class="form-control"></textarea>
+                                    <!-- <input type="text" [ngClass]="{ 'is-invalid': submitted && b.businessName.errors }"
+                                        formControlName="businessName" class="form-control" id="businessName" /> -->
+                                    <!-- <div *ngIf="submitted && b.businessName.errors" class="invalid-feedback">
+                                        <div *ngIf="b.businessName.errors.required">Business Name is required</div>
+                                    </div> -->
+                                </div>
+                            </div>
+                            <div class="form-row ">
+                                <div class="form-group col-sm-6 text-center">
+                                    <button [disabled]="!ableToSave" (click)="submit()" style="width: 50%; height: 30px;"
+                                        class="btn btn-raised btn-wave mb-2 w-xs purple">
+                                        Save & Add more
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
