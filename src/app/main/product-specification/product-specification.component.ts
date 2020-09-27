@@ -4,7 +4,7 @@ import { Subject } from 'rxjs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ProductResourcesService } from '../product-resources/product-resources.service';
 import { ISpecification } from '../models/specification.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 
 
@@ -15,33 +15,36 @@ import { NgxSpinnerService } from 'ngx-spinner';
 })
 export class ProductSpecificationComponent implements OnInit, OnDestroy {
 
-  constructor(private productResourcesService: ProductResourcesService, private modalService: NgbModal, private route: ActivatedRoute,
-    private spinner: NgxSpinnerService) { }
+  constructor(private productResourcesService: ProductResourcesService, private route: ActivatedRoute, private router: Router,
+    private spinner: NgxSpinnerService) {
+    this.productId = this.route.snapshot.paramMap.get('id');
+
+  }
   ngOnDestroy(): void {
     this.dtTrigger.unsubscribe();
   }
   dtOptions: DataTables.Settings = {};
   dtTrigger: Subject<void> = new Subject<void>();
-
+  productId: string;
   ngOnInit(): void {
-    
-    var productId = this.route.snapshot.paramMap.get('id');
-    if (!productId) {
+
+    this.productId = this.route.snapshot.paramMap.get('id');
+    if (!this.productId) {
       return //Do action here
     }
     this.spinner.show();
     this.initiateDatatable();
     this.productResourcesService.getSpecification$({
-      referenceId: productId
+      productReferenceId: this.productId
     }).subscribe((resp: ISpecification[]) => {
       this.searchResults = resp;
-      console.log(this.searchResults);
       this.dtTrigger.next();
       this.spinner.hide();
-
     });
   }
-
+  goToAddSpecificationPage() {
+    this.router.navigate(['/NewSpecification', { id: this.productId }]);
+  }
   searchResults: ISpecification[];
   initiateDatatable() {
     const that = this;
@@ -53,6 +56,10 @@ export class ProductSpecificationComponent implements OnInit, OnDestroy {
       searching: true,
       serverSide: false,
       processing: false,
+    
     };
+  }
+  onDeleteItem(item: string) {
+    // this.searchResults = this.searchResults.filter(g=>g.productReferenceId!=item);
   }
 }

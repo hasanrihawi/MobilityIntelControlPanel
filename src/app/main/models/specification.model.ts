@@ -7,4 +7,10 @@ export class ISpecification {
 export class ISpecificationAttribute {
   attributeName: string;
   attributeValue: string;
+  isEditionAttribute?:boolean
+}
+
+export class ISpecificationRequest{
+  productReferenceId: string;
+  attributes: ISpecificationAttribute[];
 }

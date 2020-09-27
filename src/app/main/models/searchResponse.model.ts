@@ -8,6 +8,7 @@ export class ISearchResponse<T> {
     skip?: number;
     brandNames?: string[];
     referenceId?: string;
+    productReferenceId?: string;
     categoryNames?: string[];
     productName?: string;
     editionName?: string;

@@ -5,8 +5,8 @@ import { retry, catchError, retryWhen, take, delay, concatMap, shareReplay, map 
 import { environment } from '@env/environment';
 import { PersonalInfo, BusinessInfo } from '@app/home/models/profile.model';
 import { ICategory, IBrand } from '../models/cartegory.model';
-import { IProduct } from '../models/products.model';
-import { ISpecification } from '../models/specification.model';
+import { IProduct, IProductForAdd } from '../models/products.model';
+import { ISpecification, ISpecificationRequest } from '../models/specification.model';
 import { IProvider } from '../models/provider.model';
 import { ISearchCriteria } from '../models/searchResponse.model';
 import { IProductResourceRequest, ILinkActivityInfoResponse } from '../models/productResource.model';
@@ -36,8 +36,19 @@ export class ProductResourcesService {
     }
 
     getCategories$(): Observable<ICategory[]> {
-        return this.http.get<ICategory[]>(environment.serverUrl + this.categoryServiceRoute, this.httpOptions).pipe(
+        var context: ISearchCriteria = {};
+        return this.http.post<ICategory[]>(environment.serverUrl + this.categoryServiceRoute, context, this.httpOptions).pipe(
             map((body: any) => body.result),
+            catchError(() => of('Error, could not load categories from api'))
+        );
+    }
+
+    getCategoriesByName$(category: string): Observable<ICategory> {
+        var context: ISearchCriteria = {
+            categoryNames: [category]
+        };
+        return this.http.post<ICategory>(environment.serverUrl + this.categoryServiceRoute, context, this.httpOptions).pipe(
+            map((body: any) => body.result[0]),
             catchError(() => of('Error, could not load categories from api'))
         );
     }
@@ -77,4 +88,28 @@ export class ProductResourcesService {
             catchError(() => of('Error, could not load categories from api'))
         );
     }
+    addSpecification(specificationRequest: ISpecificationRequest): Observable<any> {
+        return this.http
+            .put<any>(environment.serverUrl + this.specificationServiceRoute, specificationRequest, this.httpOptions).pipe(
+                map((body: any) => body),
+                catchError(() => of('Error, could not load Product from api'))
+            );
+    }
+
+    deleteSpecification(specId: string): Observable<any> {
+        return this.http
+            .delete(environment.serverUrl + this.specificationServiceRoute + '/' + specId, this.httpOptions).pipe(
+                map((body: any) => body),
+                catchError(() => of('Error, could not load Product from api'))
+            );
+    }
+
+    addProduct(productForAdd: IProductForAdd): Observable<IProduct> {
+        return this.http
+            .put<IProduct>(environment.serverUrl + this.productServiceRoute, productForAdd, this.httpOptions).pipe(
+                map((body: any) => body),
+                catchError(() => of('Error, could not load Product from api'))
+            );
+    }
+
 }

@@ -1,34 +1,50 @@
 <td class="d-none">{{value.productReferenceId}}</td>
-<td style="max-width: 250px;">
-    <div class="row row-sm">
-      <div *ngFor="let attr of value.attributes" class="col-lg-6 col-sm-12">
-        <!-- <span class="bold small-green-font d-none d-lg-block"> {{ attr.attributeName }}</span>
+<td style="max-width: 250px;" class="text-center">
+  <div [ngClass]="{'removedRow':isDeleted}"  class="row row-sm ">
+    <div *ngFor="let attr of getEditionByPriority(value.attributes,true)" class="col-lg-6 col-sm-12">
+      <!-- <span class="bold small-green-font d-none d-lg-block"> {{ attr.attributeName }}</span>
         <div class="item-except text-sm h-1x">
           <span class="bold small-font text-white"> {{ attr.attributeValue }} </span>
         </div> -->
-        <div class="row row-sm">
-          <div class="col-lg-6 col-sm-12">
-            <span class="bold small-green-font text-sm"> {{ attr.attributeName }}</span>
-            <span class="bold  text-white text-sm"> {{ attr.attributeValue }} </span>
-          </div>
+      <div class="row row-sm">
+        <div class="col-lg-6 col-sm-12">
+          <span class="bold small-green-font text-sm"> {{ attr.attributeName }}</span>
+          <span class="bold  text-white text-sm"> {{ attr.attributeValue }} </span>
         </div>
       </div>
     </div>
-  </td>
-<td style="max-width: 70px;"> Activated</td>
+  </div>
+</td>
+<td *ngIf="!isDeleted" style="max-width: 70px;" class="text-success"> Active</td>
+<td *ngIf="isDeleted" style="max-width: 70px;" class="text-danger"> Has been Removed</td>
+<td style="max-width: 250px;" class="text-center">
+  <div [ngClass]="{'removedRow':isDeleted}" class="row row-sm">
+    <div *ngFor="let attr of getEditionByPriority(value.attributes,false)" class="col-lg-6 col-sm-12">
+      <!-- <span class="bold small-green-font d-none d-lg-block"> {{ attr.attributeName }}</span>
+      <div class="item-except text-sm h-1x">
+        <span class="bold small-font text-white"> {{ attr.attributeValue }} </span>
+      </div> -->
+      <div *ngIf="!attr.isEditionAttribute" class="row row-sm">
+        <div class="col-lg-6 col-sm-12">
+          <span class="bold small-green-font text-sm"> {{ attr.attributeName }}</span>
+          <span class="bold  text-white text-sm"> {{ attr.attributeValue }} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</td>
 <td style="max-width: 40px;">
-    <div
-    class="btn-group sideDropdown ml-2"
-    ngbDropdown
-    placement="bottom"
-    container="body"
-    role="group"
-    aria-label="Button group with nested dropdown"
-  >
+  <div *ngIf="proceesed" class="loading"></div>
+  <div *ngIf="!isDeleted && !proceesed" class="btn-group sideDropdown ml-2" ngbDropdown placement="bottom" container="body" role="group"
+    aria-label="Button group with nested dropdown">
     <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
     <div class="dropdown-menu" ngbDropdownMenu>
-      <button  [routerLink]="['/DiscoverSpecificationResources',{ id: value.productReferenceId} ]" ngbDropdownItem>Manage URLs</button>
-      <button  ngbDropdownItem>Delete</button>
+      <button [routerLink]="['/DiscoverSpecificationResources',{ id: value.productReferenceId} ]" ngbDropdownItem>Manage
+        URLs</button>
+      <button [swal]="deleteSwal" ngbDropdownItem>Delete</button>
+      <swal #deleteSwal title="This Specification Will Be Deleted" text="you'll not be able undone" icon="question"
+        [showCancelButton]="true" [focusCancel]="true" (confirm)="deleteSpec(value.productReferenceId)">
+      </swal>
     </div>
   </div>
 </td>

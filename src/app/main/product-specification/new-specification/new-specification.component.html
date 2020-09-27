@@ -10,46 +10,49 @@
 </div>
 <div class="padding" style="padding-top: 0px;">
     <div class="row">
-        <div class="col-4">
-            <div style="min-height: 550px; overflow: hidden; " [ngsReveal]="{ reset: false }" class="card pb-3">
-                <ngx-spinner [name]="'loader'" [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse"
-                    size="default">
+        <div class="col-lg-4 col-sm-12">
+            <app-product-name-header *ngIf="productInfo?.referenceId" [productData]="productInfo">
+            </app-product-name-header>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 ">
+            <div style="min-height: 550px; overflow: hidden; " [ngsReveal]="{ reset: false }" class="card pb-3 pl-4">
+                <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
                     <p style="margin-top: 45px; color: white;"></p>
                 </ngx-spinner>
                 <div [ngsReveal]="{ reset: false }" class="card">
                     <div class="card-body">
-                        <div class="form-row">
-                            <div class="form-group col-sm-12">
-                                <label>*Category</label>
-                                <select [(ngModel)]="selectedCategory" name="Category" (change)="getProducts()"
-                                    class="form-control form-control-sm select2-hidden-accessible"
-                                    data-minimum-results-for-search="Infinity" aria-hidden="true">
-                                    <option *ngFor="let item of categories | async" [ngValue]="item.name">
-                                        {{item.name}}</option>
-                                </select>
-                            </div>
-                            <div class="form-group col-sm-12">
-                                <label>*Brand</label>
-                                <select [(ngModel)]="selectedBrand" name="Brand" (change)="getProducts()"
-                                    class="form-control form-control-sm select2-hidden-accessible"
-                                    data-minimum-results-for-search="Infinity" aria-hidden="true">
-                                    <option *ngFor="let item of brands | async" [ngValue]="item.name">{{item.name}}
-                                    </option>
-                                </select>
-                            </div>
-                            <div class="form-group col-sm-12">
-                                <label>*Product Name</label>
-                                <input type="text" [(ngModel)]="productName" name="productName"
-                                    (change)="checkRequrement()"
-                                    class="form-control form-control-sm select2-hidden-accessible" />
+                        <div class="row row-sm">
+                            <div class="col-lg-7 col-sm-12" *ngFor="let item of categoryItems.attributes">
+                                <app-select-attr (selectedItem)="selectedItem($event)" [attributeInfo]="item" [reset]="reset">
+                                </app-select-attr>
                             </div>
                         </div>
-                        <div class="form-row ">
-                            <div class="form-group col-sm-12 text-center">
-                                <button [disabled]="!activatedButton" (click)="submit()"
-                                    style="width: 50%; height: 30px;" class="btn btn-raised btn-wave mb-2 w-xs purple">
-                                    URLs Activities
-                                </button>
+                        <div class="row row-sm pt-5">
+                            <div class="col-lg-7 col-sm-12">
+                                <div *ngIf="mandatoryFieldIsMissing" class="form-row ">
+                                    <div class="form-group col-sm-6">
+                                        <label class="text-danger">{{mandatoryFieldIsMissingMsg}}</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="categoryItems.name" class="form-row ">
+                                 
+                                    <div class="form-group col-sm-6">
+                                        <button (click)="submit()" style="width: 100%; height: 30px;"
+                                            class="btn btn-raised btn-wave mb-2 w-xs purple">
+                                            Add Specification
+                                        </button>
+                                    </div>
+                                    <div class="form-group col-sm-2">
+                                      
+                                        <label class="ui-check ui-check-md">
+                                          <input type="checkbox" class="appCheckbox"  [(ngModel)]="addMore" />
+                                          <i class="white"></i>
+                                         Add More?
+                                        </label>
+                                  </div>
+                                </div>
                             </div>
                         </div>
                     </div>

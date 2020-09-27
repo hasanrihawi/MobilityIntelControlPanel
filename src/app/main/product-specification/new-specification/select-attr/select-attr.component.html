@@ -1,0 +1,5 @@
+        <div style="width: 100%;"  >
+            <label><span *ngIf="attributeInfo.isEditionAttribute">*</span>{{attributeInfo.name}}</label>
+            <ng-select (selected)="select()" [(ngModel)]="selectedItemField"  name="Product" [options]="items">
+            </ng-select>
+        </div>

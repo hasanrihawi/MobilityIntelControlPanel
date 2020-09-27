@@ -29,6 +29,10 @@ import { ManageProductResourcesComponent } from './product-resources/manage-prod
 import { ReportedUrlsComponent } from './product-resources/manage-product-resources/reported-urls/reported-urls.component';
 import { NewProductComponent } from './product-definition/new-product/new-product.component';
 import { NewSpecificationComponent } from './product-specification/new-specification/new-specification.component';
+import { ProductNameHeaderComponent } from './product-specification/product-name-header/product-name-header.component';
+import { SelectAttrComponent } from './product-specification/new-specification/select-attr/select-attr.component';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -48,7 +52,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     DataTablesModule,
     NgApexchartsModule,
     NgxSkeletonLoaderModule,
-    SelectModule
+    SelectModule,
+    SweetAlert2Module.forRoot()
   ],
   declarations: [
     AddProductResourcesComponent,
@@ -61,7 +66,9 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ManageProductResourcesComponent,
     ReportedUrlsComponent,
     NewProductComponent,
-    NewSpecificationComponent
+    NewSpecificationComponent,
+    ProductNameHeaderComponent,
+    SelectAttrComponent
   ],
   providers: [
     {
