@@ -12,7 +12,6 @@
 @import "_ui.scss";
 @import "_utils.scss";
 @import "_md.scss";
-
 .bg-dark .bg-white,
 .bg-dark .bg-body {
   background: #192039 !important;
@@ -385,4 +384,44 @@ ng-select>div{
   border-width: 1px!important;;
   border-radius: 0.25rem!important;;
   color: inherit!important;;
+}
+
+.bg-dark select-dropdown>div .filter input,
+.bg-dark select-dropdown>div .options ul li{
+  background-color: #192039!important;
+color: rgb(218, 218, 218);
+border-color: rgba(135, 150, 165, 0.15)!important;
+border-width: 1px!important;;
+border-radius: 0.25rem!important;;
+}
+.bg-dark select-dropdown>div .filter{
+  background-color: #192039!important;
+
+}
+.bg-dark select-dropdown>div{
+  border-color: rgba(135, 150, 165, 0.15)!important;
+border-width: 1px!important;;
+border-radius: 0.25rem!important;;
+background-color: #192039!important;
+
+}
+.bg-dark ng-select>div>div.single>div.clear:hover,.bg-dark  ng-select>div>div.single>div.toggle:hover{
+background-color: #2e3653!important;
+
+}
+
+.bg-dark select-dropdown .selected{
+  background-color: #282f46!important;
+}
+
+.bg-dark #datatable_filter label{
+  color: #fff !important;
+}
+
+.removedRow{
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+}
+.bg-dark .removedRow span{
+  color:#A0A0A0!important ;
 }
