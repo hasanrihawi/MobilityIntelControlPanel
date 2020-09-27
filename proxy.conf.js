@@ -10,7 +10,7 @@ const proxyConfig = [
   {
     context: '/api',
     pathRewrite: { '^/api': '' },
-    target: 'https://superapi.mobilityintel.com/api',
+    target: 'https://admincpapi.mobilityintel.com/api',
     changeOrigin: true,
     secure: false,
   },
