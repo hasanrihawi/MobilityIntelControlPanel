@@ -21,8 +21,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.spinner.show();
     this.initiateDatatable();
-   
-    this.productResourcesService.getLinkActivity$("dd").subscribe((resp) => {
+    this.productResourcesService.getLinkActivity$('').subscribe((resp) => {
       this.searchResults = resp;
       this.dtTrigger.next();
       this.spinner.hide();

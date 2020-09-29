@@ -74,7 +74,7 @@ export class NewSpecificationComponent implements OnInit {
       productReferenceId: this.productId
     }).subscribe(g => {
       this.productInfo = g[0];
-      this.productResourcesService.getCategoriesByName$(this.productInfo.category).subscribe(f => {
+      this.productResourcesService.getCategoriesByName$(this.productInfo.categoryName).subscribe(f => {
         this.categoryItems = f;
         this.mandatoryItems = f.attributes.filter(g => g.isEditionAttribute == true).map(g => g.name);
         this.spinner.hide();

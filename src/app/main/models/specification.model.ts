@@ -1,5 +1,6 @@
 export class ISpecification {
   productReferenceId: string;
+  referenceId:string;
   name: string;
   attributes: ISpecificationAttribute[];
 }

@@ -26,7 +26,7 @@ export class LinkActivityRowComponent implements OnInit {
   }
   showErrorDetails: boolean = false;
   successStatusCount(status: IActivityDayStatusCount[]) {
-    var f = status.find(t => t.status.toLowerCase() == "success").count;
+    var f = status.find(t => t.status.toLowerCase() == "success")?.count | 0;
     return f;
   }
 }

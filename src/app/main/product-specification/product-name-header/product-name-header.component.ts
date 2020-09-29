@@ -18,10 +18,8 @@ export class ProductNameHeaderComponent implements OnInit {
   }
   ngOnInit(): void {
     if (this.productId)
-      this.productResourcesService.getProduct$({
-        productReferenceId: this.productId
-      }).subscribe(g => {
-        this.product = g[0];
+      this.productResourcesService.getProductById$(this.productId).subscribe(g => {
+        this.product = g;
         this.productInfo.emit(this.product);
       });
     else {

@@ -77,7 +77,7 @@ export class AddProductResourcesComponent implements OnInit {
     if (this.selectedProduct) {
     this.spinner.show('loader');
       this.productResources.getSpecification$({
-        referenceId: this.selectedProduct
+        productReferenceId: this.selectedProduct
       }).pipe(
         map((body: ISpecification[]) => {
           return body.map(g => {

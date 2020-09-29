@@ -10,6 +10,7 @@ export class ISearchResponse<T> {
     referenceId?: string;
     productReferenceId?: string;
     categoryNames?: string[];
+    specificationReferenceId?:string;
     productName?: string;
     editionName?: string;
     userName?: string;

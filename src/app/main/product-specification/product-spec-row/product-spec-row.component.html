@@ -39,11 +39,11 @@
     aria-label="Button group with nested dropdown">
     <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
     <div class="dropdown-menu" ngbDropdownMenu>
-      <button [routerLink]="['/DiscoverSpecificationResources',{ id: value.productReferenceId} ]" ngbDropdownItem>Manage
+      <button [routerLink]="['/DiscoverSpecificationResources',{ id: value.referenceId} ]" ngbDropdownItem>Manage
         URLs</button>
       <button [swal]="deleteSwal" ngbDropdownItem>Delete</button>
       <swal #deleteSwal title="This Specification Will Be Deleted" text="you'll not be able undone" icon="question"
-        [showCancelButton]="true" [focusCancel]="true" (confirm)="deleteSpec(value.productReferenceId)">
+        [showCancelButton]="true" [focusCancel]="true" (confirm)="deleteSpec(value.referenceId)">
       </swal>
     </div>
   </div>

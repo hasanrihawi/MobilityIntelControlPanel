@@ -22,7 +22,7 @@ export default class ErrorHandlerInterceptor implements HttpInterceptor {
         genericRetryStrategy({
           maxRetryAttempts: 5,
           scalingDuration: 2000,
-          excludedStatusCodes: [400, 403, 401],
+          excludedStatusCodes: [400, 403, 401,404,405],
         })
       ),
       // retryWhen((errors) => errors.pipe(delay(1000), take(60))),

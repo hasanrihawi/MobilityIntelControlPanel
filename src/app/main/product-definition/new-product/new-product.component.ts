@@ -43,8 +43,8 @@ export class NewProductComponent implements OnInit {
   submit() {
     this.spinner.show('loader');
     this.productResourcesService.addProduct({
-      brand: this.selectedBrand,
-      category: this.selectedCategory,
+      brandName: this.selectedBrand,
+      categoryName: this.selectedCategory,
       name: this.productName
     }).subscribe(g => {
       this.spinner.hide('loader');
