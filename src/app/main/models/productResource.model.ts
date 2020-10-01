@@ -1,10 +1,12 @@
 export class IProductResourceRequest {
-    productReferenceId: string;
     specificationReferenceId: string;
     providerReferenceId: string;
     urls: string[];
 }
 export class ILinkActivityInfoResponse {
+    productName:string;
+    brandName:string;
+    categoryName:string;
     linkReferenceId: string;
     providerName: string;
     url: string;

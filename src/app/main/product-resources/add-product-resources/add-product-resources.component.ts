@@ -12,6 +12,7 @@ import { map, finalize } from 'rxjs/operators';
 import { isSyntheticPropertyOrListener } from '@angular/compiler/src/render3/util';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { zip } from 'rxjs';
+
 @Component({
   selector: 'add-productresources',
   templateUrl: './add-product-resources.component.html',
@@ -83,7 +84,7 @@ export class AddProductResourcesComponent implements OnInit {
           return body.map(g => {
             let Iopt: IOption = {
               label: g.name,
-              value: g.productReferenceId
+              value: g.referenceId
             }
             return Iopt;
           })
@@ -110,11 +111,11 @@ export class AddProductResourcesComponent implements OnInit {
     if (!this.urls) {
       return;
     }
+    console.log(this.selectedSpec);
     this.spinner.show('loader');
     this.ableToSave = false;
     var itemsInTextArea = this.urls.split("\n");
     this.productResources.postUrls$({
-      productReferenceId: this.selectedProduct,
       specificationReferenceId: this.selectedSpec,
       providerReferenceId: this.selectedProvider,
       urls: itemsInTextArea

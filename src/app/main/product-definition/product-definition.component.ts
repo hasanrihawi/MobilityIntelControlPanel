@@ -81,6 +81,13 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
       });
     }
   }
+  search(){
+    this.selectedCategory = "";
+    this.selectedBrand="";
+    this.datatableElement.dtInstance.then((dtInstance: DataTables.Api) => {
+      dtInstance.draw();
+    });
+  }
   searchBox: string;
   searchCriteria: ISearchCriteria = new ISearchCriteria();
   searchResults: IProduct[];
@@ -99,13 +106,20 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
         settings._iDisplayLength = 50;
       },
       ajax: (dataTablesParameters: any, callback) => {
-        if (!this.selectedBrand || !this.selectedCategory)
-          return;
+        // if (!this.selectedBrand || !this.selectedCategory)
+        //   return;
         this.spinner.show();
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
-        this.searchCriteria.brandNames = [this.selectedBrand];
-        this.searchCriteria.categoryNames = [this.selectedCategory];
+        if(this.selectedBrand){
+          this.searchCriteria.brandNames = [this.selectedBrand];
+        }else
+        this.searchCriteria.brandNames = null;
+        if(this.selectedCategory){
+          this.searchCriteria.categoryNames = [this.selectedCategory];
+        }else
+        this.searchCriteria.categoryNames = null
+       
         this.productResourcesService.getProduct$(this.searchCriteria).subscribe(g => {
           this.searchResults = g;
           this.spinner.hide();

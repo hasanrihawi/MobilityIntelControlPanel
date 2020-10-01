@@ -21,6 +21,7 @@ export class ProductResourcesService {
     productServiceRoute = '/Products';
     specificationServiceRoute = '/Specifications';
     providerServiceRoute = '/Providers';
+    linksRoute = '/Links';
     linkActivitesServiceRoute = '/LinkActivities';
     httpOptions = {
         headers: new HttpHeaders({
@@ -86,7 +87,7 @@ export class ProductResourcesService {
 
     postUrls$(context: IProductResourceRequest): Observable<any> {
         return this.http
-            .post<ISpecification[]>(environment.serverUrl + this.specificationServiceRoute, context, this.httpOptions)
+            .put<ISpecification[]>(environment.serverUrl + this.linksRoute, context, this.httpOptions)
             .pipe(
                 catchError(() => of('Error, could not load Specification from api')));
     }

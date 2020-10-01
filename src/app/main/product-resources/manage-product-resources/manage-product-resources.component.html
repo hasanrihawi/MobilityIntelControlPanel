@@ -10,12 +10,20 @@
 </div>
 <div class="padding" style="padding-top: 0px;">
     <div class="row">
-        <div class="col-4">
+        <div class="col-12">
+            <app-reported-urls></app-reported-urls>
+        </div>
+        <div class="col-12">
             <div style="min-height: 550px; overflow: hidden; " [ngsReveal]="{ reset: false }" class="card pb-3">
                 <ngx-spinner [name]="'loader'" [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)"
                     type="ball-grid-pulse" size="default">
                     <p style="margin-top: 45px; color: white;"></p>
                 </ngx-spinner>
+                <div class="p-3-4">
+                    <div class="d-flex">
+                    <div class="text-white text-md text-highlight">Activity Links For Specification</div>
+                  </div>
+                </div>
                     <div [ngsReveal]="{ reset: false }" class="card">
                         <div class="card-body">
                             <div class="form-row">
@@ -72,8 +80,6 @@
                     </div>
             </div>
         </div>
-        <div class="col-8">
-            <app-reported-urls></app-reported-urls>
-        </div>
+       
     </div>
 </div>

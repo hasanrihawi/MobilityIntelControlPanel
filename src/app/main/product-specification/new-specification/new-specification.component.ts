@@ -70,10 +70,9 @@ export class NewSpecificationComponent implements OnInit {
   addMore: boolean = false;
   ngOnInit(): void {
     this.spinner.show();
-    this.productResourcesService.getProduct$({
-      productReferenceId: this.productId
-    }).subscribe(g => {
-      this.productInfo = g[0];
+    this.productResourcesService.getProductById$( this.productId
+    ).subscribe(g => {
+      this.productInfo = g;
       this.productResourcesService.getCategoriesByName$(this.productInfo.categoryName).subscribe(f => {
         this.categoryItems = f;
         this.mandatoryItems = f.attributes.filter(g => g.isEditionAttribute == true).map(g => g.name);

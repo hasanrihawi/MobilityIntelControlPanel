@@ -14,7 +14,7 @@ export const environment = {
   production: false,
   hmr: true,
   version: env.npm_package_version + '-dev',
-  // serverUrl: 'https://admincpapi.mobilityintel.com/api',
+  // serverUrl: 'http://adminapi-env.eba-nbzpynw9.us-east-1.elasticbeanstalk.com/api',
   serverUrl: 'https://localhost:3001/api',
 
   defaultLanguage: 'en-US',

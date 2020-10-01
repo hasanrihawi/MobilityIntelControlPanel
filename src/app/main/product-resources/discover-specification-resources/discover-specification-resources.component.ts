@@ -3,7 +3,7 @@ import { ILinkActivityInfoResponse, IActivityDayStatusCount } from '@app/main/mo
 import { ProductResourcesService } from '../product-resources.service';
 import { Subject } from 'rxjs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
@@ -12,26 +12,32 @@ import { NgxSpinnerService } from 'ngx-spinner';
   styleUrls: ['./discover-specification-resources.component.scss']
 })
 export class DiscoverSpecificationResourcesComponent implements OnInit, OnDestroy {
-  constructor(private productResourcesService: ProductResourcesService, private modalService: NgbModal, private route: ActivatedRoute,
+  constructor(private productResourcesService: ProductResourcesService,
+    private modalService: NgbModal, private route: ActivatedRoute, private router: Router,
     private spinner: NgxSpinnerService) { }
   ngOnDestroy(): void {
     this.dtTrigger.unsubscribe();
   }
   dtOptions: DataTables.Settings = {};
   dtTrigger: Subject<void> = new Subject<void>();
+  specId: string;
   ngOnInit(): void {
     this.spinner.show();
     this.initiateDatatable();
-    var specId = this.route.snapshot.paramMap.get('id');
-    if (!specId) {
+    this.specId = this.route.snapshot.paramMap.get('id');
+    if (!this.specId) {
       return // do action here
     }
-    this.productResourcesService.getLinkActivity$(specId).subscribe((resp) => {
+    this.productResourcesService.getLinkActivity$(this.specId).subscribe((resp) => {
       this.searchResults = resp;
       this.dtTrigger.next();
       this.spinner.hide();
       // this.spinner.hide('searchArea');
     });
+  }
+  goToAddAddNewProductsPage() {
+    this.router.navigate(['/addProductResources', { id: this.specId }]);
+
   }
 
   searchResults: ILinkActivityInfoResponse[];

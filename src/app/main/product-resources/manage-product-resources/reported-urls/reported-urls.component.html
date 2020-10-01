@@ -3,12 +3,18 @@
         type="ball-grid-pulse" size="default">
         <p style="margin-top: 45px; color: white;"></p>
     </ngx-spinner>
+    <div class="p-3-4">
+        <div class="d-flex">
+        <div class="text-white text-md text-highlight">Reported Links</div>
+      </div>
+    </div>
     <div>
         <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" id="datatable"
             class="table table-theme table-row v-middle" data-plugin="dataTable">
             <thead style="overflow: hidden;">
                 <tr>
                     <th class="d-none"><span class="text-muted"></span></th>
+                    <th><span class="text-muted text-center">Product</span></th>
                     <th><span class="text-muted text-center">Provider</span></th>
                     <th><span class="text-muted text-center">URL</span></th>
                     <th><span class="text-muted text-center">Last Call</span></th>
