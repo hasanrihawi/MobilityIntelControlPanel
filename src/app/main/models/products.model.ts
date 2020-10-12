@@ -1,3 +1,9 @@
+export class IProductResponce {
+  result: IProduct[];
+  totalCount: number;
+}
+
+
 export class IProduct {
   referenceId: string;
   name: string;

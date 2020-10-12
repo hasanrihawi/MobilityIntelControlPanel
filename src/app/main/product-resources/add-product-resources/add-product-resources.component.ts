@@ -2,7 +2,7 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { ICategory, IBrand } from '@app/main/models/cartegory.model';
 import { Observable } from 'rxjs';
-import { IProduct } from '@app/main/models/products.model';
+import { IProduct, IProductResponce } from '@app/main/models/products.model';
 import { ISpecification } from '@app/main/models/specification.model';
 import { IProvider } from '@app/main/models/provider.model';
 import { ProductResourcesService } from '../product-resources.service';
@@ -56,8 +56,8 @@ export class AddProductResourcesComponent implements OnInit {
         brandNames: [this.selectedBrand],
         categoryNames: [this.selectedCategory]
       }).pipe(
-        map((body: IProduct[]) => {
-          return body.map(g => {
+        map((body: IProductResponce) => {
+          return body.result.map(g => {
             let Iopt: IOption = {
               label: g.name,
               value: g.referenceId

@@ -12,7 +12,7 @@ import { Time } from '@angular/common';
 })
 export class UserService {
   constructor(private http: HttpClient) {}
-  userServiceRoute = '/users';
+  userServiceRoute = '/Users';
   currentUser: IUser;
   lastUpdate: Time;
   httpOptions = {

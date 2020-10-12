@@ -7,6 +7,7 @@ export class ISearchResponse<T> {
     take?: number;
     skip?: number;
     brandNames?: string[];
+    isEditionAttribute?:boolean;
     referenceId?: string;
     productReferenceId?: string;
     categoryNames?: string[];
@@ -21,6 +22,7 @@ export class ISearchResponse<T> {
     maxPrice?: number;
     attributeCriteria?: IAttributeCriteria[];
     orderByCriteria?: IOrderByCriteria;
+    dayFilter?:string;
   }
   export class IAttributeCriteria {
     attributeKey: string;

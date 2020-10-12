@@ -4,10 +4,16 @@ export class IProductResourceRequest {
     urls: string[];
 }
 export class ILinkActivityInfoResponse {
-    productName:string;
+    result: ILinkActivityInfo[];
+    totalCount: number;
+}
+
+export class ILinkActivityInfo {
+    specificationName:string;
     brandName:string;
     categoryName:string;
     linkReferenceId: string;
+    specificationReferenceId: string;
     providerName: string;
     url: string;
     createdDate: Date;

@@ -81,16 +81,16 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
       });
     }
   }
-  search(){
+  search() {
     this.selectedCategory = "";
-    this.selectedBrand="";
+    this.selectedBrand = "";
     this.datatableElement.dtInstance.then((dtInstance: DataTables.Api) => {
       dtInstance.draw();
     });
   }
   searchBox: string;
   searchCriteria: ISearchCriteria = new ISearchCriteria();
-  searchResults: IProduct[];
+  searchResults: IProduct[] = [];
   initiateDatatable() {
     const that = this;
     this.dtOptions = {
@@ -111,22 +111,22 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
         this.spinner.show();
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
-        if(this.selectedBrand){
+        if (this.selectedBrand) {
           this.searchCriteria.brandNames = [this.selectedBrand];
-        }else
-        this.searchCriteria.brandNames = null;
-        if(this.selectedCategory){
+        } else
+          this.searchCriteria.brandNames = null;
+        if (this.selectedCategory) {
           this.searchCriteria.categoryNames = [this.selectedCategory];
-        }else
-        this.searchCriteria.categoryNames = null
-       
+        } else
+          this.searchCriteria.categoryNames = null
+
         this.productResourcesService.getProduct$(this.searchCriteria).subscribe(g => {
-          this.searchResults = g;
+          this.searchResults = g.result;
           this.spinner.hide();
 
           callback({
-            recordsTotal: this.searchResults.length,
-            recordsFiltered: this.searchResults.length,
+            recordsTotal: g.totalCount,
+            recordsFiltered: g.totalCount,
             data: [],
           });
         })

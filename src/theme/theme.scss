@@ -413,7 +413,12 @@ background-color: #2e3653!important;
 .bg-dark select-dropdown .selected{
   background-color: #282f46!important;
 }
-
+.bg-dark .selectOptions{
+  background-color: #192039!important;
+  font-size: 16px;
+  padding-bottom: 5px;
+  padding-top: 5px;
+}
 .bg-dark #datatable_filter label{
   color: #fff !important;
 }

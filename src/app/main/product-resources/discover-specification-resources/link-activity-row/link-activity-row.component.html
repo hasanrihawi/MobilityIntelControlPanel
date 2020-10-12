@@ -1,21 +1,38 @@
 <td class="d-none">{{linkActivityInfo.linkReferenceId}}</td>
-<td>{{linkActivityInfo.providerName}}</td>
-<td style="max-width: 300px;text-overflow:ellipsis;overflow: hidden;white-space: nowrap;">
-    <a [attr.href]="linkActivityInfo.url" target="_blank">{{linkActivityInfo.url}}</a></td>
-<td>{{linkActivityInfo.lastActivityDate}}</td>
+<td [ngClass]="{'removedRow':isDeleted}"  *ngIf="showProductInfo">
+    <span class="item-title text-color text-sm">{{ getProductName(linkActivityInfo.specificationName) }}</span>
+  
+    <div class="item-except text-sm ">
+        <span class="brand_color"> {{ linkActivityInfo.brandName }}</span> /
+        <span class="category_color">{{ linkActivityInfo.categoryName }}</span>
+    </div>
+</td>
+<td [ngClass]="{'removedRow':isDeleted}"  *ngIf="showProductInfo">
+    <div class="item-except text-sm ">
+        <span class="category_color">{{ getSpecValues(linkActivityInfo.specificationName) }}</span>
+    </div> </td>
+<td [ngClass]="{'removedRow':isDeleted}"  style="max-width: 300px;text-overflow:ellipsis;overflow: hidden;white-space: nowrap;">
+    <div class="item-except text-sm ">
+        <span class="brand_color"> {{linkActivityInfo.providerName}}</span>
+    </div>
+    <a [attr.href]="linkActivityInfo.url" target="_blank">{{linkActivityInfo.url}}</a>
+</td>
+<td>{{linkActivityInfo.lastActivityDate | date:'short'}}</td>
 <td>
     <span *ngIf="linkActivityInfo.isActive" class="text-success"> Active</span>
     <span *ngIf="!linkActivityInfo.isActive" class="text-danger"> Not Active</span>
 </td>
-<td>{{linkActivityInfo.createdDate}}</td>
+<td *ngIf="!showProductInfo">{{linkActivityInfo.createdDate | date:'short'}}</td>
 <td>
     <span *ngIf="linkActivityInfo.status == 'Success'" class="text-success"> Success</span>
     <span *ngIf="linkActivityInfo.status != 'Success'" class="text-warning"> {{linkActivityInfo.status}}</span>
 </td>
-<td   style="cursor: pointer;;">
-    <div >
-       <span class="" container="body" [ngbPopover]="popContent" placement="left"> <i class="fas fa-info-circle text-success"></i></span>
-        <span  [ngClass]="{ 'bg-success-lt': goodPosition,'bg-warning-lt': warnPosition,'bg-danger-lt': dangPosition}" class="badge  text-md">
+<td style="cursor: pointer;width: 100px;">
+    <div>
+        <span class="" container="body" [ngbPopover]="popContent" placement="left"> <i
+                class="fas fa-info-circle text-success"></i></span>
+        <span [ngClass]="{ 'bg-success-lt': goodPosition,'bg-warning-lt': warnPosition,'bg-danger-lt': dangPosition}"
+            class="badge  text-md">
             {{successStatusCount(linkActivityInfo.activityDayInfo.activityDayByStatus)}}
         </span> / <span class="badge badge-primary text-uppercase">
             {{linkActivityInfo.activityDayInfo.count}}
@@ -23,19 +40,18 @@
     </div>
 </td>
 <td>
-    <div
-    class="btn-group sideDropdown ml-2"
-    ngbDropdown
-    container="body"
-    role="group"
-    aria-label="Button group with nested dropdown"
-  >
-    <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
-    <div class="dropdown-menu" ngbDropdownMenu>
-      <button ngbDropdownItem>Replace Link</button>
-      <button  ngbDropdownItem>Delete</button>
+    <div *ngIf="proceesed" class="loading"></div>
+    <div *ngIf="!isDeleted && !proceesed" class="btn-group sideDropdown ml-2" ngbDropdown container="body" role="group"
+        aria-label="Button group with nested dropdown">
+        <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
+        <div class="dropdown-menu" ngbDropdownMenu>
+            <button [routerLink]="['/ReplaceResource',{id: linkActivityInfo.linkReferenceId, specId:linkActivityInfo.specificationReferenceId}]"  ngbDropdownItem>Replace Link</button>
+            <button [swal]="deleteSwal" ngbDropdownItem>Delete</button>
+            <swal #deleteSwal title="This Link Will Be Deleted" text="you'll not be able undone" icon="question"
+              [showCancelButton]="true" [focusCancel]="true" (confirm)="deleteSpec(linkActivityInfo.linkReferenceId)">
+            </swal>
+        </div>
     </div>
-  </div>
 </td>
 <ng-template #popContent>
     <div class="row row-sm">
@@ -44,7 +60,7 @@
                 <tr>
                     <td>Time Frame</td>
                     <td>
-                        {{linkActivityInfo.activityDayInfo.timeFrame}}
+                        {{linkActivityInfo.activityDayInfo.timeFrame  | date:'shortDate'}}
                     </td>
                 </tr>
                 <tr *ngFor="let i of linkActivityInfo.activityDayInfo.activityDayByStatus">

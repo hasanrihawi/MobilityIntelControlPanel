@@ -11,7 +11,7 @@ import { BusinessInfo } from '../models/profile.model';
 })
 export class ProfileService {
   constructor(private http: HttpClient) {}
-  userServiceRoute = '/users';
+  userServiceRoute = '/Users';
   businessServiceRoute = '/Business';
   httpOptions = {
     headers: new HttpHeaders({

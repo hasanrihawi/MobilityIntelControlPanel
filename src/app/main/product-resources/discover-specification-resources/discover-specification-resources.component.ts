@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { ILinkActivityInfoResponse, IActivityDayStatusCount } from '@app/main/models/productResource.model';
+import { ILinkActivityInfoResponse, IActivityDayStatusCount, ILinkActivityInfo } from '@app/main/models/productResource.model';
 import { ProductResourcesService } from '../product-resources.service';
 import { Subject } from 'rxjs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -29,20 +29,19 @@ export class DiscoverSpecificationResourcesComponent implements OnInit, OnDestro
       return // do action here
     }
     this.productResourcesService.getLinkActivity$(this.specId).subscribe((resp) => {
-      this.searchResults = resp;
+      this.searchResults = resp.result;
       this.dtTrigger.next();
       this.spinner.hide();
       // this.spinner.hide('searchArea');
     });
   }
-  goToAddAddNewProductsPage() {
-    this.router.navigate(['/addProductResources', { id: this.specId }]);
 
+  goToAddAddNewProductsPage() {
+    this.router.navigate(['/AddProductResourceBySpecId', { id: this.specId }]);
   }
 
-  searchResults: ILinkActivityInfoResponse[];
+  searchResults: ILinkActivityInfo[];
   initiateDatatable() {
-    const that = this;
     this.dtOptions = {
       ordering: false,
       pageLength: 20,

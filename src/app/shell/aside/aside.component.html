@@ -12,11 +12,7 @@
   <div class="flex scrollable hover">
     <div class="nav-active-text-primary" data-nav>
       <ul class="nav bg">
-        <li class="nav-header hidden-folded">
-          <span class="text-muted">Main</span>
-        </li>
-
-        <li class="nav-header hidden-folded">
+               <li class="nav-header hidden-folded">
           <span class="text-muted"></span>
         </li>
         <li [routerLinkActive]="['active']">
@@ -46,8 +42,13 @@
           </a>
           <ul class="nav-sub nav-mega">
             <li [routerLinkActive]="['active']">
+              <a [routerLink]="['/ProductResourceNavigation']" class="">
+                <span class="nav-text">Discover Product Resources</span>
+              </a>
+            </li>
+            <li [routerLinkActive]="['active']">
               <a [routerLink]="['/ManageProductResources']" class="">
-                <span class="nav-text">Manage Product Resources</span>
+                <span class="nav-text">Reported Resources</span>
               </a>
             </li>
             <li [routerLinkActive]="['active']">
@@ -61,15 +62,5 @@
       </ul>
     </div>
   </div>
-  <!-- sidenav bottom -->
-  <div class="no-shrink">
-    <div class="p-3 d-flex align-items-center">
-      <div class="text-sm hidden-folded text-muted">
-        Trial: 35%
-      </div>
-      <div class="progress mx-2 flex" style="height: 4px;">
-        <div class="progress-bar gd-success" style="width: 35%;"></div>
-      </div>
-    </div>
-  </div>
+ 
 </div>

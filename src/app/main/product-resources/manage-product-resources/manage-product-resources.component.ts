@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { zip, Observable } from 'rxjs';
 import { ICategory, IBrand } from '@app/main/models/cartegory.model';
-import { IProduct } from '@app/main/models/products.model';
+import { IProduct, IProductResponce } from '@app/main/models/products.model';
 import { ISpecification } from '@app/main/models/specification.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ProductResourcesService } from '../product-resources.service';
@@ -44,9 +44,11 @@ export class ManageProductResourcesComponent implements OnInit {
       result => this.spinner.hide('loader'), // result is an array with the responses [respA, respB]
     );
   }
+
   submit() {
     this.router.navigate(['/DiscoverSpecificationResources', { id: this.selectedSpec }]);
   }
+
   getProducts() {
     if (this.selectedBrand && this.selectedCategory) {
       this.spinner.show('loader');
@@ -54,8 +56,8 @@ export class ManageProductResourcesComponent implements OnInit {
         brandNames: [this.selectedBrand],
         categoryNames: [this.selectedCategory]
       }).pipe(
-        map((body: IProduct[]) => {
-          return body.map(g => {
+        map((body: IProductResponce) => {
+          return body.result.map(g => {
             let Iopt: IOption = {
               label: g.name,
               value: g.referenceId
@@ -81,17 +83,18 @@ export class ManageProductResourcesComponent implements OnInit {
     else
       this.activatedButton = false;
   }
+  
   getSpec() {
     if (this.selectedProduct) {
       this.spinner.show('loader');
       this.productResources.getSpecification$({
-        referenceId: this.selectedProduct
+        productReferenceId: this.selectedProduct
       }).pipe(
         map((body: ISpecification[]) => {
           return body.map(g => {
             let Iopt: IOption = {
               label: g.name,
-              value: g.productReferenceId
+              value: g.referenceId
             }
             return Iopt;
           })

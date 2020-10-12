@@ -32,6 +32,9 @@ import { NewSpecificationComponent } from './product-specification/new-specifica
 import { ProductNameHeaderComponent } from './product-specification/product-name-header/product-name-header.component';
 import { SelectAttrComponent } from './product-specification/new-specification/select-attr/select-attr.component';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import { AddProductResourceBySpecificationidComponent } from './product-resources/add-product-resource-by-specificationid/add-product-resource-by-specificationid.component';
+import { ProductResourceNavigationComponent } from './product-resources/product-resource-navigation/product-resource-navigation.component';
+import { ReplaceResourceComponent } from './product-resources/replace-resource/replace-resource.component';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -68,7 +71,10 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     NewProductComponent,
     NewSpecificationComponent,
     ProductNameHeaderComponent,
-    SelectAttrComponent
+    SelectAttrComponent,
+    AddProductResourceBySpecificationidComponent,
+    ProductResourceNavigationComponent,
+    ReplaceResourceComponent
   ],
   providers: [
     {

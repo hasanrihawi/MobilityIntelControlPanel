@@ -11,7 +11,7 @@ import { PersonalInfo, BusinessInfo } from '@app/home/models/profile.model';
 })
 export class CompleteRegistrationService {
   constructor(private http: HttpClient) {}
-  userServiceRoute = '/users';
+  userServiceRoute = '/Users';
   businessServiceRoute = '/Business';
   httpOptions = {
     headers: new HttpHeaders({

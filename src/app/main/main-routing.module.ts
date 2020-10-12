@@ -10,9 +10,12 @@ import { ProductSpecificationComponent } from './product-specification/product-s
 import { ManageProductResourcesComponent } from './product-resources/manage-product-resources/manage-product-resources.component';
 import { NewProductComponent } from './product-definition/new-product/new-product.component';
 import { NewSpecificationComponent } from './product-specification/new-specification/new-specification.component';
+import { AddProductResourceBySpecificationidComponent } from './product-resources/add-product-resource-by-specificationid/add-product-resource-by-specificationid.component';
+import { ProductResourceNavigationComponent } from './product-resources/product-resource-navigation/product-resource-navigation.component';
+import { ReplaceResourceComponent } from './product-resources/replace-resource/replace-resource.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/addProductResources', pathMatch: 'full' },
+  { path: '', redirectTo: '/ProductDefinition', pathMatch: 'full' },
   Shell.childRoutes([{ path: 'addProductResources', component: AddProductResourcesComponent, data: { title: extract('Add Product Resources') } }]),
   Shell.childRoutes([{ path: 'DiscoverSpecificationResources', component: DiscoverSpecificationResourcesComponent, data: { title: extract('Discover Resources For Specification') } }]),
   Shell.childRoutes([{ path: 'ProductDefinition', component: ProductDefinitionComponent, data: { title: extract('Product Definition') } }]),
@@ -20,6 +23,10 @@ const routes: Routes = [
   Shell.childRoutes([{ path: 'ManageProductResources', component: ManageProductResourcesComponent, data: { title: extract('Manage Product Resources') } }]),
   Shell.childRoutes([{ path: 'NewProduct', component: NewProductComponent, data: { title: extract('New Product') } }]),
   Shell.childRoutes([{ path: 'NewSpecification', component: NewSpecificationComponent, data: { title: extract('New Specification') } }]),
+  Shell.childRoutes([{ path: 'AddProductResourceBySpecId', component: AddProductResourceBySpecificationidComponent, data: { title: extract('Add Product Resources') } }]),
+  Shell.childRoutes([{ path: 'ProductResourceNavigation', component: ProductResourceNavigationComponent, data: { title: extract('Navigate to Product Resources') } }]),
+  Shell.childRoutes([{ path: 'ReplaceResource', component: ReplaceResourceComponent, data: { title: extract('Replace Resource Link') } }]),
+  
 ];
 
 @NgModule({

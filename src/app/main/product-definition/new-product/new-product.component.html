@@ -21,10 +21,12 @@
                         <div class="form-row">
                             <div class="form-group col-sm-12">
                                 <label>*Category</label>
+                                <!-- <ng-select (selected)="checkRequrement()" [(ngModel)]="selectedCategory"  name="Category" [options]="categoryitems">
+                                </ng-select> -->
                                 <select [(ngModel)]="selectedCategory" name="Category" (change)="checkRequrement()"
                                     class="form-control form-control-sm select2-hidden-accessible"
                                     data-minimum-results-for-search="Infinity" aria-hidden="true">
-                                    <option *ngFor="let item of categories | async" [ngValue]="item.name">
+                                    <option class="selectOptions" *ngFor="let item of categories | async" [ngValue]="item.name">
                                         {{item.name}}</option>
                                 </select>
                             </div>
@@ -33,7 +35,7 @@
                                 <select [(ngModel)]="selectedBrand" name="Brand" (change)="checkRequrement()"
                                     class="form-control form-control-sm select2-hidden-accessible"
                                     data-minimum-results-for-search="Infinity" aria-hidden="true">
-                                    <option *ngFor="let item of brands | async" [ngValue]="item.name">{{item.name}}
+                                    <option class="selectOptions" *ngFor="let item of brands | async" [ngValue]="item.name">{{item.name}}
                                     </option>
                                 </select>
                             </div>

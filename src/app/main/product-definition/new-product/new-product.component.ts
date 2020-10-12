@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { zip, Observable } from 'rxjs';
-import { ICategory, IBrand } from '@app/main/models/cartegory.model';
+import { ICategory, IBrand, ISelectedItem, IAttributeValue } from '@app/main/models/cartegory.model';
 import { IProduct, IProductForAdd } from '@app/main/models/products.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
@@ -30,15 +30,35 @@ export class NewProductComponent implements OnInit {
   selectedBrand: string;
   categories: Observable<ICategory[]>;
   brands: Observable<IBrand[]>;
-
+  categoryitems: any;
+  brandItems: any;
 
   ngOnInit(): void {
     this.spinner.show('loader');
     this.categories = this.productResources.getCategories$();
     this.brands = this.productResources.getBrands$();
     zip(this.categories, this.brands).subscribe(
-      result => this.spinner.hide('loader'), // result is an array with the responses [respA, respB]
+      result => {
+        this.spinner.hide('loader');
+        this.categoryitems = result[0].map((g) => {
+          let Iopt: IOption = {
+            label: g.name,
+            value: g.name
+          }
+          return Iopt;
+        });
+        this.brandItems= result[1].map((g) => {
+          let Iopt: IOption = {
+            label: g.name,
+            value: g.name
+          }
+          return Iopt;
+        });
+      }, // result is an array with the responses [respA, respB]
     );
+  }
+  selecteCategory(item: ISelectedItem) {
+    this.selectedCategory = item.name;
   }
   submit() {
     this.spinner.show('loader');

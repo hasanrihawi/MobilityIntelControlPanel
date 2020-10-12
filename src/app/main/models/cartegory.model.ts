@@ -15,7 +15,6 @@ export class IAttributeValue {
   isEditionAttribute: boolean;
 }
 
-
 export class ISelectedItem {
   name: string;
   value: string;

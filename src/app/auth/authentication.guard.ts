@@ -53,15 +53,10 @@ export class AuthGuard implements CanActivate {
   checkUserStatus(token: Observable<string>) {
     token.subscribe((f) => {
       var tokenParameters = this.auth.parseJwt(f);
-      console.log(tokenParameters["tokenParameters"]);
       // this.cookieService.set("userInfo", JSON.stringify(tokenParameters));
-      // if (!tokenParameters['https://mobilityintel.com/businessName']) {
-      //   this.userService.getUser$(false).subscribe((g) => {
-      //     if (!g.businessName) {
-      //       this.router.navigate(['/completeRegistration']);
-      //     }
-      //   });
-      // }
+      if (!tokenParameters.permissions.includes("access:adminapi")) {
+        window.location.href = "https://web.mobilityintel.com"
+      }
     });
   }
 }
