@@ -18,7 +18,7 @@ import { DataTablesModule } from 'angular-datatables';
 import { NgApexchartsModule } from 'ng-apexcharts';
 import { AddProductResourcesComponent } from './product-resources/add-product-resources/add-product-resources.component';
 import { MainRoutingModule } from './main-routing.module';
-import {SelectModule} from 'ng-select';
+import { SelectModule } from 'ng-select';
 import { DiscoverSpecificationResourcesComponent } from './product-resources/discover-specification-resources/discover-specification-resources.component';
 import { LinkActivityRowComponent } from './product-resources/discover-specification-resources/link-activity-row/link-activity-row.component';
 import { ProductDefinitionComponent } from './product-definition/product-definition.component';
@@ -35,7 +35,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { AddProductResourceBySpecificationidComponent } from './product-resources/add-product-resource-by-specificationid/add-product-resource-by-specificationid.component';
 import { ProductResourceNavigationComponent } from './product-resources/product-resource-navigation/product-resource-navigation.component';
 import { ReplaceResourceComponent } from './product-resources/replace-resource/replace-resource.component';
-
+import { MomentModule } from 'ngx-moment';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -56,7 +56,12 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     NgApexchartsModule,
     NgxSkeletonLoaderModule,
     SelectModule,
-    SweetAlert2Module.forRoot()
+    SweetAlert2Module.forRoot(),
+    MomentModule.forRoot({
+      relativeTimeThresholdOptions: {
+        'm': 59
+      }
+    })
   ],
   declarations: [
     AddProductResourcesComponent,
@@ -83,4 +88,4 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     },
   ],
 })
-export class MainModule {}
+export class MainModule { }

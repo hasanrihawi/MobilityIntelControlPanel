@@ -113,10 +113,9 @@ export class ProductResourcesService {
         );
     }
 
-
-    addSpecification(specificationRequest: ISpecificationRequest): Observable<any> {
+    addSpecification(specificationRequest: ISpecificationRequest): Observable<ISpecification> {
         return this.http
-            .put<any>(environment.serverUrl + this.specificationServiceRoute, specificationRequest, this.httpOptions).pipe(
+            .put<ISpecification>(environment.serverUrl + this.specificationServiceRoute, specificationRequest, this.httpOptions).pipe(
                 map((body: any) => body),
                 catchError(() => of('Error, could not load Product from api'))
             );

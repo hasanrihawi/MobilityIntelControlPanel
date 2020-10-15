@@ -19,6 +19,7 @@ import { NgxSpinnerModule } from 'ngx-spinner';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UserService } from './user/userService.service';
 import { MainModule } from './main/main.module';
+import { MomentModule } from 'ngx-moment';
 
 @NgModule({
   imports: [
@@ -38,6 +39,7 @@ import { MainModule } from './main/main.module';
     NgsRevealModule,
     AuthModule,
     AppRoutingModule, // must be imported as the last module as it contains the fallback route
+    MomentModule
   ],
   declarations: [AppComponent],
   providers: [NgsRevealConfig, CookieService, UserService],

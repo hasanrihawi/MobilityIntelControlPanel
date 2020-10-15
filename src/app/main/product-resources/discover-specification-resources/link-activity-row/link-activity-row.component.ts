@@ -49,7 +49,18 @@ export class LinkActivityRowComponent implements OnInit {
   getSpecValues(name: string) {
     return name.split(':')[1];
   }
+  convertToLocal(s: Date) {
+   var date =new Date(Date.parse(s.toString()))
+   console.log(date);
 
+    // var date = Date.parse(time);
+    // // return new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    // return new Date(date).toString();
+    var now_utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(),
+    date.getHours(), date.getMinutes(), date.getSeconds());
+
+    return new Date(now_utc);
+  }
   successStatusCount(status: IActivityDayStatusCount[]) {
     var f = status.find(t => t.status.toLowerCase() == "success")?.count | 0;
     return f;

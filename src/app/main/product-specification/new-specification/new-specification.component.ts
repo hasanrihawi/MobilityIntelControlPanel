@@ -59,25 +59,24 @@ export class NewSpecificationComponent implements OnInit {
       if (this.addMore) {
         this.resetComponents();
       } else
-        this.router.navigate(['/DiscoverSpecificationResources', { id: this.productId }]);
+        this.router.navigate(['/DiscoverSpecificationResources', { id: d.referenceId }]);
     });
   }
   reset: EventEmitter<any> = new EventEmitter<any>()
   resetComponents() {
     this.reset.emit(true);
-    this.specificationRequest.attributes =[];
+    this.specificationRequest.attributes = [];
   }
   addMore: boolean = false;
   ngOnInit(): void {
     this.spinner.show();
-    this.productResourcesService.getProductById$( this.productId
+    this.productResourcesService.getProductById$(this.productId
     ).subscribe(g => {
       this.productInfo = g;
       this.productResourcesService.getCategoriesByName$(this.productInfo.categoryName).subscribe(f => {
         this.categoryItems = f;
         this.mandatoryItems = f.attributes.filter(g => g.isEditionAttribute == true).map(g => g.name);
         this.spinner.hide();
-
       });
     });
   }

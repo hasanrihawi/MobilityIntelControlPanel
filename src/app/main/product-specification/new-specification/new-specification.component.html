@@ -25,7 +25,8 @@
                     <div class="card-body">
                         <div class="row row-sm">
                             <div class="col-lg-7 col-sm-12" *ngFor="let item of categoryItems.attributes">
-                                <app-select-attr (selectedItem)="selectedItem($event)" [attributeInfo]="item" [reset]="reset">
+                                <app-select-attr (selectedItem)="selectedItem($event)" [attributeInfo]="item"
+                                    [reset]="reset">
                                 </app-select-attr>
                             </div>
                         </div>
@@ -37,7 +38,7 @@
                                     </div>
                                 </div>
                                 <div *ngIf="categoryItems.name" class="form-row ">
-                                 
+
                                     <div class="form-group col-sm-6">
                                         <button (click)="submit()" style="width: 100%; height: 30px;"
                                             class="btn btn-raised btn-wave mb-2 w-xs purple">
@@ -45,13 +46,13 @@
                                         </button>
                                     </div>
                                     <div class="form-group col-sm-3">
-                                      
+
                                         <label class="ui-check ui-check-md">
-                                          <input type="checkbox" class="appCheckbox"  [(ngModel)]="addMore" />
-                                          <i class="white"></i>
-                                         Add More?
+                                            <input type="checkbox" class="appCheckbox" [(ngModel)]="addMore" />
+                                            <i class="white"></i>
+                                            Add More?
                                         </label>
-                                  </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
