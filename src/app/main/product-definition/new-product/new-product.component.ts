@@ -47,7 +47,7 @@ export class NewProductComponent implements OnInit {
           }
           return Iopt;
         });
-        this.brandItems= result[1].map((g) => {
+        this.brandItems = result[1].map((g) => {
           let Iopt: IOption = {
             label: g.name,
             value: g.name

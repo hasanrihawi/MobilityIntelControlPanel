@@ -10,6 +10,7 @@ import { Logger, untilDestroyed } from '@core';
 import { I18nService } from '@app/i18n';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { CookieService } from 'ngx-cookie-service';
+
 const log = new Logger('App');
 
 @Component({
@@ -37,8 +38,6 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     if (!this.cookieService.get('themeColor')) this.renderer.addClass(document.body, 'bg-dark');
     else this.renderer.removeClass(document.body, 'bg-dark');
-
-    log.debug('init');
 
     // Setup translations
     this.i18nService.init(environment.defaultLanguage, environment.supportedLanguages);

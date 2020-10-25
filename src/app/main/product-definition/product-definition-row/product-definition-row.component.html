@@ -6,8 +6,7 @@
     </div>
 </td>
 <td>
-    <span  class="text-success"> Activated</span>
-
+    <span class="text-success"> Activated</span>
     <!-- <span *ngIf="value.isActive" class="text-success"> Activated</span>
     <span *ngIf="!value.isActive" class="text-danger"> Not Active</span> -->
 </td>
@@ -16,7 +15,8 @@
         <div class="col-12 center">
             <a style="color: #ed5fd6; font-size: 16px;" class="bold text-sm">
                 <div class="row row-sm">
-                    <div  [routerLink]="['/ProductSpecification',{ id: value.referenceId} ]"  class="col-12 text-center">View</div>
+                    <div [routerLink]="['/ProductSpecification',{ id: value.referenceId} ]" class="col-12 text-center">
+                        View</div>
                 </div>
             </a>
         </div>
