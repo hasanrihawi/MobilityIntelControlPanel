@@ -1,17 +1,18 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
-import { ICategory, IBrand } from '@app/main/models/cartegory.model';
+import { ICategory, IBrand, ISelectedItem } from '@app/main/models/cartegory.model';
 import { Observable } from 'rxjs';
 import { IProduct, IProductResponce } from '@app/main/models/products.model';
-import { ISpecification } from '@app/main/models/specification.model';
+import { ISpecification, ISpecificationAttribute, ISpecificationRequest } from '@app/main/models/specification.model';
 import { IProvider } from '@app/main/models/provider.model';
 import { ProductResourcesService } from '../product-resources.service';
 import { IFilterSelected } from '@app/home/models/attributes.model';
 import { IOption } from 'ng-select';
-import { map, finalize } from 'rxjs/operators';
+import { map, finalize, tap, retry } from 'rxjs/operators';
 import { isSyntheticPropertyOrListener } from '@angular/compiler/src/render3/util';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { zip } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'add-productresources',
@@ -22,17 +23,18 @@ export class AddProductResourcesComponent implements OnInit {
   constructor(
     revealConfig: NgsRevealConfig,
     private productResources: ProductResourcesService,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private router: Router
   ) {
     revealConfig.duration = 500;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
-  selectedCategory: string;
+  selectedCategoryString: string;
   selectedBrand: string;
   selectedProvider: string;
   selectedProduct: string;
   selectedSpec: string;
-  categories: Observable<ICategory[]>;
+  categories: ICategory[];
   brands: Observable<IBrand[]>;
   products: Observable<IProduct[]>;
   specification: Observable<ISpecification[]>;
@@ -41,20 +43,23 @@ export class AddProductResourcesComponent implements OnInit {
 
   ngOnInit() {
     this.spinner.show('loader');
-    this.categories = this.productResources.getCategories$();
+    this.productResources.getCategories$().subscribe(g => {
+      this.categories = g
+    });
+
     this.brands = this.productResources.getBrands$();
     this.providers = this.productResources.getProvider$();
-    zip(this.categories, this.brands, this.providers).subscribe(
+    zip(this.brands, this.providers).subscribe(
       result => this.spinner.hide('loader'), // result is an array with the responses [respA, respB]
     );
   }
 
   getProducts() {
-    if (this.selectedBrand && this.selectedCategory) {
-    this.spinner.show('loader');
+    if (this.selectedBrand && this.selectedCategoryString) {
+      this.spinner.show('loader');
       this.productResources.getProduct$({
         brandNames: [this.selectedBrand],
-        categoryNames: [this.selectedCategory]
+        categoryNames: [this.selectedCategoryString]
       }).pipe(
         map((body: IProductResponce) => {
           return body.result.map(g => {
@@ -64,22 +69,30 @@ export class AddProductResourcesComponent implements OnInit {
             }
             return Iopt;
           })
-        }       
+        }
         )
       ).subscribe(g => {
         this.productList = g;
         this.spinner.hide('loader');
       });
+      this.categoryDetails = this.categories.find(g => g.name == this.selectedCategoryString);
     }
   }
+  showNoSpecMessage: boolean = false;
+  showCategoryDetails: boolean = false;
+  categoryDetails: ICategory;
   productList: any;
   specList: any;
+  allSpecDetails: ISpecification[];
   getSpec() {
     if (this.selectedProduct) {
-    this.spinner.show('loader');
+      this.spinner.show('loader');
       this.productResources.getSpecification$({
         productReferenceId: this.selectedProduct
       }).pipe(
+        tap((data) => {
+          this.allSpecDetails = data;
+        }),
         map((body: ISpecification[]) => {
           return body.map(g => {
             let Iopt: IOption = {
@@ -93,7 +106,7 @@ export class AddProductResourcesComponent implements OnInit {
       ).subscribe(g => {
         this.specList = g;
         this.spinner.hide('loader');
-      });;
+      });
     }
   }
   checkText() {
@@ -111,7 +124,6 @@ export class AddProductResourcesComponent implements OnInit {
     if (!this.urls) {
       return;
     }
-    console.log(this.selectedSpec);
     this.spinner.show('loader');
     this.ableToSave = false;
     var itemsInTextArea = this.urls.split("\n");
@@ -123,5 +135,119 @@ export class AddProductResourcesComponent implements OnInit {
       this.urls = "";
       this.spinner.hide('loader');
     });
+  }
+
+  filteredSpecItem: ISpecification[];
+  specFilter: ISelectedItem[] = [];
+
+  selectedFilterItem(item: ISelectedItem) {
+    this.specFilter = this.specFilter.filter(g => g.name != item.name);
+    this.specFilter.push(item);
+    this.updateSpecWithFilterSelection();
+    if (this.specList.length == 0) {
+      this.showNoSpecMessage = true;
+    } else
+      this.showNoSpecMessage = false;
+  }
+private updateSpecWithFilterSelection(){
+  this.filteredSpecItem = this.filterSpecAction(this.specFilter);
+  this.specList = this.filteredSpecItem.map(this.toIOption)
+}
+  private toIOption(t: any) {
+    let Iopt: IOption = {
+      label: t.name,
+      value: t.referenceId
+    }
+    return Iopt;
+  }
+  private filterSpecAction(item: ISelectedItem[]) {
+    return this.allSpecDetails.filter(g => {
+      var att = g.attributes.filter(e => item.map(g => g.name).includes(e.attributeName));
+      if (att.length != item.length) return false;
+      var rowBol = false;
+      for (let index = 0; index < att.length; index++) {
+        for (let wx = 0; wx < item.length; wx++) {
+          if (att[index].attributeValue == item[wx].value) {
+            rowBol = true;
+            break;
+          } else {
+            rowBol = false;
+          }
+        }
+        if (!rowBol) return false;
+      }
+      return rowBol;
+    });
+  }
+  mandatoryItems: string[];
+  mandatoryFieldIsMissing: boolean;
+  mandatoryFieldIsMissingMsg: string;
+  specificationRequest: ISpecificationRequest = new ISpecificationRequest();
+
+  addSpecification() {
+    this.spinner.show('loader');
+
+    this.mandatoryFieldIsMissing = false;
+    this.mandatoryItems = this.categoryDetails.attributes.filter(g => g.isEditionAttribute == true).map(g => g.name);
+
+    this.specificationRequest = {
+      productReferenceId: this.selectedProduct,
+      attributes: this.specFilter.map(t => {
+        let result: ISpecificationAttribute = {
+          attributeName: t.name,
+          attributeValue: t.value
+        }
+        return result;
+      })
+    }
+    if (this.specificationRequest.attributes.length == 0) {
+      this.mandatoryFieldIsMissing = true;
+      this.mandatoryFieldIsMissingMsg = "Please add the product specifications before submit";
+      this.spinner.hide('loader')
+      return;
+    }
+    this.mandatoryFieldIsMissingMsg = "Please make sure you have add all mandatory fields:"
+    this.mandatoryItems.forEach(element => {
+      if (!this.specificationRequest.attributes.find(g => g.attributeName == element)) {
+        this.mandatoryFieldIsMissing = true;
+        this.mandatoryFieldIsMissingMsg += " " + element;
+      }
+    });
+    if (this.mandatoryFieldIsMissing) {
+      this.spinner.hide('loader')
+      return;
+    }
+    this.productResources.addSpecification(this.specificationRequest).subscribe(d => {
+      this.spinner.hide('loader')
+      this.getSpec();
+      this.selectedSpec = d.referenceId;
+      this.hideFilter();
+    });
+
+
+    // this.router.navigate(['/NewSpecification', { id: this.selectedProduct }]);
+  }
+  refresh() {
+    this.getSpec();
+    this.hideFilter();
+
+  }
+  hideFilter() {
+    this.showCategoryDetails = false;
+    this.showNoSpecMessage = false;
+    this.mandatoryFieldIsMissing= false;
+    this.specFilter = [];
+
+  }
+  copySelectedSpecToClipboard() {
+    this.copyToClipboard(this.allSpecDetails?.find(g => g.referenceId == this.selectedSpec)?.name);
+  }
+  copyToClipboard(item: string) {
+    document.addEventListener('copy', (e: ClipboardEvent) => {
+      e.clipboardData.setData('text/plain', (item));
+      e.preventDefault();
+      document.removeEventListener('copy', null);
+    });
+    document.execCommand('copy');
   }
 }

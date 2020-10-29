@@ -23,10 +23,11 @@
                             <div class="form-row">
                                 <div class="form-group col-sm-6">
                                     <label>*Category</label>
-                                    <select [(ngModel)]="selectedCategory" name="Category" (change)="getProducts()"
+                                    <select [(ngModel)]="selectedCategoryString" name="Category"
+                                        (change)="getProducts()"
                                         class="form-control form-control-sm select2-hidden-accessible"
                                         data-minimum-results-for-search="Infinity" aria-hidden="true">
-                                        <option class="selectOptions" *ngFor="let item of categories | async"
+                                        <option class="selectOptions" *ngFor="let item of categories"
                                             [ngValue]="item.name">
                                             {{item.name}}</option>
                                     </select>
@@ -55,12 +56,54 @@
                                     </ng-select>
                                 </div>
                             </div>
+                            <div *ngIf="showCategoryDetails" class="form-row">
+                                <div class="col-md-6">
+                                    <div  [ngsReveal]="{ reset: false }" class="card">
+                                        <div class="card-header">
+                                            <strong>Specification Filters</strong>
+                                        </div>
+                                        <div class="card-body">
+                                                <div  class="form-group row">
+                                                    <div class="col-lg-6 col-sm-12" *ngFor="let item of categoryDetails.attributes">
+                                                        <app-select-attr (selectedItem)="selectedFilterItem($event)"
+                                                            [attributeInfo]="item">
+                                                        </app-select-attr>
+                                                    </div>
+                                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="form-group col-lg-12 col-sm-12">
+                                    <label>Specification Filters</label>
+                                    <div class="col-lg-6 col-sm-12" *ngFor="let item of categoryDetails.attributes">
+                                        <app-select-attr (selectedItem)="selectedFilterItem($event)"
+                                            [attributeInfo]="item">
+                                        </app-select-attr>
+                                    </div>
+                                </div> -->
+                            </div>
                             <div class="form-row">
-                                <div class="form-group col-lg-12 col-sm-12">
+                                <div class="form-group col-lg-10 col-sm-12">
                                     <label>*Product Specification</label>
-
                                     <ng-select [(ngModel)]="selectedSpec" name="Specification" [options]="specList">
                                     </ng-select>
+                                    <label class="text-warning" *ngIf="showNoSpecMessage && showCategoryDetails">The
+                                        Selected Specification Not
+                                        Exist. if you see this should be exist. you can <a class="text-info"  
+                                            (click)="addSpecification()">press here to add it</a> </label>
+                                            <div *ngIf="mandatoryFieldIsMissing" class="form-row ">
+                                                <div class="form-group col-sm-6">
+                                                    <label class="text-danger">{{mandatoryFieldIsMissingMsg}}</label>
+                                                </div>
+                                            </div>
+
+                                </div>
+                                <div class="form-group col-lg-2 col-sm-6">
+                                    <div class="flex"><label></label> </div>
+                                    <a (click)="refresh()" class="btn btn-raised btn-wave   p-2  purple">  <i class="fas fa-sync-alt "></i> </a>
+                                     <a (click)="copySelectedSpecToClipboard()" class="btn btn-raised btn-wave p-2 purple "><i class="fas fa-copy "></i></a>
+                                    <a *ngIf="selectedProduct" (click)="showCategoryDetails=!showCategoryDetails"
+                                        class="btn btn-raised btn-wave  p-1 purple">Filter</a>
                                 </div>
                             </div>
                             <div class="form-row">

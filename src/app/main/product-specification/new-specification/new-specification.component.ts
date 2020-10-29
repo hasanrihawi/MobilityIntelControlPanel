@@ -62,6 +62,7 @@ export class NewSpecificationComponent implements OnInit {
         this.router.navigate(['/DiscoverSpecificationResources', { id: d.referenceId }]);
     });
   }
+
   reset: EventEmitter<any> = new EventEmitter<any>()
   resetComponents() {
     this.reset.emit(true);
