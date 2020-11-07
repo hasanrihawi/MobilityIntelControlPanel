@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
-import { ICategory, IBrand, ISelectedItem } from '@app/main/models/cartegory.model';
+import { ICategory, IBrand, ISelectedItem, IAttributeValue } from '@app/main/models/cartegory.model';
 import { Observable } from 'rxjs';
 import { IProduct, IProductResponce } from '@app/main/models/products.model';
 import { ISpecification, ISpecificationAttribute, ISpecificationRequest } from '@app/main/models/specification.model';
@@ -149,10 +149,10 @@ export class AddProductResourcesComponent implements OnInit {
     } else
       this.showNoSpecMessage = false;
   }
-private updateSpecWithFilterSelection(){
-  this.filteredSpecItem = this.filterSpecAction(this.specFilter);
-  this.specList = this.filteredSpecItem.map(this.toIOption)
-}
+  private updateSpecWithFilterSelection() {
+    this.filteredSpecItem = this.filterSpecAction(this.specFilter);
+    this.specList = this.filteredSpecItem.map(this.toIOption)
+  }
   private toIOption(t: any) {
     let Iopt: IOption = {
       label: t.name,
@@ -225,6 +225,8 @@ private updateSpecWithFilterSelection(){
     });
 
 
+
+
     // this.router.navigate(['/NewSpecification', { id: this.selectedProduct }]);
   }
   refresh() {
@@ -232,13 +234,31 @@ private updateSpecWithFilterSelection(){
     this.hideFilter();
 
   }
+  defaultSelectedItem: { key: string, value: string }[]
+  defaultItem(item: IAttributeValue) {
+    var result = this.defaultSelectedItem?.find(g => g.key == item.name);
+    return result?.value || " ";
+  }
   hideFilter() {
     this.showCategoryDetails = false;
     this.showNoSpecMessage = false;
-    this.mandatoryFieldIsMissing= false;
+    this.mandatoryFieldIsMissing = false;
     this.specFilter = [];
 
   }
+  
+  specHasSelected() {
+    var selectedSpec = this.allSpecDetails?.find(g => g.referenceId == this.selectedSpec);
+    if (selectedSpec) {
+      this.defaultSelectedItem = selectedSpec.attributes.map(g => {
+        let tt: { key: string, value: string } = { key: g.attributeName, value: g.attributeValue };
+        return tt;
+      })
+    }
+    this.hideFilter();
+  }
+
+    
   copySelectedSpecToClipboard() {
     this.copyToClipboard(this.allSpecDetails?.find(g => g.referenceId == this.selectedSpec)?.name);
   }

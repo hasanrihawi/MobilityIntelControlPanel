@@ -10,7 +10,8 @@ import { Subject } from 'rxjs';
 })
 export class SelectAttrComponent implements OnInit {
   @Input() attributeInfo: IAttributeValue;
-  @Input() reset:EventEmitter<any> = new EventEmitter<any>();
+  @Input() reset: EventEmitter<any> = new EventEmitter<any>();
+  @Input() defaultItem: string;
   @Output() selectedItem = new EventEmitter<ISelectedItem>();
   constructor() { }
   items: any;
@@ -23,8 +24,13 @@ export class SelectAttrComponent implements OnInit {
       }
       return Iopt;
     });
+    if (this.defaultItem)
+      this.selectedItemField = this.defaultItem;
+    else
+      this.selectedItemField = "";
+
     this.reset.subscribe((d: any) => {
-          this.selectedItemField="";
+      this.selectedItemField = "";
     });
   }
   select() {
