@@ -232,19 +232,19 @@ export class AddProductResourcesComponent implements OnInit {
   refresh() {
     this.getSpec();
     this.hideFilter();
+    this.selectedSpec=""
 
   }
   defaultSelectedItem: { key: string, value: string }[]
   defaultItem(item: IAttributeValue) {
     var result = this.defaultSelectedItem?.find(g => g.key == item.name);
-    return result?.value || " ";
+    return result?.value || "";
   }
   hideFilter() {
     this.showCategoryDetails = false;
     this.showNoSpecMessage = false;
     this.mandatoryFieldIsMissing = false;
     this.specFilter = [];
-
   }
   
   specHasSelected() {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewEncapsulation } from '@angular/core';
 import { ICategory, IAttributeValue, ISelectedItem } from '@app/main/models/cartegory.model';
 import { IOption } from 'ng-select';
 import { Subject } from 'rxjs';
@@ -6,7 +6,8 @@ import { Subject } from 'rxjs';
 @Component({
   selector: 'app-select-attr',
   templateUrl: './select-attr.component.html',
-  styleUrls: ['./select-attr.component.scss']
+  styleUrls: ['./select-attr.component.scss'],
+  encapsulation: ViewEncapsulation.None
 })
 export class SelectAttrComponent implements OnInit {
   @Input() attributeInfo: IAttributeValue;
@@ -24,8 +25,14 @@ export class SelectAttrComponent implements OnInit {
       }
       return Iopt;
     });
-    if (this.defaultItem)
+    if (this.defaultItem){
       this.selectedItemField = this.defaultItem;
+      let item: ISelectedItem = {
+        name: this.attributeInfo.name,
+        value: this.selectedItemField
+      }
+      this.selectedItem.emit(item);
+    }
     else
       this.selectedItemField = "";
 
