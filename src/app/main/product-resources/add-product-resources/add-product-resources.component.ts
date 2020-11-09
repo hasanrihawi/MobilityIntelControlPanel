@@ -59,7 +59,9 @@ export class AddProductResourcesComponent implements OnInit {
       this.spinner.show('loader');
       this.productResources.getProduct$({
         brandNames: [this.selectedBrand],
-        categoryNames: [this.selectedCategoryString]
+        categoryNames: [this.selectedCategoryString],
+        skip:0,
+        take:10000
       }).pipe(
         map((body: IProductResponce) => {
           return body.result.map(g => {
