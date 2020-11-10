@@ -90,7 +90,9 @@ export class AddProductResourcesComponent implements OnInit {
     if (this.selectedProduct) {
       this.spinner.show('loader');
       this.productResources.getSpecification$({
-        productReferenceId: this.selectedProduct
+        productReferenceId: this.selectedProduct,
+        take:10000,
+        skip:0
       }).pipe(
         tap((data) => {
           this.allSpecDetails = data;

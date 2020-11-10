@@ -54,7 +54,9 @@ export class ProductResourceNavigationComponent implements OnInit {
       this.spinner.show('loader');
       this.productResources.getProduct$({
         brandNames: [this.selectedBrand],
-        categoryNames: [this.selectedCategory]
+        categoryNames: [this.selectedCategory],
+        take:10000,
+        skip:0
       }).pipe(
         map((body: IProductResponce) => {
           return body.result.map(g => {
@@ -88,7 +90,9 @@ export class ProductResourceNavigationComponent implements OnInit {
     if (this.selectedProduct) {
       this.spinner.show('loader');
       this.productResources.getSpecification$({
-        productReferenceId: this.selectedProduct
+        productReferenceId: this.selectedProduct,
+        take:10000,
+        skip:0
       }).pipe(
         map((body: ISpecification[]) => {
           return body.map(g => {
