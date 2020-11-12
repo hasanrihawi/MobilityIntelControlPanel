@@ -30,17 +30,18 @@
                         <thead style="overflow: hidden;">
                             <tr *ngIf="searchResults">
                                 <th class="d-none"><span class="text-muted"></span></th>
-                                <th class="text-muted text-center"><span >Required Specifications</span></th>
+                                <th class="text-muted text-center"><span>Required Specifications</span></th>
                                 <th><span class="text-muted text-center"></span></th>
-                                <th  class="text-muted text-center"><span>Secondary Specifications:</span></th>
+                                <th class="text-muted text-center"><span>Secondary Specifications:</span></th>
                                 <th><span class="text-muted text-center"></span></th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let item of searchResults" app-product-spec-row [value]="item" (onDelete)="onDeleteItem($event)"  >
+                            <tr *ngFor="let item of searchResults" app-product-spec-row [value]="item"
+                                (onDelete)="onDeleteItem($event)">
                             </tr>
                         </tbody>
-                      </table>
+                    </table>
                 </div>
             </div>
         </div>

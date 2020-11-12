@@ -17,16 +17,17 @@
 <div class="padding " style="padding-top: 0px;">
     <div class="row">
         <div class="col-4">
-            app-product-name-header
+            <!-- <app-product-name-header *ngIf="prodId" [productId]="prodId"></app-product-name-header> -->
+            <app-specification-header *ngIf="specificationDetails" [specificationDetails]="specificationDetails">
+            </app-specification-header>
         </div>
         <div class="col-12 ">
             <div style="min-height: 550px; overflow: hidden; " [ngsReveal]="{ reset: false }" class="card pb-5">
-                <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)"
-                    type="ball-grid-pulse" size="default">
+                <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
                     <p style="margin-top: 45px; color: white;"></p>
                 </ngx-spinner>
                 <div class="p-4">
-                    <table datatable #datatable [dtOptions]="dtOptions"  [dtTrigger]="dtTrigger" id="datatable"
+                    <table datatable #datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" id="datatable"
                         class="table table-theme table-row v-middle" data-plugin="dataTable">
                         <thead style="overflow: hidden;">
                             <tr>
@@ -41,10 +42,10 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let item of searchResults" app-link-activity-row [showProductInfo]="false" [linkActivityInfo]="item">
+                            <tr *ngFor="let item of searchResults" app-link-activity-row [showProductInfo]="false"
+                                [linkActivityInfo]="item">
                             </tr>
                         </tbody>
-                      
                     </table>
                 </div>
             </div>

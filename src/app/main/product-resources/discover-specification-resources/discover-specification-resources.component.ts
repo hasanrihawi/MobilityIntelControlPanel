@@ -5,6 +5,7 @@ import { Subject } from 'rxjs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ISpecification } from '@app/main/models/specification.model';
 
 @Component({
   selector: 'app-discover-specification-resources',
@@ -14,17 +15,25 @@ import { NgxSpinnerService } from 'ngx-spinner';
 export class DiscoverSpecificationResourcesComponent implements OnInit, OnDestroy {
   constructor(private productResourcesService: ProductResourcesService,
     private modalService: NgbModal, private route: ActivatedRoute, private router: Router,
-    private spinner: NgxSpinnerService) { }
+    private spinner: NgxSpinnerService) {
+
+  }
   ngOnDestroy(): void {
     this.dtTrigger.unsubscribe();
   }
+  prodId: string;
   dtOptions: DataTables.Settings = {};
   dtTrigger: Subject<void> = new Subject<void>();
   specId: string;
+  specificationDetails: ISpecification;
   ngOnInit(): void {
     this.spinner.show();
     this.initiateDatatable();
     this.specId = this.route.snapshot.paramMap.get('id');
+    this.productResourcesService.getSpecificationById$(this.specId).subscribe(h => {
+      // this.prodId = h.productReferenceId;
+      this.specificationDetails = h;
+    });
     if (!this.specId) {
       return // do action here
     }

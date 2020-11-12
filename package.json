@@ -45,6 +45,7 @@
     "moment": "^2.29.1",
     "ng-apexcharts": "^1.5.1",
     "ng-select": "^1.0.2",
+    "ng-snotify": "^9.0.1",
     "ngx-cookie-service": "^10.0.1",
     "ngx-mask": "^10.0.1",
     "ngx-moment": "^5.0.0",

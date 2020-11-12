@@ -13,6 +13,8 @@ import { isSyntheticPropertyOrListener } from '@angular/compiler/src/render3/uti
 import { NgxSpinnerService } from 'ngx-spinner';
 import { zip } from 'rxjs';
 import { Router } from '@angular/router';
+import { SnotifyPosition, SnotifyService } from 'ng-snotify';
+
 
 @Component({
   selector: 'add-productresources',
@@ -24,6 +26,7 @@ export class AddProductResourcesComponent implements OnInit {
     revealConfig: NgsRevealConfig,
     private productResources: ProductResourcesService,
     private spinner: NgxSpinnerService,
+    private snotifyService: SnotifyService,
     private router: Router
   ) {
     revealConfig.duration = 500;
@@ -45,6 +48,8 @@ export class AddProductResourcesComponent implements OnInit {
     this.spinner.show('loader');
     this.productResources.getCategories$().subscribe(g => {
       this.categories = g
+     
+    
     });
 
     this.brands = this.productResources.getBrands$();
@@ -55,6 +60,7 @@ export class AddProductResourcesComponent implements OnInit {
   }
 
   getProducts() {
+  
     if (this.selectedBrand && this.selectedCategoryString) {
       this.spinner.show('loader');
       this.productResources.getProduct$({
@@ -137,6 +143,16 @@ export class AddProductResourcesComponent implements OnInit {
       urls: itemsInTextArea
     }).subscribe(g => {
       this.urls = "";
+      this.snotifyService.success("Request Has Been Processed,Urls Count To Process:" + g.length,{
+        position: SnotifyPosition.centerTop,
+        timeout:10000,
+      })
+      this.spinner.hide('loader');
+
+    },error=>{
+      this.snotifyService.error("URLs not Added, please check your input",{
+        position: SnotifyPosition.centerTop
+      })
       this.spinner.hide('loader');
     });
   }
@@ -190,10 +206,8 @@ export class AddProductResourcesComponent implements OnInit {
 
   addSpecification() {
     this.spinner.show('loader');
-
     this.mandatoryFieldIsMissing = false;
     this.mandatoryItems = this.categoryDetails.attributes.filter(g => g.isEditionAttribute == true).map(g => g.name);
-
     this.specificationRequest = {
       productReferenceId: this.selectedProduct,
       attributes: this.specFilter.map(t => {
@@ -226,11 +240,11 @@ export class AddProductResourcesComponent implements OnInit {
       this.getSpec();
       this.selectedSpec = d.referenceId;
       this.hideFilter();
+      this.snotifyService.success("Specification Added Successfully",{
+        position: SnotifyPosition.centerTop,
+        timeout:10000,
+      })
     });
-
-
-
-
     // this.router.navigate(['/NewSpecification', { id: this.selectedProduct }]);
   }
   refresh() {

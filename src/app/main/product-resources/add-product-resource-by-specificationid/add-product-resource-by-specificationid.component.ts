@@ -13,7 +13,7 @@ import { isSyntheticPropertyOrListener } from '@angular/compiler/src/render3/uti
 import { NgxSpinnerService } from 'ngx-spinner';
 import { zip } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-
+import { SnotifyPosition, SnotifyService } from 'ng-snotify';
 @Component({
   selector: 'app-add-product-resource-by-specificationid',
   templateUrl: './add-product-resource-by-specificationid.component.html',
@@ -25,7 +25,8 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
     revealConfig: NgsRevealConfig,
     private productResources: ProductResourcesService,
     private spinner: NgxSpinnerService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private snotifyService: SnotifyService
   ) {
     revealConfig.duration = 500;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
@@ -33,7 +34,7 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
   selectedProvider: string;
   providers: Observable<IProvider[]>;
   personalInfo = false;
- specId = this.route.snapshot.paramMap.get('id');
+  specId = this.route.snapshot.paramMap.get('id');
   ngOnInit() {
     this.specId = this.route.snapshot.paramMap.get('id');
     this.spinner.show('loader');
@@ -41,6 +42,7 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
     zip(this.providers).subscribe(
       result => this.spinner.hide('loader'), // result is an array with the responses [respA, respB]
     );
+
   }
   specList: any;
   checkText() {
@@ -67,6 +69,10 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
       urls: itemsInTextArea
     }).subscribe(g => {
       this.urls = "";
+      this.snotifyService.success("Request Has Been Processed", {
+        position: SnotifyPosition.centerTop,
+        timeout: 5000,
+      })
       this.spinner.hide('loader');
     });
   }

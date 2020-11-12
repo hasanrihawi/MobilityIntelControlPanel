@@ -9,7 +9,7 @@ import { IProduct, IProductForAdd, IProductResponce } from '../models/products.m
 import { ISpecification, ISpecificationRequest } from '../models/specification.model';
 import { IProvider } from '../models/provider.model';
 import { ISearchCriteria } from '../models/searchResponse.model';
-import { IProductResourceRequest, ILinkActivityInfoResponse } from '../models/productResource.model';
+import { IProductResourceRequest, ILinkActivityInfoResponse, ILinkActivityInfo } from '../models/productResource.model';
 import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLinks.model';
 
 @Injectable({
@@ -82,6 +82,14 @@ export class ProductResourcesService {
                 map((body: any) => body.result),
                 catchError(() => of('Error, could not load Specification from api')));
     }
+
+    getSpecificationById$(id: string): Observable<ISpecification> {
+        return this.http
+            .get<ISpecification>(environment.serverUrl + this.specificationServiceRoute +  "/" +  id,  this.httpOptions)
+            .pipe(
+                map((body: any) => body),
+                catchError(() => of('Error, could not load Specification from api')));
+    }
     getProvider$(): Observable<any> {
         var context: ISearchCriteria = {
         };
@@ -92,9 +100,9 @@ export class ProductResourcesService {
                 catchError(() => of('Error, could not load Provider to api')));
     }
 
-    postUrls$(context: IProductResourceRequest): Observable<any> {
+    postUrls$(context: IProductResourceRequest): Observable<ILinkActivityInfo[]> {
         return this.http
-            .put<ISpecification[]>(environment.serverUrl + this.linksRoute, context, this.httpOptions)
+            .put<ILinkActivityInfo[]>(environment.serverUrl + this.linksRoute, context, this.httpOptions)
             ;
     }
 

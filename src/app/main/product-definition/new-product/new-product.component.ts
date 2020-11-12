@@ -8,6 +8,7 @@ import { IOption } from 'ng-select';
 import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { ProductResourcesService } from '@app/main/product-resources/product-resources.service';
+import { SnotifyPosition, SnotifyService } from 'ng-snotify';
 
 @Component({
   selector: 'app-new-product',
@@ -21,6 +22,7 @@ export class NewProductComponent implements OnInit {
     private productResources: ProductResourcesService,
     private spinner: NgxSpinnerService,
     private router: Router,
+    private snotifyService: SnotifyService,
     private productResourcesService: ProductResourcesService
   ) {
     revealConfig.duration = 500;
@@ -68,6 +70,10 @@ export class NewProductComponent implements OnInit {
       name: this.productName
     }).subscribe(g => {
       this.spinner.hide('loader');
+      this.snotifyService.success("Product Added Successfully", {
+        position: SnotifyPosition.centerTop,
+        timeout: 5000,
+      })
       this.router.navigate(['/NewSpecification', { id: g.referenceId }]);
     });
   }

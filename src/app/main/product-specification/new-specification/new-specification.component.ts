@@ -5,6 +5,7 @@ import { ProductResourcesService } from '@app/main/product-resources/product-res
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { IProduct } from '@app/main/models/products.model';
+import { SnotifyPosition, SnotifyService } from 'ng-snotify';
 
 @Component({
   selector: 'app-new-specification',
@@ -14,6 +15,7 @@ import { IProduct } from '@app/main/models/products.model';
 export class NewSpecificationComponent implements OnInit {
 
   constructor(private productResourcesService: ProductResourcesService, private route: ActivatedRoute, private router: Router,
+    private snotifyService:SnotifyService,
     private spinner: NgxSpinnerService) {
     this.productId = this.route.snapshot.paramMap.get('id');
     this.specificationRequest = { attributes: [], productReferenceId: this.productId };
@@ -56,6 +58,10 @@ export class NewSpecificationComponent implements OnInit {
     this.spinner.show();
     this.productResourcesService.addSpecification(this.specificationRequest).subscribe(d => {
       this.spinner.hide()
+      this.snotifyService.success("Specification Added Successfully", {
+        position: SnotifyPosition.centerTop,
+        timeout: 5000,
+      })
       if (this.addMore) {
         this.resetComponents();
       } else

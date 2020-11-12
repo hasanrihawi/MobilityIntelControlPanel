@@ -20,7 +20,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UserService } from './user/userService.service';
 import { MainModule } from './main/main.module';
 import { MomentModule } from 'ngx-moment';
-
+import { SnotifyModule, SnotifyService, ToastDefaults } from 'ng-snotify';
 @NgModule({
   imports: [
     BrowserModule,
@@ -39,10 +39,12 @@ import { MomentModule } from 'ngx-moment';
     NgsRevealModule,
     AuthModule,
     AppRoutingModule, // must be imported as the last module as it contains the fallback route
-    MomentModule
+    MomentModule,
+    SnotifyModule
   ],
   declarations: [AppComponent],
-  providers: [NgsRevealConfig, CookieService, UserService],
+  providers: [NgsRevealConfig, CookieService, UserService, { provide: 'SnotifyToastConfig', useValue: ToastDefaults},
+  SnotifyService],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   bootstrap: [AppComponent],
 })
