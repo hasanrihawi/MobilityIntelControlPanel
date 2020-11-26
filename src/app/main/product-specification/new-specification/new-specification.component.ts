@@ -31,6 +31,7 @@ export class NewSpecificationComponent implements OnInit {
       attributeValue: item.value
     })
   }
+  
   categoryItems: ICategory = {
     attributes: [],
     name: "",
@@ -57,10 +58,10 @@ export class NewSpecificationComponent implements OnInit {
       return;
     this.spinner.show();
     this.productResourcesService.addSpecification(this.specificationRequest).subscribe(d => {
-      this.spinner.hide()
+      this.spinner.hide();
       this.snotifyService.success("Specification Added Successfully", {
         position: SnotifyPosition.centerTop,
-        timeout: 5000,
+        timeout: 3000,
       })
       if (this.addMore) {
         this.resetComponents();

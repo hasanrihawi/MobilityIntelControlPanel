@@ -23,6 +23,7 @@ export class ISearchResponse<T> {
     attributeCriteria?: IAttributeCriteria[];
     orderByCriteria?: IOrderByCriteria;
     dayFilter?:string;
+    timeFrameEnum?:string;
   }
   export class IAttributeCriteria {
     attributeKey: string;

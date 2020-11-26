@@ -51,7 +51,7 @@ export class LinkActivityRowComponent implements OnInit {
   }
   convertToLocal(s: Date) {
    var date =new Date(Date.parse(s.toString()))
-   console.log(date);
+  
 
     // var date = Date.parse(time);
     // // return new Date(date.getTime() - date.getTimezoneOffset() * 60000);

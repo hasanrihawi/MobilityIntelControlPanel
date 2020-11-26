@@ -72,7 +72,7 @@ export class NewProductComponent implements OnInit {
       this.spinner.hide('loader');
       this.snotifyService.success("Product Added Successfully", {
         position: SnotifyPosition.centerTop,
-        timeout: 5000,
+        timeout: 3000,
       })
       this.router.navigate(['/NewSpecification', { id: g.referenceId }]);
     });

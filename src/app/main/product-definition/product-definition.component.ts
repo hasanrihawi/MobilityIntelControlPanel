@@ -11,7 +11,8 @@ import { IOption } from 'ng-select';
 import { map } from 'rxjs/operators';
 import { DataTableDirective } from 'angular-datatables';
 import { ISearchCriteria } from '../models/searchResponse.model';
-
+import { ActivatedRoute, Route, Router } from '@angular/router';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-product-definition',
   templateUrl: './product-definition.component.html',
@@ -20,7 +21,7 @@ import { ISearchCriteria } from '../models/searchResponse.model';
 export class ProductDefinitionComponent implements OnInit, OnDestroy {
 
 
-  constructor(private productResourcesService: ProductResourcesService, private modalService: NgbModal,
+  constructor(private productResourcesService: ProductResourcesService, private modalService: NgbModal, private route: ActivatedRoute, private router: Router, private location: Location,
     private spinner: NgxSpinnerService) { }
   @ViewChild(DataTableDirective, { static: false })
   datatableElement: DataTableDirective;
@@ -37,9 +38,19 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
     // this.spinner.show();
     this.categories = this.productResourcesService.getCategories$();
     this.brands = this.productResourcesService.getBrands$();
-    this.initiateDatatable();
-    this.selectedBrand = "Apple";
-    this.selectedCategory = "Phone"
+    this.route.queryParamMap
+      .subscribe((params) => {
+        if (params.has('category') && params.has('brand')) {
+          this.selectedBrand = params.get('brand');
+          this.selectedCategory = params.get('category');
+        } else {
+          this.selectedBrand = "APPLE";
+          this.selectedCategory = "Phone"
+        }
+        this.initiateDatatable();
+      }
+      );
+
 
     // this.productResourcesService.getProduct$({
     //   brandNames:[""],
@@ -59,6 +70,8 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
 
   getProducts() {
     if (this.selectedBrand && this.selectedCategory) {
+      const url = this.router.createUrlTree([], { queryParams: { category: this.selectedCategory, brand: this.selectedBrand } }).toString()
+      this.location.go(url);
       // this.productResourcesService.getProduct$({
       //   brandNames: ["r"],
       //   categoryNames: ["r"]

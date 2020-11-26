@@ -8,6 +8,19 @@
         </div>
     </div>
     <div>
+        <div *ngIf="UiReady" class="row row-sm">
+            <div style="text-align: right;right: 30px;" class="col-11 " >
+                <div  ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
+                <span>Duration</span>
+                    <div class="col-3 btn-group btn-group-toggle">
+                        <label *ngFor="let item of duration; let i = index" ngbButtonLabel
+                            class="btn w-sm mb-1 btn-outline-success bold text-white">
+                            <input ngbButton type="radio" [value]="item.value" /> {{ item.name }}
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
         <table datatable [dtOptions]="dtOptions" id="datatable" class="table table-theme table-row v-middle"
             data-plugin="dataTable">
             <thead style="overflow: hidden;">

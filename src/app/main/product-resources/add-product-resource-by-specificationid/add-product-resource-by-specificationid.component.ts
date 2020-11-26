@@ -71,7 +71,7 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
       this.urls = "";
       this.snotifyService.success("Request Has Been Processed", {
         position: SnotifyPosition.centerTop,
-        timeout: 5000,
+        timeout: 3000,
       })
       this.spinner.hide('loader');
     });
