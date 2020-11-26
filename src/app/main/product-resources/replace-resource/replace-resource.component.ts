@@ -9,10 +9,9 @@ import { IProvider } from '@app/main/models/provider.model';
 @Component({
   selector: 'app-replace-resource',
   templateUrl: './replace-resource.component.html',
-  styleUrls: ['./replace-resource.component.scss']
+  styleUrls: ['./replace-resource.component.scss'],
 })
 export class ReplaceResourceComponent implements OnInit {
-
   constructor(
     revealConfig: NgsRevealConfig,
     private productResources: ProductResourcesService,
@@ -31,18 +30,15 @@ export class ReplaceResourceComponent implements OnInit {
     this.spinner.show('loader');
     this.providers = this.productResources.getProvider$();
     zip(this.providers).subscribe(
-      result => this.spinner.hide('loader'), // result is an array with the responses [respA, respB]
+      (result) => this.spinner.hide('loader') // result is an array with the responses [respA, respB]
     );
   }
   specList: any;
   checkText() {
-    if (this.urls.startsWith(' '))
-      return false;
-    else
-      if (this.urls && this.selectedProvider) {
-        this.ableToSave = true;
-      } else
-        this.ableToSave = false;
+    if (this.urls.startsWith(' ')) return false;
+    else if (this.urls && this.selectedProvider) {
+      this.ableToSave = true;
+    } else this.ableToSave = false;
   }
   urls: string;
   ableToSave: boolean = false;
@@ -53,23 +49,30 @@ export class ReplaceResourceComponent implements OnInit {
     }
     this.spinner.show('loader');
     this.ableToSave = false;
-    var itemsInTextArea = this.urls.split("\n");
-    this.productResources.postUrls$({
-      specificationReferenceId: this.specId,
-      providerReferenceId: this.selectedProvider,
-      urls: itemsInTextArea
-    }).subscribe(g => {
-      console.log(g);
-      this.urls = "";
-      this.productResources.deleteLink(this.linkId).subscribe(f => {
-        that.spinner.hide('loader');
-      }, (error) => {
-        alert('Sorry, a problem occurred, operations did not complete');
-        that.spinner.hide('loader');
-      });
-    }, (error) => {
-      alert('Sorry, a problem occurred, operations did not complete');
-      that.spinner.hide('loader');
-    });
+    var itemsInTextArea = this.urls.split('\n');
+    this.productResources
+      .postUrls$({
+        specificationReferenceId: this.specId,
+        urls: itemsInTextArea,
+      })
+      .subscribe(
+        (g) => {
+          console.log(g);
+          this.urls = '';
+          this.productResources.deleteLink(this.linkId).subscribe(
+            (f) => {
+              that.spinner.hide('loader');
+            },
+            (error) => {
+              alert('Sorry, a problem occurred, operations did not complete');
+              that.spinner.hide('loader');
+            }
+          );
+        },
+        (error) => {
+          alert('Sorry, a problem occurred, operations did not complete');
+          that.spinner.hide('loader');
+        }
+      );
   }
 }
