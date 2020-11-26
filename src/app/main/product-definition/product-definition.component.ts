@@ -43,6 +43,8 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
         if (params.has('category') && params.has('brand')) {
           this.selectedBrand = params.get('brand');
           this.selectedCategory = params.get('category');
+        } else if (params.has('product')) {
+          this.searchCriteria.productName = params.get('product');
         } else {
           this.selectedBrand = "APPLE";
           this.selectedCategory = "Phone"
@@ -97,6 +99,8 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
   search() {
     this.selectedCategory = "";
     this.selectedBrand = "";
+    const url = this.router.createUrlTree([], { queryParams: { product: this.searchCriteria.productName } }).toString()
+    this.location.go(url);
     this.datatableElement.dtInstance.then((dtInstance: DataTables.Api) => {
       dtInstance.draw();
     });
