@@ -33,6 +33,19 @@
     </div>
   </div>
 </td>
+
+<td style="max-width: 250px;" class="text-center">
+  <div *ngIf="!SpecificationUrlsActivitySummaryInfo" class="loading"></div>
+  <div *ngFor="let attr of SpecificationUrlsActivitySummaryInfo" class="col-lg-6 col-sm-12">
+    <div class="row row-sm">
+      <div class="col-lg-6 col-sm-12">
+        <span class="bold small-green-font text-sm"> {{ attr.Name }}</span>
+        <span class="bold text-white text-sm"> {{ attr.Value }} </span>
+      </div>
+    </div>
+  </div>
+</td>
+
 <td style="max-width: 40px;">
   <div *ngIf="proceesed" class="loading"></div>
   <div
