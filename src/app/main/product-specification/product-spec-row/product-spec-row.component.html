@@ -34,14 +34,34 @@
   </div>
 </td>
 
-<td style="max-width: 250px;" class="text-center">
-  <div *ngIf="!SpecificationUrlsActivitySummaryInfo" class="loading"></div>
-  <div *ngFor="let attr of SpecificationUrlsActivitySummaryInfo" class="col-lg-6 col-sm-12">
+<td style="max-width: 100px;" class="text-center">
+  <div class="row">
+    <div class="col-5"></div>
+    <div class="col-6 text-center">
+      <div *ngIf="!SpecificationUrlsActivitySummaryInfo" class="loading"></div>
+    </div>
+  </div>
+  <div *ngFor="let attr of SpecificationUrlsActivitySummaryInfo" class="col-lg-12 col-sm-12">
     <div class="row row-sm">
-      <div class="col-lg-6 col-sm-12">
+      <div class="col-lg-12 col-sm-12">
         <span class="bold small-green-font text-sm"> {{ attr.Name }}</span>
         <span class="bold text-white text-sm"> {{ attr.Value }} </span>
       </div>
+    </div>
+  </div>
+</td>
+
+<td style="max-width: 200px;" class="text-center">
+  <div class="row">
+    <div class="col-4"></div>
+    <div class="col-6 text-center">
+      <div *ngIf="!currentEdition" class="loading"></div>
+    </div>
+  </div>
+  <div *ngIf="currentEdition" class="row row-sm">
+    <div class="col-lg-12 col-sm-12">
+      <span class="bold small-green-font text-sm"> Price</span>
+      <span class="bold text-white text-sm"> {{ currentEdition.currentAverage }} </span>
     </div>
   </div>
 </td>

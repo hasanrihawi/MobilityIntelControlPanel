@@ -11,146 +11,178 @@ import { IProvider } from '../models/provider.model';
 import { ISearchCriteria } from '../models/searchResponse.model';
 import { IProductResourceRequest, ILinkActivityInfoResponse, ILinkActivityInfo } from '../models/productResource.model';
 import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLinks.model';
+import { IEdition } from '../models/editions.model';
 
 @Injectable({
-    providedIn: 'root',
+  providedIn: 'root',
 })
 export class ProductResourcesService {
-    constructor(private http: HttpClient) { }
-    categoryServiceRoute = '/Categories';
-    brandServiceRoute = '/Brands';
-    productServiceRoute = '/Products';
-    specificationServiceRoute = '/Specifications';
-    providerServiceRoute = '/Providers';
-    linksRoute = '/Links';
-    linkActivitesServiceRoute = '/LinkActivities';
-    reportedLinkActivityRoute = '/ReportedLinkActivities';
-    httpOptions = {
-        headers: new HttpHeaders({
-            'Content-Type': 'application/json',
-        }),
+  constructor(private http: HttpClient) {}
+  categoryServiceRoute = '/Categories';
+  brandServiceRoute = '/Brands';
+  productServiceRoute = '/Products';
+  specificationServiceRoute = '/Specifications';
+  editionsServiceRoute = '/Editions';
+  providerServiceRoute = '/Providers';
+  linksRoute = '/Links';
+  linkActivitesServiceRoute = '/LinkActivities';
+  reportedLinkActivityRoute = '/ReportedLinkActivities';
+  httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
+  };
+
+  getBrands$(): Observable<IBrand[]> {
+    return this.http.get<IBrand[]>(environment.serverUrl + this.brandServiceRoute, this.httpOptions).pipe(
+      map((body: any) => body.result),
+      catchError(() => of('Error, could not load brands from api'))
+    );
+  }
+
+  getCategories$(): Observable<ICategory[]> {
+    var context: ISearchCriteria = {
+      isEditionAttribute: false,
     };
+    return this.http
+      .post<ICategory[]>(environment.serverUrl + this.categoryServiceRoute, context, this.httpOptions)
+      .pipe(
+        map((body: any) => body.result),
+        catchError(() => of('Error, could not load categories from api'))
+      );
+  }
 
-    getBrands$(): Observable<IBrand[]> {
-        return this.http.get<IBrand[]>(environment.serverUrl + this.brandServiceRoute, this.httpOptions).pipe(
-            map((body: any) => body.result),
-            catchError(() => of('Error, could not load brands from api'))
-        );
-    }
+  getCategoriesByName$(category: string): Observable<ICategory> {
+    var context: ISearchCriteria = {
+      categoryNames: [category],
+      isEditionAttribute: false,
+    };
+    return this.http.post<ICategory>(environment.serverUrl + this.categoryServiceRoute, context, this.httpOptions).pipe(
+      map((body: any) => body.result[0]),
+      catchError(() => of('Error, could not load categories from api'))
+    );
+  }
 
-    getCategories$(): Observable<ICategory[]> {
-        var context: ISearchCriteria = {
-            isEditionAttribute: false
-        };
-        return this.http.post<ICategory[]>(environment.serverUrl + this.categoryServiceRoute, context, this.httpOptions).pipe(
-            map((body: any) => body.result),
-            catchError(() => of('Error, could not load categories from api'))
-        );
-    }
+  getProduct$(context: ISearchCriteria): Observable<IProductResponce> {
+    return this.http
+      .post<IProductResponce>(environment.serverUrl + this.productServiceRoute, context, this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
 
-    getCategoriesByName$(category: string): Observable<ICategory> {
-        var context: ISearchCriteria = {
-            categoryNames: [category],
-            isEditionAttribute: false
-        };
-        return this.http.post<ICategory>(environment.serverUrl + this.categoryServiceRoute, context, this.httpOptions).pipe(
-            map((body: any) => body.result[0]),
-            catchError(() => of('Error, could not load categories from api'))
-        );
-    }
+  getProductById$(productId: string) {
+    return this.http
+      .get<IProduct>(environment.serverUrl + this.productServiceRoute + '/' + productId, this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
 
-    getProduct$(context: ISearchCriteria): Observable<IProductResponce> {
-        return this.http
-            .post<IProductResponce>(environment.serverUrl + this.productServiceRoute, context, this.httpOptions).pipe(
-                map((body: any) => body),
-                catchError(() => of('Error, could not load Product from api'))
-            );
-    }
+  getSpecification$(context: ISearchCriteria): Observable<any> {
+    return this.http
+      .post<ISpecification[]>(environment.serverUrl + this.specificationServiceRoute, context, this.httpOptions)
+      .pipe(
+        map((body: any) => body.result),
+        catchError(() => of('Error, could not load Specification from api'))
+      );
+  }
 
-    getProductById$(productId: string) {
-        return this.http
-            .get<IProduct>(environment.serverUrl + this.productServiceRoute + "/" + productId, this.httpOptions).pipe(
-                map((body: any) => body),
-                catchError(() => of('Error, could not load Product from api'))
-            );
-    }
+  getEditionById$(referenceId: string): Observable<IEdition> {
+    return this.http
+      .get<IEdition>(environment.serverUrl + this.editionsServiceRoute + '/' + referenceId, this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not search from api'))
+      );
+  }
 
-    getSpecification$(context: ISearchCriteria): Observable<any> {
-        return this.http
-            .post<ISpecification[]>(environment.serverUrl + this.specificationServiceRoute, context, this.httpOptions)
-            .pipe(
-                map((body: any) => body.result),
-                catchError(() => of('Error, could not load Specification from api')));
-    }
+  getSpecificationById$(id: string): Observable<ISpecification> {
+    return this.http
+      .get<ISpecification>(environment.serverUrl + this.specificationServiceRoute + '/' + id, this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Specification from api'))
+      );
+  }
+  getProvider$(): Observable<any> {
+    var context: ISearchCriteria = {};
+    return this.http
+      .post<IProvider[]>(environment.serverUrl + this.providerServiceRoute, context, this.httpOptions)
+      .pipe(
+        map((body: any) => body.result),
+        catchError(() => of('Error, could not load Provider to api'))
+      );
+  }
 
-    getSpecificationById$(id: string): Observable<ISpecification> {
-        return this.http
-            .get<ISpecification>(environment.serverUrl + this.specificationServiceRoute +  "/" +  id,  this.httpOptions)
-            .pipe(
-                map((body: any) => body),
-                catchError(() => of('Error, could not load Specification from api')));
-    }
-    getProvider$(): Observable<any> {
-        var context: ISearchCriteria = {
-        };
-        return this.http
-            .post<IProvider[]>(environment.serverUrl + this.providerServiceRoute, context, this.httpOptions)
-            .pipe(
-                map((body: any) => body.result),
-                catchError(() => of('Error, could not load Provider to api')));
-    }
+  postUrls$(context: IProductResourceRequest): Observable<ILinkActivityInfo[]> {
+    return this.http.put<ILinkActivityInfo[]>(environment.serverUrl + this.linksRoute, context, this.httpOptions);
+  }
 
-    postUrls$(context: IProductResourceRequest): Observable<ILinkActivityInfo[]> {
-        return this.http
-            .put<ILinkActivityInfo[]>(environment.serverUrl + this.linksRoute, context, this.httpOptions)
-            ;
-    }
+  getLinkActivity$(specificationId: string) {
+    var context: ISearchCriteria = {
+      specificationReferenceId: specificationId,
+    };
+    return this.http
+      .post<ILinkActivityInfoResponse>(
+        environment.serverUrl + this.linkActivitesServiceRoute,
+        context,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load categories from api'))
+      );
+  }
 
-    getLinkActivity$(specificationId: string) {
-        var context: ISearchCriteria = {
-            specificationReferenceId: specificationId
-        };
-        return this.http.post<ILinkActivityInfoResponse>(environment.serverUrl + this.linkActivitesServiceRoute, context, this.httpOptions).pipe(
-            map((body: any) => body),
-            catchError(() => of('Error, could not load categories from api'))
-        );
-    }
+  getLinksActivity$(context: ISearchCriteria) {
+    return this.http
+      .post<ILinkActivityInfoResponse>(
+        environment.serverUrl + this.linkActivitesServiceRoute,
+        context,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load categories from api'))
+      );
+  }
 
-    getLinksActivity$(context: ISearchCriteria) {
-        return this.http.post<ILinkActivityInfoResponse>(environment.serverUrl + this.linkActivitesServiceRoute, context, this.httpOptions).pipe(
-            map((body: any) => body),
-            catchError(() => of('Error, could not load categories from api'))
-        );
-    }
+  addSpecification(specificationRequest: ISpecificationRequest): Observable<ISpecification> {
+    return this.http
+      .put<ISpecification>(
+        environment.serverUrl + this.specificationServiceRoute,
+        specificationRequest,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
 
-    addSpecification(specificationRequest: ISpecificationRequest): Observable<ISpecification> {
-        return this.http
-            .put<ISpecification>(environment.serverUrl + this.specificationServiceRoute, specificationRequest, this.httpOptions).pipe(
-                map((body: any) => body),
-                catchError(() => of('Error, could not load Product from api'))
-            );
-    }
+  deleteSpecification(specId: string): Observable<any> {
+    return this.http
+      .delete(environment.serverUrl + this.specificationServiceRoute + '/' + specId, this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
+  deleteLink(linkId: string): Observable<any> {
+    return this.http
+      .delete(environment.serverUrl + this.linksRoute + '/' + linkId, this.httpOptions)
+      .pipe(map((body: any) => body));
+  }
 
-    deleteSpecification(specId: string): Observable<any> {
-        return this.http
-            .delete(environment.serverUrl + this.specificationServiceRoute + '/' + specId, this.httpOptions).pipe(
-                map((body: any) => body),
-                catchError(() => of('Error, could not load Product from api'))
-            );
-    }
-    deleteLink(linkId: string): Observable<any> {
-        return this.http
-            .delete(environment.serverUrl + this.linksRoute + '/' + linkId, this.httpOptions).pipe(
-                map((body: any) => body)
-            );
-    }
-
-    addProduct(productForAdd: IProductForAdd): Observable<IProduct> {
-        return this.http
-            .put<IProduct>(environment.serverUrl + this.productServiceRoute, productForAdd, this.httpOptions).pipe(
-                map((body: any) => body),
-                catchError(() => of('Error, could not load Product from api'))
-            );
-    }
-
+  addProduct(productForAdd: IProductForAdd): Observable<IProduct> {
+    return this.http
+      .put<IProduct>(environment.serverUrl + this.productServiceRoute, productForAdd, this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
 }
