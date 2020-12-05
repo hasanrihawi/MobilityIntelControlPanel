@@ -15,9 +15,11 @@ export class ILinkActivityInfo {
   specificationReferenceId: string;
   providerName: string;
   url: string;
+  createdBy: string;
   createdDate: Date;
   isActive: boolean;
   lastActivityDate: Date;
+  lastActivityDescription: string;
   status: string;
   responseStatus: string;
   activityDayInfo: IActivityDayInfo;
