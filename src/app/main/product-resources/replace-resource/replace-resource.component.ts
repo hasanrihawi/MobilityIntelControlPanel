@@ -64,7 +64,7 @@ export class ReplaceResourceComponent implements OnInit {
       this.productResources.deleteLink(this.linkId).subscribe(f => {
         that.spinner.hide('loader');
       }, (error) => {
-        alert('Sorry, a problem occurred, operations did not complete');
+        alert('Sorry, a problem occurred, the new link added but the old link did not removed');
         that.spinner.hide('loader');
       });
     }, (error) => {
