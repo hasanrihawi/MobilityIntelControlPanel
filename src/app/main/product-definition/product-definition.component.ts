@@ -16,13 +16,17 @@ import { Location } from '@angular/common';
 @Component({
   selector: 'app-product-definition',
   templateUrl: './product-definition.component.html',
-  styleUrls: ['./product-definition.component.scss']
+  styleUrls: ['./product-definition.component.scss'],
 })
 export class ProductDefinitionComponent implements OnInit, OnDestroy {
-
-
-  constructor(private productResourcesService: ProductResourcesService, private modalService: NgbModal, private route: ActivatedRoute, private router: Router, private location: Location,
-    private spinner: NgxSpinnerService) { }
+  constructor(
+    private productResourcesService: ProductResourcesService,
+    private modalService: NgbModal,
+    private route: ActivatedRoute,
+    private router: Router,
+    private location: Location,
+    private spinner: NgxSpinnerService
+  ) {}
   @ViewChild(DataTableDirective, { static: false })
   datatableElement: DataTableDirective;
   ngOnDestroy(): void {
@@ -38,21 +42,18 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
     // this.spinner.show();
     this.categories = this.productResourcesService.getCategories$();
     this.brands = this.productResourcesService.getBrands$();
-    this.route.queryParamMap
-      .subscribe((params) => {
-        if (params.has('category') && params.has('brand')) {
-          this.selectedBrand = params.get('brand');
-          this.selectedCategory = params.get('category');
-        } else if (params.has('product')) {
-          this.searchCriteria.productName = params.get('product');
-        } else {
-          this.selectedBrand = "APPLE";
-          this.selectedCategory = "Phone"
-        }
-        this.initiateDatatable();
+    this.route.queryParamMap.subscribe((params) => {
+      if (params.has('category') && params.has('brand')) {
+        this.selectedBrand = params.get('brand');
+        this.selectedCategory = params.get('category');
+      } else if (params.has('product')) {
+        this.searchCriteria.productName = params.get('product');
+      } else {
+        this.selectedBrand = 'APPLE';
+        this.selectedCategory = 'Phone';
       }
-      );
-
+      this.initiateDatatable();
+    });
 
     // this.productResourcesService.getProduct$({
     //   brandNames:[""],
@@ -72,7 +73,9 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
 
   getProducts() {
     if (this.selectedBrand && this.selectedCategory) {
-      const url = this.router.createUrlTree([], { queryParams: { category: this.selectedCategory, brand: this.selectedBrand } }).toString()
+      const url = this.router
+        .createUrlTree([], { queryParams: { category: this.selectedCategory, brand: this.selectedBrand } })
+        .toString();
       this.location.go(url);
       // this.productResourcesService.getProduct$({
       //   brandNames: ["r"],
@@ -97,9 +100,9 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
     }
   }
   search() {
-    this.selectedCategory = "";
-    this.selectedBrand = "";
-    const url = this.router.createUrlTree([], { queryParams: { product: this.searchCriteria.productName } }).toString()
+    this.selectedCategory = '';
+    this.selectedBrand = '';
+    const url = this.router.createUrlTree([], { queryParams: { product: this.searchCriteria.productName } }).toString();
     this.location.go(url);
     this.datatableElement.dtInstance.then((dtInstance: DataTables.Api) => {
       dtInstance.draw();
@@ -130,14 +133,12 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
         this.searchCriteria.take = dataTablesParameters.length;
         if (this.selectedBrand) {
           this.searchCriteria.brandNames = [this.selectedBrand];
-        } else
-          this.searchCriteria.brandNames = null;
+        } else this.searchCriteria.brandNames = null;
         if (this.selectedCategory) {
           this.searchCriteria.categoryNames = [this.selectedCategory];
-        } else
-          this.searchCriteria.categoryNames = null
+        } else this.searchCriteria.categoryNames = null;
 
-        this.productResourcesService.getProduct$(this.searchCriteria).subscribe(g => {
+        this.productResourcesService.getProduct$(this.searchCriteria).subscribe((g) => {
           this.searchResults = g.result;
           this.spinner.hide();
 
@@ -146,7 +147,7 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
             recordsFiltered: g.totalCount,
             data: [],
           });
-        })
+        });
       },
     };
   }

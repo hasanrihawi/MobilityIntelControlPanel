@@ -13,10 +13,9 @@ import { SnotifyPosition, SnotifyService } from 'ng-snotify';
 @Component({
   selector: 'app-new-product',
   templateUrl: './new-product.component.html',
-  styleUrls: ['./new-product.component.scss']
+  styleUrls: ['./new-product.component.scss'],
 })
 export class NewProductComponent implements OnInit {
-
   constructor(
     revealConfig: NgsRevealConfig,
     private productResources: ProductResourcesService,
@@ -40,23 +39,23 @@ export class NewProductComponent implements OnInit {
     this.categories = this.productResources.getCategories$();
     this.brands = this.productResources.getBrands$();
     zip(this.categories, this.brands).subscribe(
-      result => {
+      (result) => {
         this.spinner.hide('loader');
         this.categoryitems = result[0].map((g) => {
           let Iopt: IOption = {
             label: g.name,
-            value: g.name
-          }
+            value: g.name,
+          };
           return Iopt;
         });
         this.brandItems = result[1].map((g) => {
           let Iopt: IOption = {
             label: g.name,
-            value: g.name
-          }
+            value: g.name,
+          };
           return Iopt;
         });
-      }, // result is an array with the responses [respA, respB]
+      } // result is an array with the responses [respA, respB]
     );
   }
   selecteCategory(item: ISelectedItem) {
@@ -64,18 +63,20 @@ export class NewProductComponent implements OnInit {
   }
   submit() {
     this.spinner.show('loader');
-    this.productResourcesService.addProduct({
-      brandName: this.selectedBrand,
-      categoryName: this.selectedCategory,
-      name: this.productName
-    }).subscribe(g => {
-      this.spinner.hide('loader');
-      this.snotifyService.success("Product Added Successfully", {
-        position: SnotifyPosition.centerTop,
-        timeout: 3000,
+    this.productResourcesService
+      .addProduct({
+        brandName: this.selectedBrand,
+        categoryName: this.selectedCategory,
+        name: this.productName,
       })
-      this.router.navigate(['/NewSpecification', { id: g.referenceId }]);
-    });
+      .subscribe((g) => {
+        this.spinner.hide('loader');
+        this.snotifyService.success('Product Added Successfully', {
+          position: SnotifyPosition.centerTop,
+          timeout: 3000,
+        });
+        this.router.navigate(['/NewSpecification', { id: g.referenceId }]);
+      });
   }
   // getProducts() {
   //   if (this.selectedBrand && this.selectedCategory) {
@@ -108,8 +109,6 @@ export class NewProductComponent implements OnInit {
   checkRequrement() {
     if (this.selectedCategory && this.selectedBrand && this.productName) {
       this.activatedButton = true;
-    }
-    else
-      this.activatedButton = false;
+    } else this.activatedButton = false;
   }
 }

@@ -1,7 +1,7 @@
-<td class="d-none">{{value.productReferenceId}}</td>
+<td class="d-none">{{ value.productReferenceId }}</td>
 <td style="max-width: 250px;" class="text-center">
-  <div [ngClass]="{'removedRow':isDeleted}"  class="row row-sm ">
-    <div *ngFor="let attr of getEditionByPriority(value.attributes,true)" class="col-lg-6 col-sm-12">
+  <div [ngClass]="{ removedRow: isDeleted }" class="row row-sm">
+    <div *ngFor="let attr of getEditionByPriority(value.attributes, true)" class="col-lg-6 col-sm-12">
       <!-- <span class="bold small-green-font d-none d-lg-block"> {{ attr.attributeName }}</span>
         <div class="item-except text-sm h-1x">
           <span class="bold small-font text-white"> {{ attr.attributeValue }} </span>
@@ -9,17 +9,17 @@
       <div class="row row-sm">
         <div class="col-lg-6 col-sm-12">
           <span class="bold small-green-font text-sm"> {{ attr.attributeName }}</span>
-          <span class="bold  text-white text-sm"> {{ attr.attributeValue }} </span>
+          <span class="bold text-white text-sm"> {{ attr.attributeValue }} </span>
         </div>
       </div>
     </div>
   </div>
 </td>
-<td *ngIf="!isDeleted" style="max-width: 70px;" class="text-success"> Active</td>
-<td *ngIf="isDeleted" style="max-width: 70px;" class="text-danger"> Has been Removed</td>
+<td *ngIf="!isDeleted" style="max-width: 70px;" class="text-success">Active</td>
+<td *ngIf="isDeleted" style="max-width: 70px;" class="text-danger">Has been Removed</td>
 <td style="max-width: 250px;" class="text-center">
-  <div [ngClass]="{'removedRow':isDeleted}" class="row row-sm">
-    <div *ngFor="let attr of getEditionByPriority(value.attributes,false)" class="col-lg-6 col-sm-12">
+  <div [ngClass]="{ removedRow: isDeleted }" class="row row-sm">
+    <div *ngFor="let attr of getEditionByPriority(value.attributes, false)" class="col-lg-6 col-sm-12">
       <!-- <span class="bold small-green-font d-none d-lg-block"> {{ attr.attributeName }}</span>
       <div class="item-except text-sm h-1x">
         <span class="bold small-font text-white"> {{ attr.attributeValue }} </span>
@@ -27,25 +27,70 @@
       <div *ngIf="!attr.isEditionAttribute" class="row row-sm">
         <div class="col-lg-6 col-sm-12">
           <span class="bold small-green-font text-sm"> {{ attr.attributeName }}</span>
-          <span class="bold  text-white text-sm"> {{ attr.attributeValue }} </span>
+          <span class="bold text-white text-sm"> {{ attr.attributeValue }} </span>
         </div>
       </div>
     </div>
   </div>
 </td>
+
+<td style="max-width: 100px;" class="text-center">
+  <div class="row">
+    <div class="col-5"></div>
+    <div class="col-6 text-center">
+      <div *ngIf="!SpecificationUrlsActivitySummaryInfo" class="loading"></div>
+    </div>
+  </div>
+  <div *ngFor="let attr of SpecificationUrlsActivitySummaryInfo" class="col-lg-12 col-sm-12">
+    <div class="row row-sm">
+      <div class="col-lg-12 col-sm-12">
+        <span class="bold small-green-font text-sm"> {{ attr.Name }}</span>
+        <span class="bold text-white text-sm"> {{ attr.Value }} </span>
+      </div>
+    </div>
+  </div>
+</td>
+
+<td style="max-width: 200px;" class="text-center">
+  <div class="row">
+    <div class="col-4"></div>
+    <div class="col-6 text-center">
+      <div *ngIf="!currentEdition" class="loading"></div>
+    </div>
+  </div>
+  <div *ngIf="currentEdition" class="row row-sm">
+    <div class="col-lg-12 col-sm-12">
+      <span class="bold small-green-font text-sm"> Price</span>
+      <span class="bold text-white text-sm"> {{ currentEdition.currentAverage }} </span>
+    </div>
+  </div>
+</td>
+
 <td style="max-width: 40px;">
   <div *ngIf="proceesed" class="loading"></div>
-  <div *ngIf="!isDeleted && !proceesed" class="btn-group sideDropdown ml-2" ngbDropdown placement="bottom" container="body" role="group"
-    aria-label="Button group with nested dropdown">
+  <div
+    *ngIf="!isDeleted && !proceesed"
+    class="btn-group sideDropdown ml-2"
+    ngbDropdown
+    placement="bottom"
+    container="body"
+    role="group"
+    aria-label="Button group with nested dropdown"
+  >
     <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
     <div class="dropdown-menu" ngbDropdownMenu>
-      <a [routerLink]="['/AddProductResourceBySpecId',{ id: value.referenceId} ]" ngbDropdownItem>Add
-        URLs</a>
-      <a [routerLink]="['/DiscoverSpecificationResources',{ id: value.referenceId} ]" ngbDropdownItem>Manage
-        URLs</a>
+      <a [routerLink]="['/AddProductResourceBySpecId', { id: value.referenceId }]" ngbDropdownItem>Add URLs</a>
+      <a [routerLink]="['/DiscoverSpecificationResources', { id: value.referenceId }]" ngbDropdownItem>Manage URLs</a>
       <button [swal]="deleteSwal" ngbDropdownItem>Delete</button>
-      <swal #deleteSwal title="This Specification Will Be Deleted" text="you'll not be able undone" icon="question"
-        [showCancelButton]="true" [focusCancel]="true" (confirm)="deleteSpec(value.referenceId)">
+      <swal
+        #deleteSwal
+        title="This Specification Will Be Deleted"
+        text="you'll not be able undone"
+        icon="question"
+        [showCancelButton]="true"
+        [focusCancel]="true"
+        (confirm)="deleteSpec(value.referenceId)"
+      >
       </swal>
     </div>
   </div>

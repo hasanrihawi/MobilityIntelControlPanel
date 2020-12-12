@@ -12,18 +12,22 @@ import { DataTableDirective } from 'angular-datatables';
 @Component({
   selector: 'app-reported-urls',
   templateUrl: './reported-urls.component.html',
-  styleUrls: ['./reported-urls.component.scss']
+  styleUrls: ['./reported-urls.component.scss'],
 })
 export class ReportedUrlsComponent implements OnInit, OnDestroy {
   @ViewChild(DataTableDirective, { static: false })
   datatableElement: DataTableDirective;
-  constructor(private productResourcesService: ProductResourcesService, private modalService: NgbModal, private route: ActivatedRoute,
-    private spinner: NgxSpinnerService) { }
+  constructor(
+    private productResourcesService: ProductResourcesService,
+    private modalService: NgbModal,
+    private route: ActivatedRoute,
+    private spinner: NgxSpinnerService
+  ) {}
   ngOnDestroy(): void {
     this.dtTrigger.unsubscribe();
   }
   UiReady: boolean = false;
-  
+
   dtOptions: DataTables.Settings = {};
   dtTrigger: Subject<void> = new Subject<void>();
   ngOnInit(): void {
@@ -48,7 +52,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   duration: any = ReportedLinksDurationElements;
   selectDuration() {
     console.log(this.selectedDuration);
-    this.searchCriteria.timeFrameEnum=  this.selectedDuration
+    this.searchCriteria.timeFrameEnum = this.selectedDuration;
     this.search();
   }
   initiateDatatable() {
@@ -70,7 +74,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
         // this.searchCriteria.dayFilter = this.getToday();
-        this.productResourcesService.getLinksActivity$(this.searchCriteria).subscribe(g => {
+        this.productResourcesService.getLinksActivity$(this.searchCriteria).subscribe((g) => {
           this.searchResults = g.result;
           this.spinner.hide();
           this.UiReady = true;
@@ -79,7 +83,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
             recordsFiltered: g.totalCount,
             data: [],
           });
-        })
+        });
       },
     };
   }

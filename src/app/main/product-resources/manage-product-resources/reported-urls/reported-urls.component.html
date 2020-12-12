@@ -1,46 +1,59 @@
-<div style="min-height: 550px; overflow: hidden; " [ngsReveal]="{ reset: false }" class="card pb-3">
-    <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
-        <p style="margin-top: 45px; color: white;"></p>
-    </ngx-spinner>
-    <div class="p-3-4">
-        <div class="d-flex">
-            <div class="text-white text-md text-highlight">Reported Links</div>
-        </div>
+<div style="min-height: 550px; overflow: hidden;" [ngsReveal]="{ reset: false }" class="card pb-3">
+  <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
+    <p style="margin-top: 45px; color: white;"></p>
+  </ngx-spinner>
+  <div class="p-3-4">
+    <div class="d-flex">
+      <div class="text-white text-md text-highlight">Reported Links</div>
     </div>
-    <div>
-        <div *ngIf="UiReady" class="row row-sm">
-            <div style="text-align: right;right: 30px;" class="col-11 " >
-                <div  ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
-                <span>Duration</span>
-                    <div class="col-3 btn-group btn-group-toggle">
-                        <label *ngFor="let item of duration; let i = index" ngbButtonLabel
-                            class="btn w-sm mb-1 btn-outline-success bold text-white">
-                            <input ngbButton type="radio" [value]="item.value" /> {{ item.name }}
-                        </label>
-                    </div>
-                </div>
-            </div>
+  </div>
+  <div>
+    <div *ngIf="UiReady" class="row row-sm">
+      <div style="text-align: right; right: 30px;" class="col-11">
+        <div ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
+          <span>Duration</span>
+          <div class="col-3 btn-group btn-group-toggle">
+            <label
+              *ngFor="let item of duration; let i = index"
+              ngbButtonLabel
+              class="btn w-sm mb-1 btn-outline-success bold text-white"
+            >
+              <input ngbButton type="radio" [value]="item.value" /> {{ item.name }}
+            </label>
+          </div>
         </div>
-        <table datatable [dtOptions]="dtOptions" id="datatable" class="table table-theme table-row v-middle"
-            data-plugin="dataTable">
-            <thead style="overflow: hidden;">
-                <tr>
-                    <th class="d-none"><span class="text-muted"></span></th>
-                    <th><span class="text-muted ">Product</span></th>
-                    <th><span class="text-muted ">Specification</span></th>
-                    <th style="max-width: 50px;"><span class="text-muted ">URL</span></th>
-                    <th style="max-width: 130px;"><span class="text-muted ">Last Call</span></th>
-                    <th style="max-width: 50px;"><span class="text-muted ">Link Status</span></th>
-                    <th style="max-width: 100px;"><span class="text-muted ">Last Activity Status</span></th>
-                    <th style="max-width: 100px;"><span class="text-muted ">Success/Total</span></th>
-                    <th style="max-width: 20px;"><span class="text-muted "></span></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let item of searchResults" app-link-activity-row [showProductInfo]="true"
-                    [linkActivityInfo]="item">
-                </tr>
-            </tbody>
-        </table>
+      </div>
     </div>
+    <table
+      datatable
+      [dtOptions]="dtOptions"
+      id="datatable"
+      class="table table-theme table-row v-middle"
+      data-plugin="dataTable"
+    >
+      <thead style="overflow: hidden;">
+        <tr>
+          <th class="d-none"><span class="text-muted"></span></th>
+          <th><span class="text-muted">Product</span></th>
+          <th><span class="text-muted">Specification</span></th>
+          <th style="max-width: 50px;"><span class="text-muted">URL</span></th>
+          <th style="max-width: 50px;"><span class="text-muted">Created By</span></th>
+          <th style="max-width: 130px;"><span class="text-muted">Last Call</span></th>
+          <th style="max-width: 50px;"><span class="text-muted">Link Status</span></th>
+          <th style="max-width: 100px;"><span class="text-muted">Last Activity Status</span></th>
+          <th style="max-width: 100px;"><span class="text-muted">Success/Total</span></th>
+          <th style="max-width: 100px;"><span class="text-muted">Last Activity Description</span></th>
+          <th style="max-width: 20px;"><span class="text-muted"></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let item of searchResults"
+          app-link-activity-row
+          [showProductInfo]="true"
+          [linkActivityInfo]="item"
+        ></tr>
+      </tbody>
+    </table>
+  </div>
 </div>

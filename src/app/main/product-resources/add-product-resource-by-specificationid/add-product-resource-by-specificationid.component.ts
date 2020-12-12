@@ -17,10 +17,9 @@ import { SnotifyPosition, SnotifyService } from 'ng-snotify';
 @Component({
   selector: 'app-add-product-resource-by-specificationid',
   templateUrl: './add-product-resource-by-specificationid.component.html',
-  styleUrls: ['./add-product-resource-by-specificationid.component.scss']
+  styleUrls: ['./add-product-resource-by-specificationid.component.scss'],
 })
 export class AddProductResourceBySpecificationidComponent implements OnInit {
-
   constructor(
     revealConfig: NgsRevealConfig,
     private productResources: ProductResourcesService,
@@ -31,7 +30,6 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
     revealConfig.duration = 500;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
-  selectedProvider: string;
   providers: Observable<IProvider[]>;
   personalInfo = false;
   specId = this.route.snapshot.paramMap.get('id');
@@ -40,19 +38,15 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
     this.spinner.show('loader');
     this.providers = this.productResources.getProvider$();
     zip(this.providers).subscribe(
-      result => this.spinner.hide('loader'), // result is an array with the responses [respA, respB]
+      (result) => this.spinner.hide('loader') // result is an array with the responses [respA, respB]
     );
-
   }
   specList: any;
   checkText() {
-    if (this.urls.startsWith(' '))
-      return false;
-    else
-      if (this.urls && this.selectedProvider) {
-        this.ableToSave = true;
-      } else
-        this.ableToSave = false;
+    if (this.urls.startsWith(' ')) return false;
+    else if (this.urls) {
+      this.ableToSave = true;
+    } else this.ableToSave = false;
   }
   urls: string;
   ableToSave: boolean = false;
@@ -62,18 +56,52 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
     }
     this.spinner.show('loader');
     this.ableToSave = false;
-    var itemsInTextArea = this.urls.split("\n");
-    this.productResources.postUrls$({
-      specificationReferenceId: this.specId,
-      providerReferenceId: this.selectedProvider,
-      urls: itemsInTextArea
-    }).subscribe(g => {
-      this.urls = "";
-      this.snotifyService.success("Request Has Been Processed", {
-        position: SnotifyPosition.centerTop,
-        timeout: 3000,
+    var itemsInTextArea = this.urls.split('\n');
+    this.productResources
+      .postUrls$({
+        specificationReferenceId: this.specId,
+        urls: itemsInTextArea,
       })
-      this.spinner.hide('loader');
-    });
+      .subscribe(
+        (g) => {
+          this.urls = '';
+          this.snotifyService.success('URLs Has Been added successfully', {
+            position: SnotifyPosition.centerTop,
+            timeout: 30000,
+            buttons: [
+              {
+                text: 'OK',
+                action: (toast) => {
+                  this.snotifyService.remove(toast.id);
+                },
+                bold: true,
+              },
+            ],
+          });
+          this.spinner.hide('loader');
+        },
+        (error) => {
+          console.log(error);
+          this.ableToSave = true;
+          this.snotifyService.error(
+            'URLs not Added, please make sure that you are trying to add valid urls from one of the supported providers in the system',
+            {
+              position: SnotifyPosition.centerTop,
+              timeout: 30000,
+              showProgressBar: true,
+              buttons: [
+                {
+                  text: 'OK',
+                  action: (toast) => {
+                    this.snotifyService.remove(toast.id);
+                  },
+                  bold: true,
+                },
+              ],
+            }
+          );
+          this.spinner.hide('loader');
+        }
+      );
   }
 }

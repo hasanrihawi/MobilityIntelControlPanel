@@ -10,13 +10,16 @@ import { SnotifyPosition, SnotifyService } from 'ng-snotify';
 @Component({
   selector: 'app-new-specification',
   templateUrl: './new-specification.component.html',
-  styleUrls: ['./new-specification.component.scss']
+  styleUrls: ['./new-specification.component.scss'],
 })
 export class NewSpecificationComponent implements OnInit {
-
-  constructor(private productResourcesService: ProductResourcesService, private route: ActivatedRoute, private router: Router,
-    private snotifyService:SnotifyService,
-    private spinner: NgxSpinnerService) {
+  constructor(
+    private productResourcesService: ProductResourcesService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private snotifyService: SnotifyService,
+    private spinner: NgxSpinnerService
+  ) {
     this.productId = this.route.snapshot.paramMap.get('id');
     this.specificationRequest = { attributes: [], productReferenceId: this.productId };
   }
@@ -25,17 +28,19 @@ export class NewSpecificationComponent implements OnInit {
   productInfo: IProduct = new IProduct();
   mandatoryItems: string[];
   selectedItem(item: ISelectedItem) {
-    this.specificationRequest.attributes = this.specificationRequest.attributes.filter(g => g.attributeName != item.name);
+    this.specificationRequest.attributes = this.specificationRequest.attributes.filter(
+      (g) => g.attributeName != item.name
+    );
     this.specificationRequest.attributes.push({
       attributeName: item.name,
-      attributeValue: item.value
-    })
+      attributeValue: item.value,
+    });
   }
-  
+
   categoryItems: ICategory = {
     attributes: [],
-    name: "",
-    referenceId: ""
+    name: '',
+    referenceId: '',
   };
 
   mandatoryFieldIsMissingMsg: string;
@@ -44,33 +49,31 @@ export class NewSpecificationComponent implements OnInit {
     this.mandatoryFieldIsMissing = false;
     if (this.specificationRequest.attributes.length == 0) {
       this.mandatoryFieldIsMissing = true;
-      this.mandatoryFieldIsMissingMsg = "Please add the product specifications before submit";
+      this.mandatoryFieldIsMissingMsg = 'Please add the product specifications before submit';
       return;
     }
-    this.mandatoryFieldIsMissingMsg = "Please make sure you have add all mandatory fields:"
-    this.mandatoryItems.forEach(element => {
-      if (!this.specificationRequest.attributes.find(g => g.attributeName == element)) {
+    this.mandatoryFieldIsMissingMsg = 'Please make sure you have add all mandatory fields:';
+    this.mandatoryItems.forEach((element) => {
+      if (!this.specificationRequest.attributes.find((g) => g.attributeName == element)) {
         this.mandatoryFieldIsMissing = true;
-        this.mandatoryFieldIsMissingMsg += " " + element;
+        this.mandatoryFieldIsMissingMsg += ' ' + element;
       }
     });
-    if (this.mandatoryFieldIsMissing)
-      return;
+    if (this.mandatoryFieldIsMissing) return;
     this.spinner.show();
-    this.productResourcesService.addSpecification(this.specificationRequest).subscribe(d => {
+    this.productResourcesService.addSpecification(this.specificationRequest).subscribe((d) => {
       this.spinner.hide();
-      this.snotifyService.success("Specification Added Successfully", {
+      this.snotifyService.success('Specification Added Successfully', {
         position: SnotifyPosition.centerTop,
         timeout: 3000,
-      })
+      });
       if (this.addMore) {
         this.resetComponents();
-      } else
-        this.router.navigate(['/DiscoverSpecificationResources', { id: d.referenceId }]);
+      } else this.router.navigate(['/DiscoverSpecificationResources', { id: d.referenceId }]);
     });
   }
 
-  reset: EventEmitter<any> = new EventEmitter<any>()
+  reset: EventEmitter<any> = new EventEmitter<any>();
   resetComponents() {
     this.reset.emit(true);
     this.specificationRequest.attributes = [];
@@ -78,12 +81,11 @@ export class NewSpecificationComponent implements OnInit {
   addMore: boolean = false;
   ngOnInit(): void {
     this.spinner.show();
-    this.productResourcesService.getProductById$(this.productId
-    ).subscribe(g => {
+    this.productResourcesService.getProductById$(this.productId).subscribe((g) => {
       this.productInfo = g;
-      this.productResourcesService.getCategoriesByName$(this.productInfo.categoryName).subscribe(f => {
+      this.productResourcesService.getCategoriesByName$(this.productInfo.categoryName).subscribe((f) => {
         this.categoryItems = f;
-        this.mandatoryItems = f.attributes.filter(g => g.isEditionAttribute == true).map(g => g.name);
+        this.mandatoryItems = f.attributes.filter((g) => g.isEditionAttribute == true).map((g) => g.name);
         this.spinner.hide();
       });
     });
