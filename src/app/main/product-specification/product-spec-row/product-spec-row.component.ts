@@ -14,11 +14,11 @@ export class ProductSpecRowComponent implements OnInit {
   @Input() value: ISpecification;
   @Output() onDelete = new EventEmitter<string>();
 
-  constructor(private productResourcesService: ProductResourcesService) {}
+  constructor(private productResourcesService: ProductResourcesService) { }
 
   ngOnInit(): void {
-    this.getSpecificationLastActivityInfo(this.value.referenceId);
-    this.getEditionInfo(this.value.editionReferenceId);
+    // this.getSpecificationLastActivityInfo(this.value.referenceId);
+    // this.getEditionInfo(this.value.editionReferenceId);
   }
 
   SpecificationUrlsActivityInfo: ILinkActivityInfo[];
@@ -29,8 +29,10 @@ export class ProductSpecRowComponent implements OnInit {
   getEditionByPriority(attributes: ISpecificationAttribute[], state: boolean) {
     return attributes.filter((g) => g.isEditionAttribute == state);
   }
-  getSpecificationLastActivityInfo(specId: string) {
-    this.productResourcesService.getLinkActivity$(specId).subscribe((resp) => {
+  specificationLastActivityLoading: boolean = false;
+  getSpecificationLastActivityInfo() {
+    this.specificationLastActivityLoading = true;
+    this.productResourcesService.getLinkActivity$(this.value.referenceId).subscribe((resp) => {
       this.SpecificationUrlsActivityInfo = resp.result;
       this.SpecificationUrlsActivitySummaryInfo = [
         {
@@ -42,12 +44,17 @@ export class ProductSpecRowComponent implements OnInit {
           Value: resp.result.filter((n: { status: string }) => n.status == 'Success').length,
         },
       ];
+      this.specificationLastActivityLoading = false;
+
     });
   }
-
-  getEditionInfo(editionReferenceId: string) {
-    this.productResourcesService.getEditionById$(editionReferenceId).subscribe((resp) => {
+  currentEditionLoading:boolean=false
+  getEditionInfo() {
+    this.currentEditionLoading= true;
+    this.productResourcesService.getEditionById$(this.value.editionReferenceId).subscribe((resp) => {
       this.currentEdition = resp;
+    this.currentEditionLoading= false;
+
     });
   }
 
@@ -61,5 +68,5 @@ export class ProductSpecRowComponent implements OnInit {
       this.proceesed = false;
     });
   }
-  cancel() {}
+  cancel() { }
 }
