@@ -8,7 +8,7 @@ import { ProductResourcesService } from '../product-resources.service';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { IOption } from 'ng-select';
 import { map } from 'rxjs/operators';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-manage-product-resources',
@@ -21,7 +21,8 @@ export class ManageProductResourcesComponent implements OnInit {
     revealConfig: NgsRevealConfig,
     private productResources: ProductResourcesService,
     private spinner: NgxSpinnerService,
-    private router:Router
+    private router:Router,
+    private route:ActivatedRoute
   ) {
     revealConfig.duration = 500;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';

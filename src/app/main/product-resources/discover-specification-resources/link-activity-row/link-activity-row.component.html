@@ -31,7 +31,7 @@
   <span *ngIf="linkActivityInfo.isActive" class="text-success"> Active</span>
   <span *ngIf="!linkActivityInfo.isActive" class="text-danger"> Not Active</span>
 </td>
-<td *ngIf="!showProductInfo">{{ linkActivityInfo.createdDate | date: 'short' }}</td>
+<td >{{ linkActivityInfo.createdDate | date: 'short' }}</td>
 <td>
   <span *ngIf="linkActivityInfo.status == 'Success'" class="text-success"> Success</span>
   <span *ngIf="linkActivityInfo.status != 'Success'" class="text-warning"> {{ linkActivityInfo.status }}</span>
@@ -80,6 +80,8 @@
         Replace Link
       </button>
       <button [swal]="deleteSwal" ngbDropdownItem>Delete</button>
+      <button *ngIf="!linkActivityInfo.isReported && showProductInfo"  [swal]="reportLink" ngbDropdownItem>Report Link</button>
+      <button *ngIf="linkActivityInfo.isReported && showProductInfo" disabled class="btn btn-outline-success"  ngbDropdownItem>Link Reported: {{ linkActivityInfo.reportDate | date: 'short' }}</button>
       <swal
         #deleteSwal
         title="This Link Will Be Deleted"
@@ -90,6 +92,16 @@
         (confirm)="deleteSpec(linkActivityInfo.linkReferenceId)"
       >
       </swal>
+      <swal
+      #reportLink
+      title="Report Link"
+      text="Will send an email to the link creator"
+      icon="question"
+      [showCancelButton]="true"
+      [focusCancel]="true"
+      (confirm)="reportLinkCommand(linkActivityInfo.linkReferenceId)"
+    >
+    </swal>
     </div>
   </div>
 </td>

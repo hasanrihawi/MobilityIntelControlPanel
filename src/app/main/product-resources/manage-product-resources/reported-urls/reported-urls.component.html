@@ -10,27 +10,28 @@
   <div>
     <div *ngIf="UiReady" class="row row-sm">
       <div style="text-align: right; right: 30px;" class="col-11">
-        <div ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
-          <span>Duration</span>
-          <div class="col-3 btn-group btn-group-toggle">
-            <label
-              *ngFor="let item of duration; let i = index"
-              ngbButtonLabel
-              class="btn w-sm mb-1 btn-outline-success bold text-white"
-            >
-              <input ngbButton type="radio" [value]="item.value" /> {{ item.name }}
-            </label>
+        <div class="row row-sm">
+          <div class="col-6">
+
+          </div>
+          <div class="col-6">
+            <div ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
+              <span>Duration</span>
+              <div class="col-3 btn-group btn-group-toggle">
+                <label *ngFor="let item of duration; let i = index" ngbButtonLabel
+                  class="btn w-sm mb-1 btn-outline-success bold text-white">
+                  <input ngbButton type="radio" [value]="item.value" /> {{ item.name }}
+                </label>
+              </div>
+            </div>
           </div>
         </div>
+
       </div>
+
     </div>
-    <table
-      datatable
-      [dtOptions]="dtOptions"
-      id="datatable"
-      class="table table-theme table-row v-middle"
-      data-plugin="dataTable"
-    >
+    <table datatable [dtOptions]="dtOptions" id="datatable" class="table table-theme table-row v-middle"
+      data-plugin="dataTable">
       <thead style="overflow: hidden;">
         <tr>
           <th class="d-none"><span class="text-muted"></span></th>
@@ -40,6 +41,8 @@
           <th style="max-width: 50px;"><span class="text-muted">Created By</span></th>
           <th style="max-width: 130px;"><span class="text-muted">Last Call</span></th>
           <th style="max-width: 50px;"><span class="text-muted">Link Status</span></th>
+          <th style="max-width: 50px;"><span class="text-muted">Added date</span></th>
+
           <th style="max-width: 100px;"><span class="text-muted">Last Activity Status</span></th>
           <th style="max-width: 100px;"><span class="text-muted">Success/Total</span></th>
           <th style="max-width: 100px;"><span class="text-muted">Last Activity Description</span></th>
@@ -47,12 +50,8 @@
         </tr>
       </thead>
       <tbody>
-        <tr
-          *ngFor="let item of searchResults"
-          app-link-activity-row
-          [showProductInfo]="true"
-          [linkActivityInfo]="item"
-        ></tr>
+        <tr *ngFor="let item of searchResults" app-link-activity-row [showProductInfo]="true" [linkActivityInfo]="item">
+        </tr>
       </tbody>
     </table>
   </div>

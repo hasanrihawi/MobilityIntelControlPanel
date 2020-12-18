@@ -23,6 +23,8 @@ export class ILinkActivityInfo {
   status: string;
   responseStatus: string;
   activityDayInfo: IActivityDayInfo;
+  isReported:boolean;
+  reportDate:string;
 }
 export class IActivityDayInfo {
   timeFrame: string;

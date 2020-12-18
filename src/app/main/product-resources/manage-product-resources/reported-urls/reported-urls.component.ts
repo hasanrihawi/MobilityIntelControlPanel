@@ -22,7 +22,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
     private modalService: NgbModal,
     private route: ActivatedRoute,
     private spinner: NgxSpinnerService
-  ) {}
+  ) { }
   ngOnDestroy(): void {
     this.dtTrigger.unsubscribe();
   }
@@ -30,7 +30,13 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
 
   dtOptions: DataTables.Settings = {};
   dtTrigger: Subject<void> = new Subject<void>();
+  selectedLinkId: string;
   ngOnInit(): void {
+    this.selectedLinkId = this.route.snapshot.paramMap.get('linkId');
+    if (this.selectedLinkId) {
+      this.searchCriteria.linkReferenceId = this.selectedLinkId;
+    }
+    
     this.selectedDuration = 'TwoHours';
     this.spinner.show();
     this.initiateDatatable();
