@@ -9,12 +9,61 @@
   </div>
   <div>
     <div *ngIf="UiReady" class="row row-sm">
-      <div style="text-align: right; right: 30px;" class="col-11">
+      <div class="col-12">
         <div class="row row-sm">
-          <div class="col-6">
+          <!-- <div class=" col-2 ">
+              <label>Created By</label>
+              <select [(ngModel)]="selectedCreatedBy" name="CreatedBy" (change)="search()"
+                  class="form-control form-control-sm select2-hidden-accessible"
+                  data-minimum-results-for-search="Infinity" aria-hidden="true">
+                  <option value="Feras Khaled" class="selectOptions">Feras Khaled
+                  </option>
+              </select>
+          </div> -->
+          <div class=" col-2 ">
+            <label>Activity Status</label>
+            <select [(ngModel)]="selectedActivityStatus" name="ActivityStatus" (change)="search()"
+              class="form-control form-control-sm select2-hidden-accessible" data-minimum-results-for-search="Infinity"
+              aria-hidden="true">
+              <option value="all" class="selectOptions">All
+              </option>
+              <option value="Failed_PriceNotFound" class="selectOptions">Failed_PriceNotFound
+              </option>
+              <option value="Failed_PriceNotMatchRule" class="selectOptions">Failed_PriceNotMatchRule
+              </option>
+              <option value="Failed_PageNotFound" class="selectOptions">Failed_PageNotFound
+              </option>
+              <option value="Failed_LinkBlocked" class="selectOptions">Failed_LinkBlocked
+              </option>
+              <option value="Failed_UnexpectedError" class="selectOptions">Failed_UnexpectedError
+              </option>
+              <option value="Failed_ServerUnavailable" class="selectOptions">Failed_ServerUnavailable
+              </option>
 
+            </select>
           </div>
-          <div class="col-6">
+          <div class=" col-2 ">
+            <label>Provider Name</label>
+            <select [(ngModel)]="selectedProviderName" name="ProviderName" (change)="search()"
+              class="form-control form-control-sm select2-hidden-accessible" data-minimum-results-for-search="Infinity"
+              aria-hidden="true">
+              <option value="all" class="selectOptions">All
+              </option>
+              <option value="Amazon" class="selectOptions">Amazon
+              </option>
+              <option value="ebay" class="selectOptions">ebay
+              </option>
+              <option value="Backmarket" class="selectOptions">Backmarket
+              </option>
+              <option value="Bestbuy" class="selectOptions">Bestbuy
+              </option>
+              <option value="Newegg" class="selectOptions">Newegg
+              </option>
+              <option value="Walmart" class="selectOptions">Walmart
+              </option>
+            </select>
+          </div>
+          <div style="text-align: right;top:30px" class="col-8">
             <div ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
               <span>Duration</span>
               <div class="col-3 btn-group btn-group-toggle">

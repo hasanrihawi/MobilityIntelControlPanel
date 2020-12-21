@@ -25,6 +25,9 @@ export class ISearchCriteria {
   dayFilter?: string;
   timeFrameEnum?: string;
   linkReferenceId?:string;
+  linkActivityStatusEnum?:string;
+  providerName?:string;
+  
 }
 export class IAttributeCriteria {
   attributeKey: string;

@@ -36,7 +36,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
     if (this.selectedLinkId) {
       this.searchCriteria.linkReferenceId = this.selectedLinkId;
     }
-    
+
     this.selectedDuration = 'TwoHours';
     this.spinner.show();
     this.initiateDatatable();
@@ -55,6 +55,9 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   //   return JSON.parse(json);
   // }
   selectedDuration: string;
+  selectedCreatedBy: string;
+  selectedProviderName:string;
+  selectedActivityStatus: string;
   duration: any = ReportedLinksDurationElements;
   selectDuration() {
     console.log(this.selectedDuration);
@@ -76,7 +79,20 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
       },
       ajax: (dataTablesParameters: any, callback) => {
         this.spinner.show();
+        if (this.selectedCreatedBy && this.selectedCreatedBy != "all") {
+          this.searchCriteria.userName = this.selectedCreatedBy;
+        } else
+          this.searchCriteria.userName = undefined;
+        if (this.selectedActivityStatus && this.selectedActivityStatus != "all") {
+          this.searchCriteria.linkActivityStatusEnum = this.selectedActivityStatus;
+        } else
+          this.searchCriteria.linkActivityStatusEnum = undefined;
 
+          if (this.selectedProviderName && this.selectedProviderName != "all") {
+            this.searchCriteria.providerName = this.selectedProviderName;
+          } else
+            this.searchCriteria.providerName = undefined;
+  
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
         // this.searchCriteria.dayFilter = this.getToday();
