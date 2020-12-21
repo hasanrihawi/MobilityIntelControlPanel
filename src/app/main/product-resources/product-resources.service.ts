@@ -27,6 +27,7 @@ export class ProductResourcesService {
   linksRoute = '/Links';
   linkActivitesServiceRoute = '/LinkActivities';
   reportedLinkActivityRoute = '/ReportedLinkActivities';
+  users='/Users'
   
   httpOptions = {
     headers: new HttpHeaders({
@@ -40,7 +41,14 @@ export class ProductResourcesService {
       catchError(() => of('Error, could not load brands from api'))
     );
   }
-
+  getMobilityIntelUsers() : Observable<string[]>{
+    return this.http
+      .get<string[]>(environment.serverUrl + this.users + '/MobilityUsers', this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
   getCategories$(): Observable<ICategory[]> {
     var context: ISearchCriteria = {
       isEditionAttribute: false,

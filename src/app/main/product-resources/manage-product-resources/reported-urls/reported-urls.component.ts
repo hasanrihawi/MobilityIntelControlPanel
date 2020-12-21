@@ -32,6 +32,9 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   dtTrigger: Subject<void> = new Subject<void>();
   selectedLinkId: string;
   ngOnInit(): void {
+    this.productResourcesService.getMobilityIntelUsers().subscribe(e => {
+      this.users = e;
+    });
     this.selectedLinkId = this.route.snapshot.paramMap.get('linkId');
     if (this.selectedLinkId) {
       this.searchCriteria.linkReferenceId = this.selectedLinkId;
@@ -54,9 +57,10 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   //   var json = JSON.stringify(dateToSend.toUTCString());
   //   return JSON.parse(json);
   // }
+  users: string[];
   selectedDuration: string;
   selectedCreatedBy: string;
-  selectedProviderName:string;
+  selectedProviderName: string;
   selectedActivityStatus: string;
   duration: any = ReportedLinksDurationElements;
   selectDuration() {
@@ -88,11 +92,11 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
         } else
           this.searchCriteria.linkActivityStatusEnum = undefined;
 
-          if (this.selectedProviderName && this.selectedProviderName != "all") {
-            this.searchCriteria.providerName = this.selectedProviderName;
-          } else
-            this.searchCriteria.providerName = undefined;
-  
+        if (this.selectedProviderName && this.selectedProviderName != "all") {
+          this.searchCriteria.providerName = this.selectedProviderName;
+        } else
+          this.searchCriteria.providerName = undefined;
+
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
         // this.searchCriteria.dayFilter = this.getToday();
