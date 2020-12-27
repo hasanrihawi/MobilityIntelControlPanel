@@ -88,19 +88,19 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
       ordering: false,
       columnDefs: [{
         orderable: false,
-        targets:1
+        targets: 1
       },
       {
         orderable: false,
-        targets:2
+        targets: 2
       },
       {
         orderable: false,
-        targets:3
+        targets: 3
       },
       {
         orderable: false,
-        targets:4
+        targets: 4
       }],
       pageLength: 30,
       responsive: true,
@@ -184,8 +184,10 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
         this.productList = g;
         this.spinner.hide('loader');
       });
-    } else
-      this.productList = null
+    } else {
+      this.productList = null;
+      this.selectedProduct = undefined;
+    }
   }
   productList: any;
 
