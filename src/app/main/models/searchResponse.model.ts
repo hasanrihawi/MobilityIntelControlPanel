@@ -24,6 +24,10 @@ export class ISearchCriteria {
   orderByCriteria?: IOrderByCriteria;
   dayFilter?: string;
   timeFrameEnum?: string;
+  linkReferenceId?:string;
+  linkActivityStatusEnum?:string;
+  providerName?:string;
+  
 }
 export class IAttributeCriteria {
   attributeKey: string;

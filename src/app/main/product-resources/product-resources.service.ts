@@ -18,7 +18,7 @@ import { ILinkInfoResponse } from '../models/productResourceInfo.model';
   providedIn: 'root',
 })
 export class ProductResourcesService {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
   categoryServiceRoute = '/Categories';
   brandServiceRoute = '/Brands';
   productServiceRoute = '/Products';
@@ -29,6 +29,8 @@ export class ProductResourcesService {
   linkActivitesServiceRoute = '/LinkActivities';
   ManuallyReportedResourcesServiceRoute = '/LinkActivities/ReportedLinks';
   reportedLinkActivityRoute = '/ReportedLinkActivities';
+  users='/Users'
+  
   httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
@@ -41,7 +43,14 @@ export class ProductResourcesService {
       catchError(() => of('Error, could not load brands from api'))
     );
   }
-
+  getMobilityIntelUsers() : Observable<string[]>{
+    return this.http
+      .get<string[]>(environment.serverUrl + this.users + '/MobilityUsers', this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
   getCategories$(): Observable<ICategory[]> {
     var context: ISearchCriteria = {
       isEditionAttribute: false,
@@ -200,4 +209,14 @@ export class ProductResourcesService {
         catchError(() => of('Error, could not load Product from api'))
       );
   }
+
+  sendLinkReport(referenceId:string) {
+    return this.http
+    .post<IProduct>(environment.serverUrl + this.linksRoute + '/' +referenceId +'/Report', {}, this.httpOptions)
+    .pipe(
+      map((body: any) => body),
+      catchError(() => of('Error, could not load Product from api'))
+    );
+  }
+
 }

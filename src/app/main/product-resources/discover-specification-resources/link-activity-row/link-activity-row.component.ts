@@ -16,7 +16,7 @@ export class LinkActivityRowComponent implements OnInit {
   @Input() linkActivityInfo: ILinkActivityInfo;
   @Input() showProductInfo: boolean;
   @Output() onDelete = new EventEmitter<string>();
-  constructor(private productResourcesService: ProductResourcesService) {}
+  constructor(private productResourcesService: ProductResourcesService) { }
   goodPosition: boolean = false;
   warnPosition: boolean = false;
   dangPosition: boolean = false;
@@ -25,6 +25,7 @@ export class LinkActivityRowComponent implements OnInit {
   }
   isDeleted: boolean = false;
   proceesed: boolean = false;
+
   deleteSpec(item: any) {
     this.proceesed = true;
     this.productResourcesService.deleteLink(item).subscribe((g) => {
@@ -33,6 +34,7 @@ export class LinkActivityRowComponent implements OnInit {
       this.proceesed = false;
     });
   }
+
   ngOnInit(): void {
     var success = this.successStatusCount(this.linkActivityInfo.activityDayInfo.activityDayByStatus);
     var successPer = (this.linkActivityInfo.activityDayInfo.count / 100) * 75;
@@ -69,5 +71,11 @@ export class LinkActivityRowComponent implements OnInit {
   successStatusCount(status: IActivityDayStatusCount[]) {
     var f = status.find((t) => t.status.toLowerCase() == 'success')?.count | 0;
     return f;
+  }
+  reportLinkCommand(linkId: string) {
+    this.productResourcesService.sendLinkReport(linkId).subscribe(d => {
+      this.linkActivityInfo.isReported = true;
+      this.linkActivityInfo.reportDate = new Date().toISOString();
+    });
   }
 }
