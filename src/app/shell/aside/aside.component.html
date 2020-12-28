@@ -12,7 +12,7 @@
   <div class="flex scrollable hover">
     <div class="nav-active-text-primary" data-nav>
       <ul class="nav bg">
-               <li class="nav-header hidden-folded">
+        <li class="nav-header hidden-folded">
           <span class="text-muted"></span>
         </li>
         <li [routerLinkActive]="['active']">
@@ -52,15 +52,18 @@
               </a>
             </li>
             <li [routerLinkActive]="['active']">
+              <a [routerLink]="['/ManuallyReportedResources']" class="">
+                <span class="nav-text">Manually Reported Resources</span>
+              </a>
+            </li>
+            <li [routerLinkActive]="['active']">
               <a [routerLink]="['/addProductResources']" class="">
                 <span class="nav-text">Add Product Resources</span>
               </a>
             </li>
-         
           </ul>
         </li>
       </ul>
     </div>
   </div>
- 
 </div>

@@ -12,6 +12,7 @@ import { ISearchCriteria } from '../models/searchResponse.model';
 import { IProductResourceRequest, ILinkActivityInfoResponse, ILinkActivityInfo } from '../models/productResource.model';
 import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLinks.model';
 import { IEdition } from '../models/editions.model';
+import { ILinkInfoResponse } from '../models/productResourceInfo.model';
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +27,7 @@ export class ProductResourcesService {
   providerServiceRoute = '/Providers';
   linksRoute = '/Links';
   linkActivitesServiceRoute = '/LinkActivities';
+  ManuallyReportedResourcesServiceRoute = '/LinkActivities/ReportedLinks';
   reportedLinkActivityRoute = '/ReportedLinkActivities';
   httpOptions = {
     headers: new HttpHeaders({
@@ -141,6 +143,19 @@ export class ProductResourcesService {
     return this.http
       .post<ILinkActivityInfoResponse>(
         environment.serverUrl + this.linkActivitesServiceRoute,
+        context,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load categories from api'))
+      );
+  }
+
+  getManuallyReportedLinks$(context: ISearchCriteria) {
+    return this.http
+      .post<ILinkInfoResponse>(
+        environment.serverUrl + this.ManuallyReportedResourcesServiceRoute,
         context,
         this.httpOptions
       )
