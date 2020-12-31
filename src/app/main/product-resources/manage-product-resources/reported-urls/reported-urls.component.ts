@@ -6,7 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ProductResourcesService } from '../../product-resources.service';
 import { IReportedLinkActivityInfoResponse } from '@app/main/models/reportedActivityLinks.model';
-import { ISearchCriteria } from '@app/main/models/searchResponse.model';
+import { IOrderByCriteria, ISearchCriteria } from '@app/main/models/searchResponse.model';
 import { ReportedLinksDurationElements } from '@app/main/models/durationElements';
 import { DataTableDirective } from 'angular-datatables';
 import { IBrand, ICategory } from '@app/main/models/cartegory.model';
@@ -85,23 +85,39 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   initiateDatatable() {
     const that = this;
     this.dtOptions = {
-      ordering: false,
+      ordering: true,
       columnDefs: [{
-        orderable: false,
-        targets: 1
-      },
-      {
-        orderable: false,
-        targets: 2
-      },
-      {
         orderable: false,
         targets: 3
       },
       {
         orderable: false,
+        targets: 5
+      },
+      {
+        orderable: false,
+        targets: 6
+      },
+      {
+        orderable: false,
         targets: 4
-      }],
+      }, {
+        orderable: false,
+        targets: 8
+      }, {
+        orderable: false,
+        targets: 9
+      },
+      {
+        orderable: false,
+        targets: 10
+      },
+      {
+        orderable: false,
+        targets: 11
+      },
+
+      ],
       pageLength: 30,
       responsive: true,
       search: false,
@@ -113,37 +129,9 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
         settings._iDisplayLength = 30;
       },
       ajax: (dataTablesParameters: any, callback) => {
-        console.log(dataTablesParameters);
         this.spinner.show();
-        if (this.selectedCreatedBy && this.selectedCreatedBy != "all") {
-          this.searchCriteria.userName = this.selectedCreatedBy;
-        } else
-          this.searchCriteria.userName = undefined;
-        if (this.selectedActivityStatus && this.selectedActivityStatus != "all") {
-          this.searchCriteria.linkActivityStatusEnum = this.selectedActivityStatus;
-        } else
-          this.searchCriteria.linkActivityStatusEnum = undefined;
-
-        if (this.selectedProviderName && this.selectedProviderName != "all") {
-          this.searchCriteria.providerName = this.selectedProviderName;
-        } else
-          this.searchCriteria.providerName = undefined;
-
-        if (this.selectedCategory && this.selectedCategory != "all") {
-          this.searchCriteria.categoryNames = [this.selectedCategory];
-        } else
-          this.searchCriteria.categoryNames = undefined;
-
-        if (this.selectedBrand && this.selectedBrand != "all") {
-          this.searchCriteria.brandNames = [this.selectedBrand];
-        } else
-          this.searchCriteria.brandNames = undefined;
-
-        if (this.selectedProduct) {
-          this.searchCriteria.productName = this.selectedProduct;
-        } else
-          this.searchCriteria.productName = undefined;
-
+        this.checkFilters();
+        this.checkSorting(dataTablesParameters);
 
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
@@ -161,6 +149,60 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
       },
     };
   }
+  private checkSorting(dataTablesParameters: any) {
+    console.log(dataTablesParameters);
+    if (dataTablesParameters.order[0].column == 0) {
+      return;
+    }
+    this.searchCriteria.orderByCriteria = new IOrderByCriteria();
+    this.searchCriteria.orderByCriteria.sortType = dataTablesParameters.order[0].dir;
+    if (dataTablesParameters.order[0].column == 1) {
+      this.searchCriteria.orderByCriteria.keyword = 'ProductName';
+    }
+    if (dataTablesParameters.order[0].column == 2) {
+      this.searchCriteria.orderByCriteria.keyword = 'SpecificationName';
+    }
+    if (dataTablesParameters.order[0].column == 7) {
+      this.searchCriteria.orderByCriteria.keyword = 'CreatedDate';
+    }
+  }
+  private checkFilters() {
+    if (this.selectedCreatedBy && this.selectedCreatedBy != "all") {
+      this.searchCriteria.userName = this.selectedCreatedBy;
+    }
+    else
+      this.searchCriteria.userName = undefined;
+    if (this.selectedActivityStatus && this.selectedActivityStatus != "all") {
+      this.searchCriteria.linkActivityStatusEnum = this.selectedActivityStatus;
+    }
+    else
+      this.searchCriteria.linkActivityStatusEnum = undefined;
+
+    if (this.selectedProviderName && this.selectedProviderName != "all") {
+      this.searchCriteria.providerName = this.selectedProviderName;
+    }
+    else
+      this.searchCriteria.providerName = undefined;
+
+    if (this.selectedCategory && this.selectedCategory != "all") {
+      this.searchCriteria.categoryNames = [this.selectedCategory];
+    }
+    else
+      this.searchCriteria.categoryNames = undefined;
+
+    if (this.selectedBrand && this.selectedBrand != "all") {
+      this.searchCriteria.brandNames = [this.selectedBrand];
+    }
+    else
+      this.searchCriteria.brandNames = undefined;
+
+    if (this.selectedProduct) {
+      this.searchCriteria.productName = this.selectedProduct;
+    }
+    else
+      this.searchCriteria.productName = undefined;
+  }
+
   getProducts() {
     if (this.selectedBrand && this.selectedCategory && this.selectedCategory != "all" && this.selectedBrand != "all") {
       this.spinner.show('loader');
