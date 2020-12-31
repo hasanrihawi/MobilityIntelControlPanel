@@ -37,6 +37,8 @@
   <span *ngIf="!linkInfo.isReported" class="text-danger"> No</span>
 </td>
 
+<td>{{ linkInfo.createdDate | date: 'short' }}</td>
+
 <td>
   <div *ngIf="proceesed" class="loading"></div>
   <div
