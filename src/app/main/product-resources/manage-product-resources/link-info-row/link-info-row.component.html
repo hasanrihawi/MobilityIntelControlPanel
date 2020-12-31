@@ -21,11 +21,11 @@
     <a [attr.href]="linkInfo.url" target="_blank"><i class="fas fa-external-link-alt"></i></a>
   </div>
 </td>
-<!-- <td [ngClass]="{ removedRow: isDeleted }" *ngIf="showProductInfo">
+<td [ngClass]="{ removedRow: isDeleted }">
   <div class="item-except text-sm">
     <span class="text-danger">{{ linkInfo.createdBy }}</span>
   </div>
-</td> -->
+</td>
 <!-- <td>{{ convertToLocal(linkInfo.lastActivityDate) | amTimeAgo }}</td> -->
 <td>
   <span *ngIf="linkInfo.isActive" class="text-success"> Active</span>

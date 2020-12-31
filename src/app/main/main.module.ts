@@ -39,6 +39,7 @@ import { MomentModule } from 'ngx-moment';
 import { SpecificationHeaderComponent } from './product-resources/specification-header/specification-header.component';
 import { ManuallyReportedUrlsComponent } from './product-resources/manage-product-resources/manuallyreported-urls/manuallyreported-urls.component';
 import { LinkInfoRowComponent } from './product-resources/manage-product-resources/link-info-row/link-info-row.component';
+import { ExploreUrlsComponent } from './product-resources/manage-product-resources/explore-urls/explore-urls.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -78,6 +79,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ManageProductResourcesComponent,
     ReportedUrlsComponent,
     ManuallyReportedUrlsComponent,
+    ExploreUrlsComponent,
     NewProductComponent,
     NewSpecificationComponent,
     ProductNameHeaderComponent,
