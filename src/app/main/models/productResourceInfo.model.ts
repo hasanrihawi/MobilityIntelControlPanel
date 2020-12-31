@@ -1,0 +1,22 @@
+export class ILinkInfoResponse {
+  result: ILinkInfo[];
+  totalCount: number;
+}
+
+export class ILinkInfo {
+  specificationName: string;
+  brandName: string;
+  categoryName: string;
+  linkReferenceId: string;
+  specificationReferenceId: string;
+  providerName: string;
+  url: string;
+  createdBy: string;
+  createdDate: Date;
+  isActive: boolean;
+  isReported: boolean;
+  lastDate: Date;
+  lastDescription: string;
+  status: string;
+  responseStatus: string;
+}

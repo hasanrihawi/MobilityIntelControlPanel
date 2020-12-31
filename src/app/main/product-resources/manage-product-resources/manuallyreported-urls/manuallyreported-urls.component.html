@@ -1,0 +1,34 @@
+<div style="min-height: 550px; overflow: hidden;" [ngsReveal]="{ reset: false }" class="card pb-3">
+  <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
+    <p style="margin-top: 45px; color: white;"></p>
+  </ngx-spinner>
+  <div class="p-3-4">
+    <div class="d-flex">
+      <div class="text-white text-md text-highlight">Manually Reported Resources</div>
+    </div>
+  </div>
+  <div>
+    <table
+      datatable
+      [dtOptions]="dtOptions"
+      id="datatable"
+      class="table table-theme table-row v-middle"
+      data-plugin="dataTable"
+    >
+      <thead style="overflow: hidden;">
+        <tr>
+          <th class="d-none"><span class="text-muted"></span></th>
+          <th><span class="text-muted">Product</span></th>
+          <th><span class="text-muted">Specification</span></th>
+          <th><span class="text-muted">URL</span></th>
+          <th><span class="text-muted">Created By</span></th>
+          <th><span class="text-muted">Link Status</span></th>
+          <th><span class="text-muted">Manually Reported?</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of searchResults" app-link-info-row [showProductInfo]="true" [linkInfo]="item"></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
