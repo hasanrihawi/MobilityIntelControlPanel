@@ -15,6 +15,7 @@ import { ProductResourceNavigationComponent } from './product-resources/product-
 import { ReplaceResourceComponent } from './product-resources/replace-resource/replace-resource.component';
 import { ManuallyReportedUrlsComponent } from './product-resources/manage-product-resources/manuallyreported-urls/manuallyreported-urls.component';
 import { ExploreUrlsComponent } from './product-resources/manage-product-resources/explore-urls/explore-urls.component';
+import { SpecificationsMonitoringComponent } from './product-resources/manage-product-resources/specifications-monitoring/specifications-monitoring.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/ProductDefinition', pathMatch: 'full' },
@@ -65,6 +66,13 @@ const routes: Routes = [
       path: 'ExploreResources',
       component: ExploreUrlsComponent,
       data: { title: extract('Explore All Resources') },
+    },
+  ]),
+  Shell.childRoutes([
+    {
+      path: 'SpecificationsMonitoring',
+      component: SpecificationsMonitoringComponent,
+      data: { title: extract('Specifications Monitoring') },
     },
   ]),
   Shell.childRoutes([{ path: 'NewProduct', component: NewProductComponent, data: { title: extract('New Product') } }]),
