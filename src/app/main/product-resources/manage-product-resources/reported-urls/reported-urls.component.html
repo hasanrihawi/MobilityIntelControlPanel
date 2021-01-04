@@ -9,108 +9,120 @@
   </div>
   <div>
     <div *ngIf="UiReady" class="row row-sm p-2">
-      <div class="col-8">
+      <div class="col-8" style="padding-left: 2%;">
         <div class="row row-sm">
-          <div class=" col-4 ">
+          <div class="col-3">
             <label>Category</label>
-            <select [(ngModel)]="selectedCategory" name="Category" (change)="getProducts()"
-              class="form-control form-control-sm select2-hidden-accessible" data-minimum-results-for-search="Infinity"
-              aria-hidden="true">
-              <option value="all" class="selectOptions">All
-              </option>
-              <option *ngFor="let item of categories | async" class="selectOptions" [ngValue]="item.name">{{item.name}}
+            <select
+              [(ngModel)]="selectedCategory"
+              name="Category"
+              (change)="getProducts()"
+              class="form-control form-control-sm select2-hidden-accessible"
+              data-minimum-results-for-search="Infinity"
+              aria-hidden="true"
+            >
+              <option value="all" class="selectOptions">All </option>
+              <option *ngFor="let item of categories | async" class="selectOptions" [ngValue]="item.name"
+                >{{ item.name }}
               </option>
             </select>
           </div>
-          <div class=" col-4 ">
+          <div class="col-3">
             <label>Brand</label>
-            <select [(ngModel)]="selectedBrand" name="Brand" (change)="getProducts()"
-              class="form-control form-control-sm select2-hidden-accessible" data-minimum-results-for-search="Infinity"
-              aria-hidden="true">
-              <option value="all" class="selectOptions">All
-              </option>
-              <option *ngFor="let item of brands | async" class="selectOptions" [ngValue]="item.name">{{item.name}}
+            <select
+              [(ngModel)]="selectedBrand"
+              name="Brand"
+              (change)="getProducts()"
+              class="form-control form-control-sm select2-hidden-accessible"
+              data-minimum-results-for-search="Infinity"
+              aria-hidden="true"
+            >
+              <option value="all" class="selectOptions">All </option>
+              <option *ngFor="let item of brands | async" class="selectOptions" [ngValue]="item.name"
+                >{{ item.name }}
               </option>
             </select>
           </div>
-          <div class="col-4">
+          <div class="col-5">
             <label>Product</label> <small>(brand & category must be selected)</small>
-            <ng-select [(ngModel)]="selectedProduct" name="Product" [options]="productList">
-            </ng-select>
+            <ng-select [(ngModel)]="selectedProduct" name="Product" [options]="productList"> </ng-select>
           </div>
-          <div class=" col-2 ">
+          <div class="col-3">
             <label>Created By</label>
-            <select [(ngModel)]="selectedCreatedBy" name="CreatedBy"
-              class="form-control form-control-sm select2-hidden-accessible" data-minimum-results-for-search="Infinity"
-              aria-hidden="true">
-              <option value="all" class="selectOptions">All
-              </option>
-              <option *ngFor="let item of users" class="selectOptions" [ngValue]="item">{{item}}
-              </option>
+            <select
+              [(ngModel)]="selectedCreatedBy"
+              name="CreatedBy"
+              class="form-control form-control-sm select2-hidden-accessible"
+              data-minimum-results-for-search="Infinity"
+              aria-hidden="true"
+            >
+              <option value="all" class="selectOptions">All </option>
+              <option *ngFor="let item of users" class="selectOptions" [ngValue]="item">{{ item }} </option>
             </select>
           </div>
-          <div class=" col-2">
+          <div class="col-3">
             <label>Activity Status</label>
-            <select [(ngModel)]="selectedActivityStatus" name="ActivityStatus"
-              class="form-control form-control-sm select2-hidden-accessible" data-minimum-results-for-search="Infinity"
-              aria-hidden="true">
-              <option value="all" class="selectOptions">All
-              </option>
-              <option value="Failed_PriceNotFound" class="selectOptions">Failed_PriceNotFound
-              </option>
-              <option value="Failed_PriceNotMatchRule" class="selectOptions">Failed_PriceNotMatchRule
-              </option>
-              <option value="Failed_PageNotFound" class="selectOptions">Failed_PageNotFound
-              </option>
-              <option value="Failed_LinkBlocked" class="selectOptions">Failed_LinkBlocked
-              </option>
-              <option value="Failed_UnexpectedError" class="selectOptions">Failed_UnexpectedError
-              </option>
-              <option value="Failed_ServerUnavailable" class="selectOptions">Failed_ServerUnavailable
-              </option>
+            <select
+              [(ngModel)]="selectedActivityStatus"
+              name="ActivityStatus"
+              class="form-control form-control-sm select2-hidden-accessible"
+              data-minimum-results-for-search="Infinity"
+              aria-hidden="true"
+            >
+              <option value="all" class="selectOptions">All </option>
+              <option value="Failed_PriceNotFound" class="selectOptions">Failed_PriceNotFound </option>
+              <option value="Failed_PriceNotMatchRule" class="selectOptions">Failed_PriceNotMatchRule </option>
+              <option value="Failed_PageNotFound" class="selectOptions">Failed_PageNotFound </option>
+              <option value="Failed_LinkBlocked" class="selectOptions">Failed_LinkBlocked </option>
+              <option value="Failed_UnexpectedError" class="selectOptions">Failed_UnexpectedError </option>
+              <option value="Failed_ServerUnavailable" class="selectOptions">Failed_ServerUnavailable </option>
             </select>
           </div>
-          <div class=" col-2 ">
+          <div class="col-3">
             <label>Provider Name</label>
-            <select [(ngModel)]="selectedProviderName" name="ProviderName"
-              class="form-control form-control-sm select2-hidden-accessible" data-minimum-results-for-search="Infinity"
-              aria-hidden="true">
-              <option value="all" class="selectOptions">All
-              </option>
-              <option value="Amazon" class="selectOptions">Amazon
-              </option>
-              <option value="ebay" class="selectOptions">ebay
-              </option>
-              <option value="Backmarket" class="selectOptions">Backmarket
-              </option>
-              <option value="Bestbuy" class="selectOptions">Bestbuy
-              </option>
-              <option value="Newegg" class="selectOptions">Newegg
-              </option>
-              <option value="Walmart" class="selectOptions">Walmart
-              </option>
+            <select
+              [(ngModel)]="selectedProviderName"
+              name="ProviderName"
+              class="form-control form-control-sm select2-hidden-accessible"
+              data-minimum-results-for-search="Infinity"
+              aria-hidden="true"
+            >
+              <option value="all" class="selectOptions">All </option>
+              <option value="Amazon" class="selectOptions">Amazon </option>
+              <option value="ebay" class="selectOptions">ebay </option>
+              <option value="Backmarket" class="selectOptions">Backmarket </option>
+              <option value="Bestbuy" class="selectOptions">Bestbuy </option>
+              <option value="Newegg" class="selectOptions">Newegg </option>
+              <option value="Walmart" class="selectOptions">Walmart </option>
             </select>
           </div>
-          <div style="text-align: right;top:30px" class=" col-1 ">
+          <div style="text-align: right; top: 30px;" class="col-1">
             <button (click)="search()" class="btn btn-success">Search</button>
           </div>
         </div>
       </div>
-      <div style="text-align: right;top:30px" class="col-4">
+      <div style="text-align: right; top: 30px;" class="col-4">
         <div ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
           <span>Duration</span>
           <div class="col-6 btn-group btn-group-toggle">
-            <label *ngFor="let item of duration; let i = index" ngbButtonLabel
-              class="btn w-sm mb-1 btn-outline-success bold text-white">
+            <label
+              *ngFor="let item of duration; let i = index"
+              ngbButtonLabel
+              class="btn w-sm mb-1 btn-outline-success bold text-white"
+            >
               <input ngbButton type="radio" [value]="item.value" /> {{ item.name }}
             </label>
           </div>
         </div>
       </div>
-
     </div>
-    <table datatable [dtOptions]="dtOptions" id="datatable" class="table table-theme table-row v-middle"
-      data-plugin="dataTable">
+    <table
+      datatable
+      [dtOptions]="dtOptions"
+      id="datatable"
+      class="table table-theme table-row v-middle"
+      data-plugin="dataTable"
+    >
       <thead style="overflow: hidden;">
         <tr>
           <th class="d-none"><span class="text-muted"></span></th>
@@ -129,8 +141,12 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of searchResults" app-link-activity-row [showProductInfo]="true" [linkActivityInfo]="item">
-        </tr>
+        <tr
+          *ngFor="let item of searchResults"
+          app-link-activity-row
+          [showProductInfo]="true"
+          [linkActivityInfo]="item"
+        ></tr>
       </tbody>
     </table>
   </div>
