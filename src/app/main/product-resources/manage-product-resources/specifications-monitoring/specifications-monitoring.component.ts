@@ -7,11 +7,11 @@ import { ProductResourcesService } from '../../product-resources.service';
 import { IOrderByCriteria, ISearchCriteria } from '@app/main/models/searchResponse.model';
 import { ReportedLinksDurationElements } from '@app/main/models/durationElements';
 import { DataTableDirective } from 'angular-datatables';
-import { ILinkInfoResponse } from '@app/main/models/productResourceInfo.model';
 import { IBrand, ICategory } from '@app/main/models/cartegory.model';
 import { IProductResponce } from '@app/main/models/products.model';
 import { map } from 'rxjs/operators';
 import { IOption } from 'ng-select';
+import { ISpecification } from '@app/main/models/specification.model';
 @Component({
   selector: 'app-specifications-monitoring',
   templateUrl: './specifications-monitoring.component.html',
@@ -53,7 +53,7 @@ export class SpecificationsMonitoringComponent implements OnInit, OnDestroy {
     this.initiateDatatable();
   }
   searchCriteria: ISearchCriteria = new ISearchCriteria();
-  searchResults: ILinkInfoResponse;
+  searchResults: ISpecification;
   users: string[];
   selectedProduct: string;
   selectedCreatedBy: string;
@@ -66,20 +66,7 @@ export class SpecificationsMonitoringComponent implements OnInit, OnDestroy {
     const that = this;
     this.dtOptions = {
       ordering: true,
-      columnDefs: [
-        {
-          orderable: false,
-          targets: 3,
-        },
-        {
-          orderable: false,
-          targets: 4,
-        },
-        {
-          orderable: false,
-          targets: 5,
-        },
-      ],
+      columnDefs: [],
       pageLength: 30,
       responsive: true,
       search: false,
@@ -98,9 +85,10 @@ export class SpecificationsMonitoringComponent implements OnInit, OnDestroy {
 
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
-        this.productResourcesService.getLinks$(this.searchCriteria).subscribe((g) => {
+        this.productResourcesService.getSpecificationWhichMissingLinks$(this.searchCriteria).subscribe((g) => {
           this.searchResults = g.result;
-          // console.log(this.searchResults);
+          console.log('this.searchResults');
+          console.log(this.searchResults);
           this.spinner.hide();
           this.UiReady = true;
           callback({
@@ -126,7 +114,7 @@ export class SpecificationsMonitoringComponent implements OnInit, OnDestroy {
     if (dataTablesParameters.order[0].column == 2) {
       this.searchCriteria.orderByCriteria.keyword = 'SpecificationName';
     }
-    if (dataTablesParameters.order[0].column == 6) {
+    if (dataTablesParameters.order[0].column == 3) {
       this.searchCriteria.orderByCriteria.keyword = 'CreatedDate';
     }
   }

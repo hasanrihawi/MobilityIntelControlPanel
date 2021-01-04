@@ -41,6 +41,7 @@ import { ManuallyReportedUrlsComponent } from './product-resources/manage-produc
 import { LinkInfoRowComponent } from './product-resources/manage-product-resources/link-info-row/link-info-row.component';
 import { ExploreUrlsComponent } from './product-resources/manage-product-resources/explore-urls/explore-urls.component';
 import { SpecificationsMonitoringComponent } from './product-resources/manage-product-resources/specifications-monitoring/specifications-monitoring.component';
+import { SpecificationInfoRowComponent } from './product-resources/manage-product-resources/specification-info-row/specification-info-row.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -81,6 +82,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ReportedUrlsComponent,
     ManuallyReportedUrlsComponent,
     ExploreUrlsComponent,
+    SpecificationInfoRowComponent,
     SpecificationsMonitoringComponent,
     NewProductComponent,
     NewSpecificationComponent,

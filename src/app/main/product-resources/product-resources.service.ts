@@ -99,6 +99,19 @@ export class ProductResourcesService {
       );
   }
 
+  getSpecificationWhichMissingLinks$(context: ISearchCriteria): Observable<any> {
+    return this.http
+      .post<ISpecification[]>(
+        environment.serverUrl + this.specificationServiceRoute + '/SpecsWhichMissingLinks',
+        context,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Specification from api'))
+      );
+  }
+
   getEditionById$(referenceId: string): Observable<IEdition> {
     return this.http
       .get<IEdition>(environment.serverUrl + this.editionsServiceRoute + '/' + referenceId, this.httpOptions)
