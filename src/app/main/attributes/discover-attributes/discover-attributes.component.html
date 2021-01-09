@@ -1,0 +1,43 @@
+<app-loader></app-loader>
+<div class="page-hero" id="page-hero">
+  <div class="padding d-flex" style="padding-top: 0px;">
+    <div class="page-title">
+      <h2 class="text-md text-highlight">Attributes Definition</h2>
+      <small class="text-muted">Discover Attributes </small>
+    </div>
+    <div class="flex"></div>
+  </div>
+</div>
+<div class="padding" style="padding-top: 0px;">
+  <div class="row">
+    <div class="col-12">
+      <div style="min-height: 550px; overflow: hidden;" [ngsReveal]="{ reset: false }" class="card pb-5">
+        <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
+          <p style="margin-top: 45px; color: white;"></p>
+        </ngx-spinner>
+        <div class="p-4">
+          <table
+            datatable
+            #datatable
+            [dtOptions]="dtOptions"
+            [dtTrigger]="dtTrigger"
+            id="datatable"
+            class="table table-theme table-row v-middle"
+            data-plugin="dataTable"
+          >
+            <thead style="overflow: hidden;">
+              <tr>
+                <th class="d-none"><span class="text-muted"></span></th>
+                <th><span class="text-muted text-center">Name</span></th>
+                <th><span class="text-muted text-center"></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of searchResults" app-attribute-row [attributeItem]="item"></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -42,6 +42,8 @@ import { LinkInfoRowComponent } from './product-resources/manage-product-resourc
 import { ExploreUrlsComponent } from './product-resources/manage-product-resources/explore-urls/explore-urls.component';
 import { SpecificationsMonitoringComponent } from './product-resources/manage-product-resources/specifications-monitoring/specifications-monitoring.component';
 import { SpecificationInfoRowComponent } from './product-resources/manage-product-resources/specification-info-row/specification-info-row.component';
+import { DiscoverAttributesComponent } from './attributes/discover-attributes/discover-attributes.component';
+import { AttributeRowComponent } from './attributes/discover-attributes/attribute-row/attribute-row.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -75,6 +77,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     LinkActivityRowComponent,
     LinkInfoRowComponent,
     ProductDefinitionComponent,
+    AttributeRowComponent,
+    DiscoverAttributesComponent,
     ProductDefinitionRowComponent,
     ProductSpecificationComponent,
     ProductSpecRowComponent,

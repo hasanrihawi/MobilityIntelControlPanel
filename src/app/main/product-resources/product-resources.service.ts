@@ -13,6 +13,7 @@ import { IProductResourceRequest, ILinkActivityInfoResponse, ILinkActivityInfo }
 import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLinks.model';
 import { IEdition } from '../models/editions.model';
 import { ILinkInfoResponse } from '../models/productResourceInfo.model';
+import { IAttribute } from '../models/attribute.model';
 
 @Injectable({
   providedIn: 'root',
@@ -21,6 +22,7 @@ export class ProductResourcesService {
   constructor(private http: HttpClient) {}
   categoryServiceRoute = '/Categories';
   brandServiceRoute = '/Brands';
+  attributeServiceRoute = '/Attributes';
   productServiceRoute = '/Products';
   specificationServiceRoute = '/Specifications';
   editionsServiceRoute = '/Editions';
@@ -59,6 +61,13 @@ export class ProductResourcesService {
         map((body: any) => body.result),
         catchError(() => of('Error, could not load categories from api'))
       );
+  }
+
+  getAttributes$(): Observable<IAttribute[]> {
+    return this.http.get<IAttribute[]>(environment.serverUrl + this.attributeServiceRoute, this.httpOptions).pipe(
+      map((body: any) => body.result),
+      catchError(() => of('Error, could not load brands from api'))
+    );
   }
 
   getCategoriesByName$(category: string): Observable<ICategory> {
