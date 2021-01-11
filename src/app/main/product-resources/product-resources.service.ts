@@ -13,7 +13,7 @@ import { IProductResourceRequest, ILinkActivityInfoResponse, ILinkActivityInfo }
 import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLinks.model';
 import { IEdition } from '../models/editions.model';
 import { ILinkInfoResponse } from '../models/productResourceInfo.model';
-import { IAttribute } from '../models/attribute.model';
+import { IAttribute, IAttributeValueItem } from '../models/attribute.model';
 
 @Injectable({
   providedIn: 'root',
@@ -68,6 +68,30 @@ export class ProductResourcesService {
       map((body: any) => body.result),
       catchError(() => of('Error, could not load brands from api'))
     );
+  }
+
+  getAttributeById$(attributeId: string) {
+    return this.http
+      .get<IAttribute>(
+        environment.serverUrl + this.attributeServiceRoute + '/' + attributeId + '/AttributeName',
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Attribute from api'))
+      );
+  }
+
+  getAttributeValues$(attributeId: string) {
+    return this.http
+      .get<IAttributeValueItem[]>(
+        environment.serverUrl + this.attributeServiceRoute + '/' + attributeId + '/Values',
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body.result),
+        catchError(() => of('Error, could not load Product from api'))
+      );
   }
 
   getCategoriesByName$(category: string): Observable<ICategory> {

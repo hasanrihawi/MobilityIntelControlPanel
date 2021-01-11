@@ -17,6 +17,7 @@ import { ManuallyReportedUrlsComponent } from './product-resources/manage-produc
 import { ExploreUrlsComponent } from './product-resources/manage-product-resources/explore-urls/explore-urls.component';
 import { SpecificationsMonitoringComponent } from './product-resources/manage-product-resources/specifications-monitoring/specifications-monitoring.component';
 import { DiscoverAttributesComponent } from './attributes/discover-attributes/discover-attributes.component';
+import { AttributeValuesComponent } from './attributes/edit-attribute-values/attribute-values.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/ProductDefinition', pathMatch: 'full' },
@@ -103,6 +104,13 @@ const routes: Routes = [
   ]),
   Shell.childRoutes([
     { path: 'ReplaceResource', component: ReplaceResourceComponent, data: { title: extract('Replace Resource Link') } },
+  ]),
+  Shell.childRoutes([
+    {
+      path: 'AttributeValues',
+      component: AttributeValuesComponent,
+      data: { title: extract('Attribute Values') },
+    },
   ]),
 ];
 

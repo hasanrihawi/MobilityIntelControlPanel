@@ -44,6 +44,9 @@ import { SpecificationsMonitoringComponent } from './product-resources/manage-pr
 import { SpecificationInfoRowComponent } from './product-resources/manage-product-resources/specification-info-row/specification-info-row.component';
 import { DiscoverAttributesComponent } from './attributes/discover-attributes/discover-attributes.component';
 import { AttributeRowComponent } from './attributes/discover-attributes/attribute-row/attribute-row.component';
+import { AttributeValueRowComponent } from './attributes/edit-attribute-values/attribute-value-row/attribute-value-row.component';
+import { AttributeValuesComponent } from './attributes/edit-attribute-values/attribute-values.component';
+import { attributeNameHeaderComponent } from './attributes/edit-attribute-values/attribute-name-header/attribute-name-header.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -79,6 +82,9 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ProductDefinitionComponent,
     AttributeRowComponent,
     DiscoverAttributesComponent,
+    AttributeValueRowComponent,
+    AttributeValuesComponent,
+    attributeNameHeaderComponent,
     ProductDefinitionRowComponent,
     ProductSpecificationComponent,
     ProductSpecRowComponent,
