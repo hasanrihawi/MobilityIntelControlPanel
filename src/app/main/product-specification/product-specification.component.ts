@@ -27,11 +27,11 @@ export class ProductSpecificationComponent implements OnInit, OnDestroy {
   dtTrigger: Subject<void> = new Subject<void>();
   productId: string;
   ngOnInit(): void {
-
     this.productId = this.route.snapshot.paramMap.get('id');
     if (!this.productId) {
       return //Do action here
     }
+    
     this.spinner.show();
     this.initiateDatatable();
     this.productResourcesService.getSpecification$({
