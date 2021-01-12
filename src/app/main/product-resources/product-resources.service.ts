@@ -107,6 +107,12 @@ export class ProductResourcesService {
       );
   }
 
+  deleteAttributeValue(attValueId: string): Observable<any> {
+    return this.http
+      .delete(environment.serverUrl + this.attributeServiceRoute + '/values' + '/' + attValueId, this.httpOptions)
+      .pipe(map((body: any) => body));
+  }
+
   getCategoriesByName$(category: string): Observable<ICategory> {
     var context: ISearchCriteria = {
       categoryNames: [category],
