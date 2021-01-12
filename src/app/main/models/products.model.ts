@@ -17,3 +17,15 @@ export class IProductForAdd {
   brandName: string;
   categoryName: string;
 }
+
+export class DeleteProductRequest{
+  referenceId: string;
+  name: string;
+}
+
+export class RenameProductRequest{
+  referenceId: string;
+  oldName: string;
+  newName: string;
+}
+

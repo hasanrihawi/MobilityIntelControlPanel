@@ -26,7 +26,7 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
     private router: Router,
     private location: Location,
     private spinner: NgxSpinnerService
-  ) {}
+  ) { }
   @ViewChild(DataTableDirective, { static: false })
   datatableElement: DataTableDirective;
   ngOnDestroy(): void {
@@ -70,7 +70,9 @@ export class ProductDefinitionComponent implements OnInit, OnDestroy {
     //   }, // result is an array with the responses [respA, respB]
     // );
   }
-
+  onDeleteProduct(product: IProduct) {
+    this.searchResults = this.searchResults.filter(r => r.referenceId != product.referenceId);
+  }
   getProducts() {
     if (this.selectedBrand && this.selectedCategory) {
       const url = this.router

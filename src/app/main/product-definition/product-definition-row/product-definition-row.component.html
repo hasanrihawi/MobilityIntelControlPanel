@@ -21,3 +21,66 @@
     </div>
   </div>
 </td>
+<td style="max-width: 40px;">
+  <div  class="btn-group sideDropdown ml-2" ngbDropdown placement="bottom"
+    container="body" role="group" aria-label="Button group with nested dropdown">
+    <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
+    <div class="dropdown-menu" ngbDropdownMenu>
+      <a (click)="rename(content)"  ngbDropdownItem>Rename</a>
+      <a (click)="deleteProduct(deleteModal)"   ngbDropdownItem>Delete</a>
+    </div>
+  </div>
+</td>
+
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Rename Product</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <form>
+      <div class="form-group">
+        <label style="color:black" for="oldName">You are about to change a product name, this action can't be undo, to approve it please enter the old name</label>
+        <label style="color:black" for="oldName">Old Name</label>
+        <div class="input-group">
+          <input style="color:black"  id="oldName" class="form-control" [(ngModel)]="oldProductName" placeholder="Old Name" name="oldName"  >
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="color:black" for="newName">New Name</label>
+        <div class="input-group">
+          <input style="color:black"  id="newName" class="form-control" [(ngModel)]="newProductName" placeholder="New Name" name="newName"  >
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="modal.close('ok')">Rename Product</button>
+  </div>
+</ng-template>
+
+<ng-template #deleteModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Delete Product</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <form>
+      <div class="form-group">
+        <label style="color:black" for="oldName">You are about to Delete a product and all it's specs and links, this action can't be undo, to approve it please enter the product name</label>
+        <label style="color:black" for="oldName">Product Name</label>
+        <div class="input-group">
+          <input style="color:black"  id="oldName" class="form-control"  [(ngModel)]="productName" placeholder="Product Name" name="productName"  >
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="modal.close('ok')">Delete Product</button>
+  </div>
+</ng-template>
+

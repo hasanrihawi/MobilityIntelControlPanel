@@ -5,7 +5,7 @@ import { retry, catchError, retryWhen, take, delay, concatMap, shareReplay, map 
 import { environment } from '@env/environment';
 import { PersonalInfo, BusinessInfo } from '@app/home/models/profile.model';
 import { ICategory, IBrand } from '../models/cartegory.model';
-import { IProduct, IProductForAdd, IProductResponce } from '../models/products.model';
+import { DeleteProductRequest, IProduct, IProductForAdd, IProductResponce, RenameProductRequest } from '../models/products.model';
 import { ISpecification, ISpecificationRequest } from '../models/specification.model';
 import { IProvider } from '../models/provider.model';
 import { ISearchCriteria } from '../models/searchResponse.model';
@@ -283,6 +283,29 @@ export class ProductResourcesService {
       .pipe(
         map((body: any) => body),
         catchError(() => of('Error, could not load Product from api'))
+      );
+  }
+
+  deleteProduct(deleteProductRequest: DeleteProductRequest) {
+    const options = {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+      }),
+      body: {
+        name: deleteProductRequest.name,
+      },
+    };
+    return  this.http.delete<IProduct>(environment.serverUrl + this.productServiceRoute + '/' + deleteProductRequest.referenceId ,options)
+      .pipe(
+        map((body: any) => body)     
+      );
+  }
+
+  renameProduct(item: RenameProductRequest) {
+    return this.http
+      .post<IProduct>(environment.serverUrl + this.productServiceRoute + '/' + item.referenceId + '/Rename', item, this.httpOptions)
+      .pipe(
+        map((body: any) => body)
       );
   }
 }
