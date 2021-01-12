@@ -71,7 +71,7 @@ export class NewAttributeValueComponentComponent implements OnInit {
         (error) => {
           console.log(error);
           this.ableToSave = true;
-          this.snotifyService.error('Value not Added, please try again later!', {
+          this.snotifyService.error('Value not added, please make sure for the input data!', {
             position: SnotifyPosition.centerTop,
             timeout: 30000,
             showProgressBar: true,

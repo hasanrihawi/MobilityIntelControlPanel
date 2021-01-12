@@ -89,10 +89,7 @@ export class ProductResourcesService {
         attributeForAdd,
         this.httpOptions
       )
-      .pipe(
-        map((body: any) => body),
-        catchError(() => of('Error, could not load Product from api'))
-      );
+      .pipe(map((body: any) => body));
   }
 
   getAttributeValues$(attributeId: string) {
