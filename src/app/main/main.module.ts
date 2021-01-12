@@ -47,6 +47,7 @@ import { AttributeRowComponent } from './attributes/discover-attributes/attribut
 import { AttributeValueRowComponent } from './attributes/edit-attribute-values/attribute-value-row/attribute-value-row.component';
 import { AttributeValuesComponent } from './attributes/edit-attribute-values/attribute-values.component';
 import { attributeNameHeaderComponent } from './attributes/edit-attribute-values/attribute-name-header/attribute-name-header.component';
+import { NewAttributeValueComponentComponent } from './attributes/new-attribute-value/new-attribute-value.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -85,6 +86,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     AttributeValueRowComponent,
     AttributeValuesComponent,
     attributeNameHeaderComponent,
+    NewAttributeValueComponentComponent,
     ProductDefinitionRowComponent,
     ProductSpecificationComponent,
     ProductSpecRowComponent,

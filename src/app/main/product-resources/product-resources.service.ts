@@ -13,7 +13,7 @@ import { IProductResourceRequest, ILinkActivityInfoResponse, ILinkActivityInfo }
 import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLinks.model';
 import { IEdition } from '../models/editions.model';
 import { ILinkInfoResponse } from '../models/productResourceInfo.model';
-import { IAttribute, IAttributeValueItem } from '../models/attribute.model';
+import { IAttribute, IAttributeForAdd, IAttributeValueItem } from '../models/attribute.model';
 
 @Injectable({
   providedIn: 'root',
@@ -79,6 +79,19 @@ export class ProductResourcesService {
       .pipe(
         map((body: any) => body),
         catchError(() => of('Error, could not load Attribute from api'))
+      );
+  }
+
+  addNewAttributeValue$(attributeId: string, attributeForAdd: IAttributeForAdd): Observable<IAttributeValueItem> {
+    return this.http
+      .post<IAttributeValueItem>(
+        environment.serverUrl + this.attributeServiceRoute + '/' + attributeId + '/Values',
+        attributeForAdd,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
       );
   }
 

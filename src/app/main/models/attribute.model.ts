@@ -8,3 +8,8 @@ export class IAttributeValueItem {
   value: string;
   sort: string;
 }
+
+export class IAttributeForAdd {
+  value: string;
+  sort: string;
+}

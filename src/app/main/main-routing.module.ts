@@ -18,6 +18,7 @@ import { ExploreUrlsComponent } from './product-resources/manage-product-resourc
 import { SpecificationsMonitoringComponent } from './product-resources/manage-product-resources/specifications-monitoring/specifications-monitoring.component';
 import { DiscoverAttributesComponent } from './attributes/discover-attributes/discover-attributes.component';
 import { AttributeValuesComponent } from './attributes/edit-attribute-values/attribute-values.component';
+import { NewAttributeValueComponentComponent } from './attributes/new-attribute-value/new-attribute-value.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/ProductDefinition', pathMatch: 'full' },
@@ -110,6 +111,13 @@ const routes: Routes = [
       path: 'AttributeValues',
       component: AttributeValuesComponent,
       data: { title: extract('Attribute Values') },
+    },
+  ]),
+  Shell.childRoutes([
+    {
+      path: 'NewAttributeValue',
+      component: NewAttributeValueComponentComponent,
+      data: { title: extract('Add New Attribute Value') },
     },
   ]),
 ];

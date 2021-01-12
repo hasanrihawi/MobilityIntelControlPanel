@@ -42,7 +42,7 @@ export class AttributeValuesComponent implements OnInit, OnDestroy {
   }
   goToAddNewAttValuePage() {
     console.log(this.attributeId);
-    this.router.navigate(['/AttributeValues', { id: this.attributeId }]);
+    this.router.navigate(['/NewAttributeValue', { id: this.attributeId }]);
   }
   searchResults: ISpecification[];
   initiateDatatable() {
