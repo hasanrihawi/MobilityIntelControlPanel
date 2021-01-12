@@ -1,0 +1,38 @@
+<td class="d-none">{{ value.referenceId }}</td>
+<td [ngClass]="{ removedRow: isDeleted }">
+  <span class="item-title text-color text-sm">{{ value.value }}</span>
+</td>
+
+<td [ngClass]="{ removedRow: isDeleted }">
+  <span class="item-title text-color text-sm">{{ value.sort }}</span>
+</td>
+
+<td style="max-width: 40px;">
+  <div *ngIf="proceesed" class="loading"></div>
+  <div
+    *ngIf="!isDeleted && !proceesed"
+    class="btn-group sideDropdown ml-2"
+    ngbDropdown
+    placement="bottom"
+    container="body"
+    role="group"
+    aria-label="Button group with nested dropdown"
+  >
+    <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
+    <div class="dropdown-menu" ngbDropdownMenu>
+      <!-- <a [routerLink]="['/AddProductResourceBySpecId', { id: value.referenceId }]" ngbDropdownItem>Add URLs</a>
+      <a [routerLink]="['/DiscoverSpecificationResources', { id: value.referenceId }]" ngbDropdownItem>Manage URLs</a> -->
+      <button [swal]="deleteSwal" ngbDropdownItem>Delete</button>
+      <swal
+        #deleteSwal
+        title="This Attribute Value Will Be Deleted"
+        text="you'll not be able undone"
+        icon="question"
+        [showCancelButton]="true"
+        [focusCancel]="true"
+        (confirm)="deleteAttributeValue(value.referenceId)"
+      >
+      </swal>
+    </div>
+  </div>
+</td>

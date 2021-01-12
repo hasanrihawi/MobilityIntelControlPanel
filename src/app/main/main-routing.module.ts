@@ -15,6 +15,10 @@ import { ProductResourceNavigationComponent } from './product-resources/product-
 import { ReplaceResourceComponent } from './product-resources/replace-resource/replace-resource.component';
 import { ManuallyReportedUrlsComponent } from './product-resources/manage-product-resources/manuallyreported-urls/manuallyreported-urls.component';
 import { ExploreUrlsComponent } from './product-resources/manage-product-resources/explore-urls/explore-urls.component';
+import { SpecificationsMonitoringComponent } from './product-resources/manage-product-resources/specifications-monitoring/specifications-monitoring.component';
+import { DiscoverAttributesComponent } from './attributes/discover-attributes/discover-attributes.component';
+import { AttributeValuesComponent } from './attributes/edit-attribute-values/attribute-values.component';
+import { NewAttributeValueComponentComponent } from './attributes/new-attribute-value/new-attribute-value.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/ProductDefinition', pathMatch: 'full' },
@@ -30,6 +34,13 @@ const routes: Routes = [
       path: 'DiscoverSpecificationResources',
       component: DiscoverSpecificationResourcesComponent,
       data: { title: extract('Discover Resources For Specification') },
+    },
+  ]),
+  Shell.childRoutes([
+    {
+      path: 'DiscoverAttributes',
+      component: DiscoverAttributesComponent,
+      data: { title: extract('Discover Attributes') },
     },
   ]),
   Shell.childRoutes([
@@ -67,6 +78,13 @@ const routes: Routes = [
       data: { title: extract('Explore All Resources') },
     },
   ]),
+  Shell.childRoutes([
+    {
+      path: 'SpecificationsMonitoring',
+      component: SpecificationsMonitoringComponent,
+      data: { title: extract('Specifications Monitoring') },
+    },
+  ]),
   Shell.childRoutes([{ path: 'NewProduct', component: NewProductComponent, data: { title: extract('New Product') } }]),
   Shell.childRoutes([
     { path: 'NewSpecification', component: NewSpecificationComponent, data: { title: extract('New Specification') } },
@@ -87,6 +105,20 @@ const routes: Routes = [
   ]),
   Shell.childRoutes([
     { path: 'ReplaceResource', component: ReplaceResourceComponent, data: { title: extract('Replace Resource Link') } },
+  ]),
+  Shell.childRoutes([
+    {
+      path: 'AttributeValues',
+      component: AttributeValuesComponent,
+      data: { title: extract('Attribute Values') },
+    },
+  ]),
+  Shell.childRoutes([
+    {
+      path: 'NewAttributeValue',
+      component: NewAttributeValueComponentComponent,
+      data: { title: extract('Add New Attribute Value') },
+    },
   ]),
 ];
 

@@ -1,0 +1,59 @@
+<div class="page-hero" id="page-hero">
+  <div class="padding d-flex" style="padding-top: 0px;">
+    <div class="page-title">
+      <h2 class="text-md text-highlight">Attribute Values</h2>
+      <small class="text-muted">Discover an attribute values</small>
+    </div>
+    <div class="flex"></div>
+    <div class="mt-3">
+      <button (click)="goToAddNewAttValuePage()" class="btn btn-raised btn-wave mb-2 purple">
+        <i class="fas fa-plus small text-fade"></i> Add New Value
+      </button>
+    </div>
+  </div>
+</div>
+<div class="padding" style="padding-top: 0px;">
+  <div class="row">
+    <div class="col-lg-4 col-sm-12">
+      <app-attribute-name-header [attributeId]="attributeId"></app-attribute-name-header>
+    </div>
+    <div class="col-12">
+      <div
+        style="min-height: 550px; overflow: hidden; background-color: inherit !important;"
+        [ngsReveal]="{ reset: false }"
+        class="card pb-3"
+      >
+        <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
+          <p style="margin-top: 45px; color: white;"></p>
+        </ngx-spinner>
+        <div class="p-4">
+          <table
+            datatable
+            [dtOptions]="dtOptions"
+            [dtTrigger]="dtTrigger"
+            id="datatable"
+            class="table table-theme table-row v-middle"
+            data-plugin="dataTable"
+          >
+            <thead style="overflow: hidden;">
+              <tr *ngIf="searchResults">
+                <th class="d-none"><span class="text-muted"></span></th>
+                <th class="text-muted text-left"><span>Value</span></th>
+                <th style="min-width: 20%;" class="text-muted text-left"><span>Sort</span></th>
+                <th style="max-width: 5%;" class="text-muted text-center"><span>Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let item of searchResults"
+                app-attribute-value-row
+                [value]="item"
+                (onDelete)="onDeleteItem($event)"
+              ></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

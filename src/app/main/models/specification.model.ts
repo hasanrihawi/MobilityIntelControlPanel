@@ -3,6 +3,10 @@ export class ISpecification {
   editionReferenceId: string;
   referenceId: string;
   name: string;
+  createdDate: Date;
+  productName: string;
+  brandName: string;
+  categoryName: string;
   attributes: ISpecificationAttribute[];
 }
 

@@ -13,6 +13,7 @@ import { IProductResourceRequest, ILinkActivityInfoResponse, ILinkActivityInfo }
 import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLinks.model';
 import { IEdition } from '../models/editions.model';
 import { ILinkInfoResponse } from '../models/productResourceInfo.model';
+import { IAttribute, IAttributeForAdd, IAttributeValueItem } from '../models/attribute.model';
 
 @Injectable({
   providedIn: 'root',
@@ -21,6 +22,7 @@ export class ProductResourcesService {
   constructor(private http: HttpClient) {}
   categoryServiceRoute = '/Categories';
   brandServiceRoute = '/Brands';
+  attributeServiceRoute = '/Attributes';
   productServiceRoute = '/Products';
   specificationServiceRoute = '/Specifications';
   editionsServiceRoute = '/Editions';
@@ -61,6 +63,56 @@ export class ProductResourcesService {
       );
   }
 
+  getAttributes$(): Observable<IAttribute[]> {
+    return this.http.get<IAttribute[]>(environment.serverUrl + this.attributeServiceRoute, this.httpOptions).pipe(
+      map((body: any) => body.result),
+      catchError(() => of('Error, could not load brands from api'))
+    );
+  }
+
+  getAttributeById$(attributeId: string) {
+    return this.http
+      .get<IAttribute>(
+        environment.serverUrl + this.attributeServiceRoute + '/' + attributeId + '/AttributeName',
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Attribute from api'))
+      );
+  }
+
+  addNewAttributeValue$(attributeId: string, attributeForAdd: IAttributeForAdd): Observable<IAttributeValueItem> {
+    return this.http
+      .post<IAttributeValueItem>(
+        environment.serverUrl + this.attributeServiceRoute + '/' + attributeId + '/Values',
+        attributeForAdd,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
+
+  getAttributeValues$(attributeId: string) {
+    return this.http
+      .get<IAttributeValueItem[]>(
+        environment.serverUrl + this.attributeServiceRoute + '/' + attributeId + '/Values',
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body.result),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
+
+  deleteAttributeValue(attValueId: string): Observable<any> {
+    return this.http
+      .delete(environment.serverUrl + this.attributeServiceRoute + '/values' + '/' + attValueId, this.httpOptions)
+      .pipe(map((body: any) => body));
+  }
+
   getCategoriesByName$(category: string): Observable<ICategory> {
     var context: ISearchCriteria = {
       categoryNames: [category],
@@ -95,6 +147,19 @@ export class ProductResourcesService {
       .post<ISpecification[]>(environment.serverUrl + this.specificationServiceRoute, context, this.httpOptions)
       .pipe(
         map((body: any) => body.result),
+        catchError(() => of('Error, could not load Specification from api'))
+      );
+  }
+
+  getSpecificationWhichMissingLinks$(context: ISearchCriteria): Observable<any> {
+    return this.http
+      .post<ISpecification[]>(
+        environment.serverUrl + this.specificationServiceRoute + '/SpecsWhichMissingLinks',
+        context,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
         catchError(() => of('Error, could not load Specification from api'))
       );
   }

@@ -1,0 +1,16 @@
+<td class="d-none">{{ attributeItem.referenceId }}</td>
+<td [ngClass]="{ removedRow: isDeleted }">
+  <span class="item-title text-color text-sm">{{ attributeItem.name }}</span>
+</td>
+
+<td style="max-width: 40px;">
+  <div class="row row-sm">
+    <div class="col-12 center">
+      <a style="color: #ed5fd6; font-size: 16px;" class="bold text-sm">
+        <div class="row row-sm">
+          <a [routerLink]="['/AttributeValues', { id: attributeItem.referenceId }]" class="col-12 text-center"> View</a>
+        </div>
+      </a>
+    </div>
+  </div>
+</td>

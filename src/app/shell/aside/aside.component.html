@@ -56,6 +56,11 @@
                 <span class="nav-text">Explore All Resources</span>
               </a>
             </li>
+            <li [routerLinkActive]="['active']">
+              <a [routerLink]="['/SpecificationsMonitoring']" class="">
+                <span class="nav-text">Specifications Monitoring</span>
+              </a>
+            </li>
             <!-- <li [routerLinkActive]="['active']">
               <a [routerLink]="['/ManuallyReportedResources']" class="">
                 <span class="nav-text">Manually Reported Resources</span>
@@ -64,6 +69,20 @@
             <li [routerLinkActive]="['active']">
               <a [routerLink]="['/addProductResources']" class="">
                 <span class="nav-text">Add Product Resources</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li [routerLinkActive]="['active']">
+          <a class="">
+            <span class="nav-icon text-primary"><i class="fas fa-list-ul"></i></span>
+            <span class="nav-text">Attributes</span>
+            <span class="nav-caret"></span>
+          </a>
+          <ul class="nav-sub nav-mega">
+            <li [routerLinkActive]="['active']">
+              <a [routerLink]="['/DiscoverAttributes']" class="">
+                <span class="nav-text">Discover Attributes Definition</span>
               </a>
             </li>
           </ul>

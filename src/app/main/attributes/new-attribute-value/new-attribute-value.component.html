@@ -1,0 +1,42 @@
+<div class="page-hero" id="page-hero">
+  <div class="padding d-flex" style="padding-top: 0px;">
+    <div class="page-title">
+      <h2 class="text-md text-highlight">Add Attribute Value</h2>
+      <small class="text-muted">Add new attribute value</small>
+    </div>
+    <div class="flex"></div>
+  </div>
+</div>
+<div class="padding" style="padding-top: 0px;">
+  <div class="row">
+    <div class="col-lg-4 col-sm-12">
+      <app-attribute-name-header [attributeId]="attributeId"></app-attribute-name-header>
+    </div>
+    <div class="col-12">
+      <div style="min-height: 550px;">
+        <form>
+          <div class="form-row">
+            <div class="form-group col-sm-6">
+              <label for="power">Value</label>
+              <input type="text" class="form-control" id="value" required [(ngModel)]="value" name="value" />
+
+              <label for="power">Sort</label>
+              <input type="text" class="form-control" id="sort" [(ngModel)]="sort" name="sort" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-sm-6 text-center">
+              <button
+                (click)="submit()"
+                style="width: 50%; height: 30px;"
+                class="btn btn-raised btn-wave mb-2 w-xs purple"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

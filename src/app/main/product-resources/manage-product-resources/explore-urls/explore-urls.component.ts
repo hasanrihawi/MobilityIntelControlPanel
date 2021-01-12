@@ -73,15 +73,11 @@ export class ExploreUrlsComponent implements OnInit, OnDestroy {
         },
         {
           orderable: false,
-          targets: 5,
-        },
-        {
-          orderable: false,
-          targets: 6,
-        },
-        {
-          orderable: false,
           targets: 4,
+        },
+        {
+          orderable: false,
+          targets: 5,
         },
       ],
       pageLength: 30,
@@ -129,7 +125,7 @@ export class ExploreUrlsComponent implements OnInit, OnDestroy {
     if (dataTablesParameters.order[0].column == 2) {
       this.searchCriteria.orderByCriteria.keyword = 'SpecificationName';
     }
-    if (dataTablesParameters.order[0].column == 7) {
+    if (dataTablesParameters.order[0].column == 6) {
       this.searchCriteria.orderByCriteria.keyword = 'CreatedDate';
     }
   }

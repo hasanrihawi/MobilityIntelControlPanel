@@ -9,9 +9,9 @@
   </div>
   <div>
     <div *ngIf="UiReady" class="row row-sm p-2">
-      <div class="col-8">
+      <div class="col-8" style="padding-left: 2%;">
         <div class="row row-sm">
-          <div class="col-4">
+          <div class="col-3">
             <label>Category</label>
             <select
               [(ngModel)]="selectedCategory"
@@ -27,7 +27,7 @@
               </option>
             </select>
           </div>
-          <div class="col-4">
+          <div class="col-3">
             <label>Brand</label>
             <select
               [(ngModel)]="selectedBrand"
@@ -43,11 +43,11 @@
               </option>
             </select>
           </div>
-          <div class="col-4">
+          <div class="col-5">
             <label>Product</label> <small>(brand & category must be selected)</small>
             <ng-select [(ngModel)]="selectedProduct" name="Product" [options]="productList"> </ng-select>
           </div>
-          <div class="col-2">
+          <div class="col-3">
             <label>Created By</label>
             <select
               [(ngModel)]="selectedCreatedBy"
@@ -60,7 +60,7 @@
               <option *ngFor="let item of users" class="selectOptions" [ngValue]="item">{{ item }} </option>
             </select>
           </div>
-          <div class="col-2">
+          <div class="col-3">
             <label>Provider Name</label>
             <select
               [(ngModel)]="selectedProviderName"
