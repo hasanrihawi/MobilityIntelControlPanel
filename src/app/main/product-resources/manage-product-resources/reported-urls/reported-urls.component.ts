@@ -118,7 +118,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
       },
 
       ],
-      pageLength: 30,
+      pageLength: 500,
       responsive: true,
       search: false,
       orderMulti: false,
@@ -126,7 +126,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
       serverSide: true,
       processing: false,
       preDrawCallback: (settings) => {
-        settings._iDisplayLength = 30;
+        settings._iDisplayLength = 500;
       },
       ajax: (dataTablesParameters: any, callback) => {
         this.spinner.show();
