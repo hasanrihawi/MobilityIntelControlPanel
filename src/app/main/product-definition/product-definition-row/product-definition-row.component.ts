@@ -12,6 +12,7 @@ import { SnotifyPosition, SnotifyService } from 'ng-snotify';
 export class ProductDefinitionRowComponent implements OnInit {
   @Input() value: IProduct;
   @Output() onDelete = new EventEmitter<IProduct>();
+  @Output() onUpdate = new EventEmitter<IProduct>();
   constructor(private modalService: NgbModal, private productResourcesService: ProductResourcesService, private snotifyService: SnotifyService,) { }
   productName: string = "";
   oldProductName: string = "";
@@ -26,7 +27,8 @@ export class ProductDefinitionRowComponent implements OnInit {
           newName: this.newProductName,
           referenceId: this.value.referenceId
         }).subscribe(d => {
-          this.onDelete.emit(this.value);
+          this.value.name = this.newProductName;
+          this.onUpdate.emit(this.value);
           this.snotifyService.success("The product has been renamed successfuly", {
             position: SnotifyPosition.centerTop,
             timeout: 3000,
