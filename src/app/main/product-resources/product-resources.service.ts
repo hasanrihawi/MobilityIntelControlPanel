@@ -5,7 +5,13 @@ import { retry, catchError, retryWhen, take, delay, concatMap, shareReplay, map 
 import { environment } from '@env/environment';
 import { PersonalInfo, BusinessInfo } from '@app/home/models/profile.model';
 import { ICategory, IBrand } from '../models/cartegory.model';
-import { DeleteProductRequest, IProduct, IProductForAdd, IProductResponce, RenameProductRequest } from '../models/products.model';
+import {
+  DeleteProductRequest,
+  IProduct,
+  IProductForAdd,
+  IProductResponce,
+  RenameProductRequest,
+} from '../models/products.model';
 import { ISpecification, ISpecificationRequest } from '../models/specification.model';
 import { IProvider } from '../models/provider.model';
 import { ISearchCriteria } from '../models/searchResponse.model';
@@ -14,6 +20,7 @@ import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLin
 import { IEdition } from '../models/editions.model';
 import { ILinkInfoResponse } from '../models/productResourceInfo.model';
 import { IAttribute, IAttributeForAdd, IAttributeValueItem } from '../models/attribute.model';
+import { ILinksStatus } from '../models/linksStatus.model';
 
 @Injectable({
   providedIn: 'root',
@@ -221,6 +228,15 @@ export class ProductResourcesService {
       );
   }
 
+  getLinksStatus$(context: ISearchCriteria) {
+    return this.http
+      .put<ILinksStatus[]>(environment.serverUrl + this.linksRoute + '/status', context, this.httpOptions)
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not getLinksStatus from api'))
+      );
+  }
+
   getManuallyReportedLinks$(context: ISearchCriteria) {
     return this.http
       .post<ILinkInfoResponse>(
@@ -295,17 +311,21 @@ export class ProductResourcesService {
         name: deleteProductRequest.name,
       },
     };
-    return  this.http.delete<IProduct>(environment.serverUrl + this.productServiceRoute + '/' + deleteProductRequest.referenceId ,options)
-      .pipe(
-        map((body: any) => body)     
-      );
+    return this.http
+      .delete<IProduct>(
+        environment.serverUrl + this.productServiceRoute + '/' + deleteProductRequest.referenceId,
+        options
+      )
+      .pipe(map((body: any) => body));
   }
 
   renameProduct(item: RenameProductRequest) {
     return this.http
-      .post<IProduct>(environment.serverUrl + this.productServiceRoute + '/' + item.referenceId + '/Rename', item, this.httpOptions)
-      .pipe(
-        map((body: any) => body)
-      );
+      .post<IProduct>(
+        environment.serverUrl + this.productServiceRoute + '/' + item.referenceId + '/Rename',
+        item,
+        this.httpOptions
+      )
+      .pipe(map((body: any) => body));
   }
 }
