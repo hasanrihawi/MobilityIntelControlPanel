@@ -1,0 +1,75 @@
+<div style="min-height: 550px; overflow: hidden;" [ngsReveal]="{ reset: false }" class="card pb-3">
+  <ngx-spinner
+    [name]="'loader'"
+    [fullScreen]="false"
+    bdColor="rgba(2, 4, 3, 0.21)"
+    type="ball-grid-pulse"
+    size="default"
+  >
+    <p style="margin-top: 45px; color: white;"></p>
+  </ngx-spinner>
+  <div class="p-3-4">
+    <div class="d-flex">
+      <div class="text-white text-md text-highlight">Monitoring Links Status</div>
+    </div>
+  </div>
+  <div>
+    <div *ngIf="UiReady" class="row row-sm p-2">
+      <div class="col-8" style="padding-left: 2%;">
+        <div class="row row-sm">
+          <div class="col-3">
+            <label>Created By</label>
+            <select
+              [(ngModel)]="selectedCreatedBy"
+              name="CreatedBy"
+              class="form-control form-control-sm select2-hidden-accessible"
+              data-minimum-results-for-search="Infinity"
+              aria-hidden="true"
+            >
+              <option value="all" class="selectOptions" selected>All </option>
+              <option *ngFor="let item of users" class="selectOptions" [ngValue]="item">{{ item }} </option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label>Provider Name</label>
+            <select
+              [(ngModel)]="selectedProviderName"
+              name="ProviderName"
+              class="form-control form-control-sm select2-hidden-accessible"
+              data-minimum-results-for-search="Infinity"
+              aria-hidden="true"
+            >
+              <option value="all" class="selectOptions" selected>All </option>
+              <option value="Amazon" class="selectOptions">Amazon </option>
+              <option value="ebay" class="selectOptions">ebay </option>
+              <option value="Backmarket" class="selectOptions">Backmarket </option>
+              <option value="Bestbuy" class="selectOptions">Bestbuy </option>
+              <option value="Newegg" class="selectOptions">Newegg </option>
+              <option value="Walmart" class="selectOptions">Walmart </option>
+            </select>
+          </div>
+          <div style="text-align: right; top: 30px;" class="col-1">
+            <button (click)="search()" class="btn btn-success">Search</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table
+      datatable
+      [dtOptions]="dtOptions"
+      id="datatable"
+      class="table table-theme table-row v-middle"
+      data-plugin="dataTable"
+    >
+      <thead style="overflow: hidden;">
+        <tr>
+          <th style="max-width: 50px;"><span class="text-muted">Status</span></th>
+          <th style="max-width: 50px;"><span class="text-muted">Count</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of searchResults" app-url-status-row [linksStatus]="item"></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
