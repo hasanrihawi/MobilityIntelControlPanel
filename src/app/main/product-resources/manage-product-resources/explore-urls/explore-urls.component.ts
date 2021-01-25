@@ -34,7 +34,6 @@ export class ExploreUrlsComponent implements OnInit, OnDestroy {
     this.dtTrigger.unsubscribe();
   }
   UiReady: boolean = false;
-
   dtOptions: DataTables.Settings = {};
   dtTrigger: Subject<void> = new Subject<void>();
   selectedLinkId: string;

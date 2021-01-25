@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ILinkActivityInfoResponse, IActivityDayStatusCount } from '@app/main/models/productResource.model';
 import { Observable, Subject, zip } from 'rxjs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ProductResourcesService } from '../../product-resources.service';
 import { IReportedLinkActivityInfoResponse } from '@app/main/models/reportedActivityLinks.model';
@@ -23,13 +23,21 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   datatableElement: DataTableDirective;
   selectedCategory: string;
   selectedBrand: string;
+  selectedDuration: string;
+  selectedProduct: string;
+  selectedCreatedBy: string;
+  selectedProviderName: string;
+  selectedActivityStatus: string;
+  duration: any = ReportedLinksDurationElements;
+
   brands: Observable<IBrand[]>;
   categories: Observable<ICategory[]>;
   constructor(
     private productResourcesService: ProductResourcesService,
     private modalService: NgbModal,
     private route: ActivatedRoute,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private router: Router
   ) { }
   ngOnDestroy(): void {
     this.dtTrigger.unsubscribe();
@@ -42,6 +50,28 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.categories = this.productResourcesService.getCategories$();
     this.brands = this.productResourcesService.getBrands$();
+    this.route.queryParamMap.subscribe((params) => {
+      if (params.has('category')) {
+        this.selectedCategory = params.get('category');
+      }
+      if (params.has('brand')) {
+        this.selectedBrand = params.get('brand');
+      }
+      if (params.has('product')) {
+        this.selectedProduct = params.get('product');
+      }
+      if (params.has('createdBy')) {
+        this.selectedCreatedBy = params.get('createdBy');
+      }
+      if (params.has('providerName')) {
+        this.selectedProviderName = params.get('providerName');
+      }
+      if (params.has('activityStatus')) {
+        this.selectedActivityStatus = params.get('activityStatus');
+      }
+      // this.initiateDatatable();
+    });
+
     // zip(this.categories, this.brands).subscribe(
     //   res=> this.spinner.hide('loader'), // result is an array with the responses [respA, respB]
     // );
@@ -63,6 +93,11 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
     //   // this.spinner.hide('searchArea');
     // });
   }
+
+  mapQueryParameters() {
+
+
+  }
   searchCriteria: ISearchCriteria = new ISearchCriteria();
   searchResults: IReportedLinkActivityInfoResponse;
   // getToday() {
@@ -71,12 +106,7 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
   //   return JSON.parse(json);
   // }
   users: string[];
-  selectedDuration: string;
-  selectedProduct: string;
-  selectedCreatedBy: string;
-  selectedProviderName: string;
-  selectedActivityStatus: string;
-  duration: any = ReportedLinksDurationElements;
+
   selectDuration() {
     console.log(this.selectedDuration);
     this.searchCriteria.timeFrameEnum = this.selectedDuration;
@@ -166,41 +196,82 @@ export class ReportedUrlsComponent implements OnInit, OnDestroy {
       this.searchCriteria.orderByCriteria.keyword = 'CreatedDate';
     }
   }
+  queryParams: any = {};
+  updateQueryParameters(param: any) {
+    // changes the route without moving from the current view or
+    // triggering a navigation event,
+    this.router.navigate([], {
+      queryParams: param
+      // preserve the existing query params in the route
+
+    });
+
+  }
   private checkFilters() {
+
     if (this.selectedCreatedBy && this.selectedCreatedBy != "all") {
       this.searchCriteria.userName = this.selectedCreatedBy;
+      this.queryParams.createdBy = this.selectedCreatedBy;
     }
-    else
+    else {
       this.searchCriteria.userName = undefined;
+      this.queryParams.createdBy = "all";
+
+    }
     if (this.selectedActivityStatus && this.selectedActivityStatus != "all") {
       this.searchCriteria.linkActivityStatusEnum = this.selectedActivityStatus;
+      this.queryParams.activityStatus = this.selectedActivityStatus;
     }
-    else
+    else {
       this.searchCriteria.linkActivityStatusEnum = undefined;
+      this.queryParams.activityStatus = "all";
+
+    }
 
     if (this.selectedProviderName && this.selectedProviderName != "all") {
       this.searchCriteria.providerName = this.selectedProviderName;
+      this.queryParams.providerName = this.selectedProviderName;
     }
-    else
+    else {
       this.searchCriteria.providerName = undefined;
+      this.queryParams.providerName = "all";
+    }
 
     if (this.selectedCategory && this.selectedCategory != "all") {
       this.searchCriteria.categoryNames = [this.selectedCategory];
+      this.queryParams.category = this.selectedCategory;
+
     }
-    else
+    else {
       this.searchCriteria.categoryNames = undefined;
+      this.queryParams.category = "all";
+
+    }
 
     if (this.selectedBrand && this.selectedBrand != "all") {
       this.searchCriteria.brandNames = [this.selectedBrand];
+      this.queryParams.brand = this.selectedBrand;
+
     }
-    else
+    else {
       this.searchCriteria.brandNames = undefined;
+      this.queryParams.brand = "all";
+    }
 
     if (this.selectedProduct) {
       this.searchCriteria.productName = this.selectedProduct;
+      this.queryParams.productName = this.selectedProduct;
+
     }
-    else
+    else {
       this.searchCriteria.productName = undefined;
+      this.queryParams.productName = "all";
+
+    }
+
+
+    this.updateQueryParameters(this.queryParams);
+
   }
 
   getProducts() {
