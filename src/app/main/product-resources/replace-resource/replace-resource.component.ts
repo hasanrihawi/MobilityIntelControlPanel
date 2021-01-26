@@ -4,7 +4,9 @@ import { ProductResourcesService } from '../product-resources.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ActivatedRoute } from '@angular/router';
 import { Observable, zip } from 'rxjs';
-import { IProvider } from '@app/main/models/provider.model';
+import { ISpecification } from '@app/main/models/specification.model';
+import { SnotifyPosition, SnotifyService } from 'ng-snotify';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-replace-resource',
@@ -16,27 +18,28 @@ export class ReplaceResourceComponent implements OnInit {
     revealConfig: NgsRevealConfig,
     private productResources: ProductResourcesService,
     private spinner: NgxSpinnerService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private location: Location,
+    private snotifyService: SnotifyService
   ) {
     revealConfig.duration = 500;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
-  selectedProvider: string;
-  providers: Observable<IProvider[]>;
   personalInfo = false;
+  specificationDetails: ISpecification;
   linkId = this.route.snapshot.paramMap.get('id');
   specId = this.route.snapshot.paramMap.get('specId');
   ngOnInit() {
     this.spinner.show('loader');
-    this.providers = this.productResources.getProvider$();
-    zip(this.providers).subscribe(
-      (result) => this.spinner.hide('loader') // result is an array with the responses [respA, respB]
-    );
+    this.productResources.getSpecificationById$(this.specId).subscribe((h) => {
+      this.specificationDetails = h;
+      this.spinner.hide('loader');
+    });
   }
   specList: any;
   checkText() {
     if (this.urls.startsWith(' ')) return false;
-    else if (this.urls && this.selectedProvider) {
+    else if (this.urls) {
       this.ableToSave = true;
     } else this.ableToSave = false;
   }
@@ -57,11 +60,24 @@ export class ReplaceResourceComponent implements OnInit {
       })
       .subscribe(
         (g) => {
-          console.log(g);
           this.urls = '';
           this.productResources.deleteLink(this.linkId).subscribe(
             (f) => {
               that.spinner.hide('loader');
+              this.snotifyService.success('URL Has Been updated successfully', {
+                position: SnotifyPosition.centerTop,
+                timeout: 30000,
+                buttons: [
+                  {
+                    text: 'OK',
+                    action: (toast) => {
+                      this.snotifyService.remove(toast.id);
+                      this.location.back();
+                    },
+                    bold: true,
+                  },
+                ],
+              });
             },
             (error) => {
               alert('Sorry, a problem occurred, the new link added but the old link did not removed');
