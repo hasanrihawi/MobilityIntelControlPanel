@@ -44,6 +44,7 @@ export class ReplaceResourceComponent implements OnInit {
     } else this.ableToSave = false;
   }
   urls: string;
+  urlResult: any;
   ableToSave: boolean = false;
   submit() {
     var that = this;
@@ -61,29 +62,30 @@ export class ReplaceResourceComponent implements OnInit {
       .subscribe(
         (g) => {
           this.urls = '';
-          this.productResources.deleteLink(this.linkId).subscribe(
-            (f) => {
-              that.spinner.hide('loader');
-              this.snotifyService.success('URL Has Been updated successfully', {
-                position: SnotifyPosition.centerTop,
-                timeout: 30000,
-                buttons: [
-                  {
-                    text: 'OK',
-                    action: (toast) => {
-                      this.snotifyService.remove(toast.id);
-                      this.location.back();
-                    },
-                    bold: true,
-                  },
-                ],
-              });
-            },
-            (error) => {
-              alert('Sorry, a problem occurred, the new link added but the old link did not removed');
-              that.spinner.hide('loader');
-            }
-          );
+          this.urlResult = g;
+          if (this.urlResult.newLinkAdded.length > 0)
+            this.productResources.deleteLink(this.linkId).subscribe(
+              (f) => {},
+              (error) => {
+                alert('Sorry, a problem occurred, the new link added but the old link did not removed');
+                that.spinner.hide('loader');
+              }
+            );
+          that.spinner.hide('loader');
+          this.snotifyService.info('request has been processed, Please check the output for details', {
+            position: SnotifyPosition.centerTop,
+            timeout: 30000,
+            buttons: [
+              {
+                text: 'OK',
+                action: (toast) => {
+                  this.snotifyService.remove(toast.id);
+                  //this.location.back();
+                },
+                bold: true,
+              },
+            ],
+          });
         },
         (error) => {
           alert('Sorry, a problem occurred, operations did not complete');

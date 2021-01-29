@@ -30,18 +30,18 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
     revealConfig.duration = 500;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
-  providers: Observable<IProvider[]>;
   personalInfo = false;
+  specificationDetails: ISpecification;
   specId = this.route.snapshot.paramMap.get('id');
   ngOnInit() {
     this.specId = this.route.snapshot.paramMap.get('id');
-    this.spinner.show('loader');
-    this.providers = this.productResources.getProvider$();
-    zip(this.providers).subscribe(
-      (result) => this.spinner.hide('loader') // result is an array with the responses [respA, respB]
-    );
+    this.productResources.getSpecificationById$(this.specId).subscribe((h) => {
+      this.specificationDetails = h;
+      this.spinner.hide('loader');
+    });
   }
   specList: any;
+  urlResult: any;
   checkText() {
     if (this.urls.startsWith(' ')) return false;
     else if (this.urls) {
@@ -64,8 +64,10 @@ export class AddProductResourceBySpecificationidComponent implements OnInit {
       })
       .subscribe(
         (g) => {
+          this.urlResult = g;
+          console.log(this.urlResult);
           this.urls = '';
-          this.snotifyService.success('URLs Has Been added successfully', {
+          this.snotifyService.info('request has been processed, Please check the output for details', {
             position: SnotifyPosition.centerTop,
             timeout: 30000,
             buttons: [

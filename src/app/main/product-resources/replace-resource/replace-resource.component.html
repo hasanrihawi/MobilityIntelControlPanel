@@ -38,6 +38,76 @@
                     placeholder="Product URL here"
                     class="form-control"
                   />
+                  <div *ngIf="urlResult" class="form-row text-success">
+                    <div class="col-sm-6">
+                      <label>Added Links Count: </label>
+                      <label>{{ urlResult?.newLinkAdded.length }}</label>
+                    </div>
+                  </div>
+                  <div *ngIf="urlResult" class="form-row">
+                    <div class="col-sm-6">
+                      <span class="text-danger">
+                        <label>Invalid Urls Count: </label>
+                        <label>{{ urlResult?.invalidUrl.length }}</label>
+                      </span>
+                      <div *ngIf="urlResult?.invalidUrl.length > 0" class="p-4">
+                        <table class="table table-theme table-row v-middle">
+                          <thead style="overflow: hidden;">
+                            <tr>
+                              <th><span class="text-muted text-center">URL</span></th>
+                              <th><span class="text-muted text-center">Status</span></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let url of urlResult?.invalidUrl">
+                              <td>
+                                {{ url }}
+                              </td>
+                              <td>
+                                <span class="text-danger">
+                                  Invalid
+                                </span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                  <div *ngIf="urlResult" class="form-row">
+                    <div class="col-sm-6">
+                      <span class="text-warning">
+                        <label>Already Exist Urls Count: </label>
+                        <label>{{ urlResult?.alreadyLinkExisted.length }}</label>
+                      </span>
+                      <div *ngIf="urlResult?.alreadyLinkExisted.length > 0" class="p-4">
+                        <table class="table table-theme table-row v-middle">
+                          <thead style="overflow: hidden;">
+                            <tr>
+                              <th><span class="text-muted text-center">Specification Name</span></th>
+                              <th><span class="text-muted text-center">URL</span></th>
+                              <th><span class="text-muted text-center">Status</span></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let url of urlResult?.alreadyLinkExisted">
+                              <td style="min-width: 400px;">
+                                {{ url.specificationName }}
+                              </td>
+                              <td>
+                                {{ url.url }}
+                              </td>
+                              <td>
+                                <span class="text-warning">
+                                  Already Exists
+                                </span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="form-row">

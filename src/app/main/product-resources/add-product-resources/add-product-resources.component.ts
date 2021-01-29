@@ -121,6 +121,7 @@ export class AddProductResourcesComponent implements OnInit {
     } else this.ableToSave = false;
   }
   urls: string;
+  urlResult: any;
   ableToSave: boolean = false;
   submit() {
     if (!this.urls) {
@@ -137,7 +138,8 @@ export class AddProductResourcesComponent implements OnInit {
       .subscribe(
         (g) => {
           this.urls = '';
-          this.snotifyService.success('URLs Has Been added successfully, Total Count:' + g.length, {
+          this.urlResult = g;
+          this.snotifyService.info('request has been processed, Please check the output for details', {
             position: SnotifyPosition.centerTop,
             timeout: 30000,
             buttons: [
