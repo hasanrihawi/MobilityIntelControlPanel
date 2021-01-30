@@ -19,4 +19,7 @@ export class ILinkInfo {
   lastDescription: string;
   status: string;
   responseStatus: string;
+  lastCall: string;
+  lastStatus: string;
+  lastActivityDescription: string;
 }

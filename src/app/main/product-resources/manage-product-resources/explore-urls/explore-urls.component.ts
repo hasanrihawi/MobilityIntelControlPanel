@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Observable, Subject, zip } from 'rxjs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ProductResourcesService } from '../../product-resources.service';
 import { IOrderByCriteria, ISearchCriteria } from '@app/main/models/searchResponse.model';
@@ -22,13 +22,15 @@ export class ExploreUrlsComponent implements OnInit, OnDestroy {
   datatableElement: DataTableDirective;
   selectedCategory: string;
   selectedBrand: string;
+  selectedActivityStatus: string;
   brands: Observable<IBrand[]>;
   categories: Observable<ICategory[]>;
   constructor(
     private productResourcesService: ProductResourcesService,
     private modalService: NgbModal,
     private route: ActivatedRoute,
-    private spinner: NgxSpinnerService
+    private spinner: NgxSpinnerService,
+    private router: Router
   ) {}
   ngOnDestroy(): void {
     this.dtTrigger.unsubscribe();
@@ -47,6 +49,26 @@ export class ExploreUrlsComponent implements OnInit, OnDestroy {
     if (this.selectedLinkId) {
       this.searchCriteria.linkReferenceId = this.selectedLinkId;
     }
+    this.route.queryParamMap.subscribe((params) => {
+      if (params.has('category')) {
+        this.selectedCategory = params.get('category');
+      }
+      if (params.has('brand')) {
+        this.selectedBrand = params.get('brand');
+      }
+      if (params.has('product')) {
+        this.selectedProduct = params.get('product');
+      }
+      if (params.has('createdBy')) {
+        this.selectedCreatedBy = params.get('createdBy');
+      }
+      if (params.has('providerName')) {
+        this.selectedProviderName = params.get('providerName');
+      }
+      if (params.has('activityStatus')) {
+        this.selectedActivityStatus = params.get('activityStatus');
+      }
+    });
 
     this.spinner.show();
     this.initiateDatatable();
@@ -128,25 +150,64 @@ export class ExploreUrlsComponent implements OnInit, OnDestroy {
       this.searchCriteria.orderByCriteria.keyword = 'CreatedDate';
     }
   }
+  queryParams: any = {};
+  updateQueryParameters(param: any) {
+    // changes the route without moving from the current view or
+    // triggering a navigation event,
+    this.router.navigate([], {
+      queryParams: param,
+      // preserve the existing query params in the route
+    });
+  }
   private checkFilters() {
     if (this.selectedCreatedBy && this.selectedCreatedBy != 'all') {
       this.searchCriteria.userName = this.selectedCreatedBy;
-    } else this.searchCriteria.userName = undefined;
-
-    this.searchCriteria.linkActivityStatusEnum = undefined;
+      this.queryParams.createdBy = this.selectedCreatedBy;
+    } else {
+      this.searchCriteria.userName = undefined;
+      this.queryParams.createdBy = 'all';
+    }
+    if (this.selectedActivityStatus && this.selectedActivityStatus != 'all') {
+      this.searchCriteria.linkActivityStatusEnum = this.selectedActivityStatus;
+      this.queryParams.activityStatus = this.selectedActivityStatus;
+    } else {
+      this.searchCriteria.linkActivityStatusEnum = undefined;
+      this.queryParams.activityStatus = 'all';
+    }
 
     if (this.selectedProviderName && this.selectedProviderName != 'all') {
       this.searchCriteria.providerName = this.selectedProviderName;
-    } else this.searchCriteria.providerName = undefined;
+      this.queryParams.providerName = this.selectedProviderName;
+    } else {
+      this.searchCriteria.providerName = undefined;
+      this.queryParams.providerName = 'all';
+    }
+
     if (this.selectedCategory && this.selectedCategory != 'all') {
       this.searchCriteria.categoryNames = [this.selectedCategory];
-    } else this.searchCriteria.categoryNames = undefined;
+      this.queryParams.category = this.selectedCategory;
+    } else {
+      this.searchCriteria.categoryNames = undefined;
+      this.queryParams.category = 'all';
+    }
+
     if (this.selectedBrand && this.selectedBrand != 'all') {
       this.searchCriteria.brandNames = [this.selectedBrand];
-    } else this.searchCriteria.brandNames = undefined;
+      this.queryParams.brand = this.selectedBrand;
+    } else {
+      this.searchCriteria.brandNames = undefined;
+      this.queryParams.brand = 'all';
+    }
+
     if (this.selectedProduct) {
       this.searchCriteria.productName = this.selectedProduct;
-    } else this.searchCriteria.productName = undefined;
+      this.queryParams.productName = this.selectedProduct;
+    } else {
+      this.searchCriteria.productName = undefined;
+      this.queryParams.productName = 'all';
+    }
+
+    this.updateQueryParameters(this.queryParams);
   }
 
   getProducts() {

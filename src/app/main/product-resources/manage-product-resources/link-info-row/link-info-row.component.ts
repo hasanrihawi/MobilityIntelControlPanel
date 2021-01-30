@@ -38,8 +38,9 @@ export class LinkInfoRowComponent implements OnInit {
   getSpecValues(name: string) {
     return name.split(':')[1];
   }
-  convertToLocal(s: Date) {
-    var date = new Date(Date.parse(s.toString()));
+  convertToLocal(s: string) {
+    if (!s) return undefined;
+    var date = new Date(Date.parse(s));
 
     // var date = Date.parse(time);
     // // return new Date(date.getTime() - date.getTimezoneOffset() * 60000);

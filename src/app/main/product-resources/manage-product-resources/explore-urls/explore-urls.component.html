@@ -61,6 +61,22 @@
             </select>
           </div>
           <div class="col-3">
+            <label>Activity Status</label>
+            <select
+              [(ngModel)]="selectedActivityStatus"
+              name="ActivityStatus"
+              class="form-control form-control-sm select2-hidden-accessible"
+              data-minimum-results-for-search="Infinity"
+              aria-hidden="true"
+            >
+              <option value="all" class="selectOptions">All </option>
+              <option value="Failed_PriceNotFound" class="selectOptions">Failed_PriceNotFound </option>
+              <option value="Failed_PriceNotMatchRule" class="selectOptions">Failed_PriceNotMatchRule </option>
+              <option value="Failed_PageNotFound" class="selectOptions">Failed_PageNotFound </option>
+              <option value="Failed_UnexpectedError" class="selectOptions">Failed_UnexpectedError </option>
+            </select>
+          </div>
+          <div class="col-3">
             <label>Provider Name</label>
             <select
               [(ngModel)]="selectedProviderName"
@@ -99,8 +115,11 @@
           <th><span class="text-muted">URL</span></th>
           <th><span class="text-muted">Created By</span></th>
           <th><span class="text-muted">Link Status</span></th>
-          <!-- <th><span class="text-muted">Manually Reported?</span></th> -->
           <th><span class="text-muted">Added date</span></th>
+
+          <th style="max-width: 130px;"><span class="text-muted">Last Call</span></th>
+          <th style="max-width: 100px;"><span class="text-muted">Last Activity Status</span></th>
+          <th style="max-width: 100px;"><span class="text-muted">Last Activity Description</span></th>
         </tr>
       </thead>
       <tbody>
