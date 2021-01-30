@@ -47,9 +47,14 @@
   <span *ngIf="linkInfo.lastStatus != 'Success'" class="text-warning"> {{ linkInfo.lastStatus }}</span>
 </td>
 
-<td style="width: 100px;">
+<td *ngIf="linkInfo.lastActivityDescription" style="width: 100px;">
   <div class="item-except text-sm">
     <span>{{ linkInfo.lastActivityDescription }}</span>
+  </div>
+</td>
+<td *ngIf="!linkInfo.lastActivityDescription" style="width: 100px;">
+  <div class="text-warning">
+    <span>None</span>
   </div>
 </td>
 
