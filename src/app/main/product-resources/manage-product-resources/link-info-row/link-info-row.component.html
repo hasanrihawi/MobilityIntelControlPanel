@@ -39,8 +39,10 @@
 
 <td>{{ linkInfo.createdDate | date: 'short' }}</td>
 
-<td *ngIf="convertToLocal(linkInfo.lastCall)">{{ convertToLocal(linkInfo.lastCall) | amTimeAgo }}</td>
-<td *ngIf="!convertToLocal(linkInfo.lastCall)" class="text-warning">Never</td>
+<td style="display: none;" *ngIf="convertToLocal(linkInfo.lastCall)">
+  {{ convertToLocal(linkInfo.lastCall) | amTimeAgo }}
+</td>
+<td style="display: none;" *ngIf="!convertToLocal(linkInfo.lastCall)" class="text-warning">Never</td>
 
 <td>
   <span *ngIf="linkInfo.lastStatus == 'Success'" class="text-success"> Success</span>
