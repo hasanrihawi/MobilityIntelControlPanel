@@ -100,6 +100,18 @@ export class ExploreUrlsComponent implements OnInit, OnDestroy {
           orderable: false,
           targets: 5,
         },
+        {
+          orderable: false,
+          targets: 7,
+        },
+        {
+          orderable: false,
+          targets: 8,
+        },
+        {
+          orderable: false,
+          targets: 9,
+        },
       ],
       pageLength: 30,
       responsive: true,
