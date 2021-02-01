@@ -17,6 +17,20 @@
         </li>
         <li [routerLinkActive]="['active']">
           <a class="">
+            <span class="nav-icon text-primary"><i class="fas fa-list-ul"></i></span>
+            <span class="nav-text">Metadata</span>
+            <span class="nav-caret"></span>
+          </a>
+          <ul class="nav-sub nav-mega">
+            <li [routerLinkActive]="['active']">
+              <a [routerLink]="['/DiscoverAttributes']" class="">
+                <span class="nav-text">Discover Attributes</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li [routerLinkActive]="['active']">
+          <a class="">
             <span class="nav-icon text-primary"><i class="fas fa-database"></i></span>
             <span class="nav-text">Products</span>
             <span class="nav-caret"></span>
@@ -24,12 +38,22 @@
           <ul class="nav-sub nav-mega">
             <li [routerLinkActive]="['active']">
               <a [routerLink]="['/NewProduct']" class="">
-                <span class="nav-text">New Product</span>
+                <span class="nav-text">Add/Edit Prod Model</span>
+              </a>
+            </li>
+            <li [routerLinkActive]="['active']">
+              <a [routerLink]="['/addProductResources']" class="">
+                <span class="nav-text">Add Product Resources</span>
               </a>
             </li>
             <li [routerLinkActive]="['active']">
               <a [routerLink]="['/ProductDefinition']" class="">
-                <span class="nav-text">Discover Product Definition</span>
+                <span class="nav-text">Discover Product Models</span>
+              </a>
+            </li>
+            <li [routerLinkActive]="['active']">
+              <a [routerLink]="['/ProductResourceNavigation']" class="">
+                <span class="nav-text">Discover Product Resources</span>
               </a>
             </li>
           </ul>
@@ -37,57 +61,28 @@
         <li [routerLinkActive]="['active']">
           <a class="">
             <span class="nav-icon text-primary"><i class="fas fa-box-open"></i></span>
-            <span class="nav-text">Product Resources</span>
+            <span class="nav-text">Monitoring and Maintenance</span>
             <span class="nav-caret"></span>
           </a>
           <ul class="nav-sub nav-mega">
             <li [routerLinkActive]="['active']">
-              <a [routerLink]="['/ProductResourceNavigation']" class="">
-                <span class="nav-text">Discover Product Resources</span>
+              <a [routerLink]="['/ExploreResources']" class="">
+                <span class="nav-text">Discover Entire Resources</span>
               </a>
             </li>
             <li [routerLinkActive]="['active']">
               <a [routerLink]="['/ManageProductResources']" class="">
-                <span class="nav-text">Reported Links</span>
-              </a>
-            </li>
-            <li [routerLinkActive]="['active']">
-              <a [routerLink]="['/UrlsStatus']" class="">
-                <span class="nav-text">Links Status</span>
-              </a>
-            </li>
-            <li [routerLinkActive]="['active']">
-              <a [routerLink]="['/ExploreResources']" class="">
-                <span class="nav-text">Explore All Resources</span>
+                <span class="nav-text">Discover Reported Resources</span>
               </a>
             </li>
             <li [routerLinkActive]="['active']">
               <a [routerLink]="['/SpecificationsMonitoring']" class="">
-                <span class="nav-text">Specifications Monitoring</span>
+                <span class="nav-text">Discover Without Resources</span>
               </a>
             </li>
-            <!-- <li [routerLinkActive]="['active']">
-              <a [routerLink]="['/ManuallyReportedResources']" class="">
-                <span class="nav-text">Manually Reported Resources</span>
-              </a>
-            </li> -->
             <li [routerLinkActive]="['active']">
-              <a [routerLink]="['/addProductResources']" class="">
-                <span class="nav-text">Add Product Resources</span>
-              </a>
-            </li>
-          </ul>
-        </li>
-        <li [routerLinkActive]="['active']">
-          <a class="">
-            <span class="nav-icon text-primary"><i class="fas fa-list-ul"></i></span>
-            <span class="nav-text">Attributes</span>
-            <span class="nav-caret"></span>
-          </a>
-          <ul class="nav-sub nav-mega">
-            <li [routerLinkActive]="['active']">
-              <a [routerLink]="['/DiscoverAttributes']" class="">
-                <span class="nav-text">Discover Attributes Definition</span>
+              <a [routerLink]="['/UrlsStatus']" class="">
+                <span class="nav-text">Discover Links Status</span>
               </a>
             </li>
           </ul>
