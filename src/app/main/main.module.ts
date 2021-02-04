@@ -50,6 +50,7 @@ import { attributeNameHeaderComponent } from './attributes/edit-attribute-values
 import { NewAttributeValueComponentComponent } from './attributes/new-attribute-value/new-attribute-value.component';
 import { UrlsStatusComponent } from './product-resources/manage-product-resources/urls-status/urls-status.component';
 import { UrlStatusRowComponent } from './product-resources/manage-product-resources/urls-status/url-status-row/url-status-row.component';
+import { ProductdetailsRowComponent } from './product-specification/productdetails-spec-row/productdetails-row.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -91,6 +92,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     NewAttributeValueComponentComponent,
     ProductDefinitionRowComponent,
     ProductSpecificationComponent,
+    ProductdetailsRowComponent,
     ProductSpecRowComponent,
     ManageProductResourcesComponent,
     ReportedUrlsComponent,

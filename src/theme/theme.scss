@@ -116,10 +116,25 @@
 .bold {
   font-weight: bold;
 }
+
 .bg-dark .small-green-font {
   color: #79de4a;
   font-size: 10px;
 }
+.small-green-font {
+  font-size: 10px;
+  color: #448bff;
+}
+
+.bg-dark .large-green-font {
+  font-size: 15px;
+  color: #79de4a;
+}
+.large-green-font {
+  font-size: 15px;
+  color: #448bff;
+}
+
 .small-font {
   font-size: 12px;
 }
@@ -222,6 +237,13 @@ table.dataTable tbody tr {
   color: #192039;
 }
 
+.bg-dark .secondary_yellow_color {
+  color: #b68e00;
+}
+.secondary_yellow_color {
+  color: #192039;
+}
+
 .belowButton {
   position: fixed;
   bottom: 0px;
@@ -257,10 +279,6 @@ table.dataTable tbody tr {
 .disabledLink {
   color: #283561;
   font-size: 10px;
-}
-.small-green-font {
-  font-size: 10px;
-  color: #448bff;
 }
 
 .forceShowCards .card {
@@ -379,58 +397,55 @@ ngx-skeleton-loader .loader {
   height: 10px !important;
   background-color: #eff1f6 !important;
 }
-ng-select>div{
-  border-color: rgba(135, 150, 165, 0.15)!important;
-  border-width: 1px!important;;
-  border-radius: 0.25rem!important;;
-  color: inherit!important;;
+ng-select > div {
+  border-color: rgba(135, 150, 165, 0.15) !important;
+  border-width: 1px !important;
+  border-radius: 0.25rem !important;
+  color: inherit !important;
 }
 
-.bg-dark select-dropdown>div .filter input,
-.bg-dark select-dropdown>div .options ul li{
-  background-color: #192039!important;
-color: rgb(218, 218, 218);
-border-color: rgba(135, 150, 165, 0.15)!important;
-border-width: 1px!important;;
-border-radius: 0.25rem!important;;
+.bg-dark select-dropdown > div .filter input,
+.bg-dark select-dropdown > div .options ul li {
+  background-color: #192039 !important;
+  color: rgb(218, 218, 218);
+  border-color: rgba(135, 150, 165, 0.15) !important;
+  border-width: 1px !important;
+  border-radius: 0.25rem !important;
 }
-.bg-dark select-dropdown>div .filter{
-  background-color: #192039!important;
-
+.bg-dark select-dropdown > div .filter {
+  background-color: #192039 !important;
 }
-.bg-dark select-dropdown>div{
-  border-color: rgba(135, 150, 165, 0.15)!important;
-border-width: 1px!important;;
-border-radius: 0.25rem!important;;
-background-color: #192039!important;
-
+.bg-dark select-dropdown > div {
+  border-color: rgba(135, 150, 165, 0.15) !important;
+  border-width: 1px !important;
+  border-radius: 0.25rem !important;
+  background-color: #192039 !important;
 }
-.bg-dark ng-select>div>div.single>div.clear:hover,.bg-dark  ng-select>div>div.single>div.toggle:hover{
-background-color: #2e3653!important;
-
+.bg-dark ng-select > div > div.single > div.clear:hover,
+.bg-dark ng-select > div > div.single > div.toggle:hover {
+  background-color: #2e3653 !important;
 }
 
-.bg-dark select-dropdown .selected{
-  background-color: #282f46!important;
+.bg-dark select-dropdown .selected {
+  background-color: #282f46 !important;
 }
-.bg-dark .selectOptions{
-  background-color: #192039!important;
+.bg-dark .selectOptions {
+  background-color: #192039 !important;
   font-size: 16px;
   padding-bottom: 5px;
   padding-top: 5px;
 }
-.bg-dark #datatable_filter label{
+.bg-dark #datatable_filter label {
   color: #fff !important;
 }
 
-.removedRow{
+.removedRow {
   text-decoration: line-through;
   text-decoration-thickness: 3px;
 }
-.bg-dark .removedRow span{
-  color:#A0A0A0!important ;
+.bg-dark .removedRow span {
+  color: #a0a0a0 !important ;
 }
-
 
 .tooltip {
   position: relative;

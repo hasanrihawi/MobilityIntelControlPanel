@@ -1,4 +1,4 @@
-import { ISpecificationAttribute } from "./specification.model";
+import { ISpecificationAttribute } from './specification.model';
 
 export class IProductResponce {
   result: IProduct[];
@@ -14,6 +14,11 @@ export class IProduct {
 }
 
 export class IProductDetails {
+  attributesNames: ISpecificationAttribute[];
+  specifications: ISpecificationDetailsItem[];
+}
+
+export class ISpecificationDetailsItem {
   referenceId: string;
   editionReferenceId: string;
   editionName: string;
@@ -22,6 +27,9 @@ export class IProductDetails {
   specificationReferenceId: string;
   specificationName: string;
   specificationAveragePrice: string;
+
+  linksCount: number;
+  successLinksCount: number;
 
   attributes: ISpecificationAttribute[];
 }

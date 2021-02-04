@@ -1,0 +1,70 @@
+<td style="width: 300px;">
+  <div [ngClass]="{ removedRow: isDeleted }" class="row row-sm">
+    <span class="text-white text-sm"> {{ value.editionName }} </span>
+  </div>
+</td>
+
+<td *ngFor="let attr of value.attributes" style="width: 100px;">
+  <div [ngClass]="{ removedRow: isDeleted }" class="row row-sm">
+    <span *ngIf="attr.isEditionAttribute" class="bold small-green-font text-sm"> {{ attr.attributeValue }} </span>
+    <span *ngIf="!attr.isEditionAttribute" class="secondary_yellow_color text-sm"> {{ attr.attributeValue }} </span>
+  </div>
+</td>
+
+<td style="width: 200px; padding-left: 0px;">
+  <ngb-progressbar *ngIf="successRatio >= 0 && successRatio <= 30" type="danger" [value]="successRatio"
+    >{{ value.successLinksCount }} / {{ value.linksCount }}</ngb-progressbar
+  >
+  <ngb-progressbar *ngIf="successRatio > 30 && successRatio <= 50" type="warning" [value]="successRatio"
+    >{{ value.successLinksCount }} / {{ value.linksCount }}</ngb-progressbar
+  >
+  <ngb-progressbar *ngIf="successRatio > 50 && successRatio <= 100" type="success" [value]="successRatio"
+    >{{ value.successLinksCount }} / {{ value.linksCount }}</ngb-progressbar
+  >
+</td>
+
+<td style="width: 100px;">
+  <div [ngClass]="{ removedRow: isDeleted }" class="row row-sm">
+    <span class="large-green-font"> {{ value.editionAveragePrice }} $ </span>
+  </div>
+</td>
+
+<td style="width: 100px;">
+  <div [ngClass]="{ removedRow: isDeleted }" class="row row-sm">
+    <span class="large-green-font"> {{ value.specificationAveragePrice }} $ </span>
+  </div>
+</td>
+
+<td style="max-width: 40px;">
+  <div *ngIf="proceesed" class="loading"></div>
+  <div
+    *ngIf="!isDeleted && !proceesed"
+    class="btn-group sideDropdown ml-2"
+    ngbDropdown
+    placement="bottom"
+    container="body"
+    role="group"
+    aria-label="Button group with nested dropdown"
+  >
+    <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
+    <div class="dropdown-menu" ngbDropdownMenu>
+      <a [routerLink]="['/AddProductResourceBySpecId', { id: value.specificationReferenceId }]" ngbDropdownItem
+        >Add URLs</a
+      >
+      <a [routerLink]="['/DiscoverSpecificationResources', { id: value.specificationReferenceId }]" ngbDropdownItem
+        >Manage URLs</a
+      >
+      <button [swal]="deleteSwal" ngbDropdownItem>Delete</button>
+      <swal
+        #deleteSwal
+        title="This Specification Will Be Deleted"
+        text="you'll not be able undone"
+        icon="question"
+        [showCancelButton]="true"
+        [focusCancel]="true"
+        (confirm)="deleteSpec(value.specificationReferenceId)"
+      >
+      </swal>
+    </div>
+  </div>
+</td>

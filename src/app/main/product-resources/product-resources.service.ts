@@ -158,12 +158,12 @@ export class ProductResourcesService {
 
   getProductDetails$(referenceId: string): Observable<any> {
     return this.http
-      .get<IProductDetails[]>(
+      .get<IProductDetails>(
         environment.serverUrl + this.productServiceRoute + '/' + referenceId + '/details',
         this.httpOptions
       )
       .pipe(
-        map((body: any) => body.result),
+        map((body: any) => body),
         catchError(() => of('Error, could not load Specification from api'))
       );
   }

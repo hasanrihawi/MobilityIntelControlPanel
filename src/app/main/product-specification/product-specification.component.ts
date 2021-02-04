@@ -36,8 +36,9 @@ export class ProductSpecificationComponent implements OnInit, OnDestroy {
 
     this.spinner.show();
     this.initiateDatatable();
-    this.productResourcesService.getProductDetails$(this.productId).subscribe((resp: IProductDetails[]) => {
+    this.productResourcesService.getProductDetails$(this.productId).subscribe((resp: IProductDetails) => {
       this.searchResults = resp;
+      console.log('this.searchResults', this.searchResults);
       this.dtTrigger.next();
       this.spinner.hide();
     });
@@ -45,12 +46,12 @@ export class ProductSpecificationComponent implements OnInit, OnDestroy {
   goToAddSpecificationPage() {
     this.router.navigate(['/NewSpecification', { id: this.productId }]);
   }
-  searchResults: IProductDetails[];
+  searchResults: IProductDetails;
   initiateDatatable() {
     const that = this;
     this.dtOptions = {
       ordering: false,
-      pageLength: 20,
+      pageLength: 100,
       responsive: true,
       search: true,
       searching: true,

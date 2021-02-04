@@ -37,16 +37,29 @@
           >
             <thead style="overflow: hidden;">
               <tr *ngIf="searchResults">
-                <th class="text-muted text-center"><span>Name</span></th>
-                <th *ngFor="let att of searchResults[0].attributes" class="text-muted text-center">
-                  <span>{{ att.attributeName }}</span>
+                <th class="text-muted" style="width: 300px; padding-left: 0px;"><span>Name</span></th>
+                <th
+                  *ngFor="let att of searchResults.attributesNames"
+                  style="width: 100px; padding-left: 0px;"
+                  class="text-muted"
+                >
+                  <span *ngIf="att.isEditionAttribute" class="bold small-green-font text-sm">{{
+                    att.attributeName
+                  }}</span>
+                  <span *ngIf="!att.isEditionAttribute" class="secondary_yellow_color text-sm">{{
+                    att.attributeName
+                  }}</span>
                 </th>
+                <th class="text-muted" style="width: 100px; padding-left: 0px;"><span>Success / Total</span></th>
+                <th class="text-muted" style="width: 100px; padding-left: 0px;"><span>Edition Price</span></th>
+                <th class="text-muted" style="width: 100px; padding-left: 0px;"><span>Specification Price</span></th>
+                <th class="text-muted" style="width: 100px; display: none;"><span>Actions</span></th>
               </tr>
             </thead>
             <tbody>
               <tr
-                *ngFor="let item of searchResults"
-                app-product-spec-row
+                *ngFor="let item of searchResults.specifications"
+                app-productdetails-row
                 [value]="item"
                 (onDelete)="onDeleteItem($event)"
               ></tr>
