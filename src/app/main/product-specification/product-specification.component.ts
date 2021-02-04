@@ -6,19 +6,21 @@ import { ProductResourcesService } from '../product-resources/product-resources.
 import { ISpecification } from '../models/specification.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
-
+import { IProductDetails } from '../models/products.model';
 
 @Component({
   selector: 'app-product-specification',
   templateUrl: './product-specification.component.html',
-  styleUrls: ['./product-specification.component.scss']
+  styleUrls: ['./product-specification.component.scss'],
 })
 export class ProductSpecificationComponent implements OnInit, OnDestroy {
-
-  constructor(private productResourcesService: ProductResourcesService, private route: ActivatedRoute, private router: Router,
-    private spinner: NgxSpinnerService) {
+  constructor(
+    private productResourcesService: ProductResourcesService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private spinner: NgxSpinnerService
+  ) {
     this.productId = this.route.snapshot.paramMap.get('id');
-
   }
   ngOnDestroy(): void {
     this.dtTrigger.unsubscribe();
@@ -29,14 +31,12 @@ export class ProductSpecificationComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.productId = this.route.snapshot.paramMap.get('id');
     if (!this.productId) {
-      return //Do action here
+      return; //Do action here
     }
-    
+
     this.spinner.show();
     this.initiateDatatable();
-    this.productResourcesService.getSpecification$({
-      productReferenceId: this.productId
-    }).subscribe((resp: ISpecification[]) => {
+    this.productResourcesService.getProductDetails$(this.productId).subscribe((resp: IProductDetails[]) => {
       this.searchResults = resp;
       this.dtTrigger.next();
       this.spinner.hide();
@@ -45,7 +45,7 @@ export class ProductSpecificationComponent implements OnInit, OnDestroy {
   goToAddSpecificationPage() {
     this.router.navigate(['/NewSpecification', { id: this.productId }]);
   }
-  searchResults: ISpecification[];
+  searchResults: IProductDetails[];
   initiateDatatable() {
     const that = this;
     this.dtOptions = {
@@ -56,7 +56,6 @@ export class ProductSpecificationComponent implements OnInit, OnDestroy {
       searching: true,
       serverSide: false,
       processing: false,
-    
     };
   }
   onDeleteItem(item: string) {

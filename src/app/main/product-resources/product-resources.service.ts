@@ -8,6 +8,7 @@ import { ICategory, IBrand } from '../models/cartegory.model';
 import {
   DeleteProductRequest,
   IProduct,
+  IProductDetails,
   IProductForAdd,
   IProductResponce,
   RenameProductRequest,
@@ -149,6 +150,18 @@ export class ProductResourcesService {
   getSpecification$(context: ISearchCriteria): Observable<any> {
     return this.http
       .post<ISpecification[]>(environment.serverUrl + this.specificationServiceRoute, context, this.httpOptions)
+      .pipe(
+        map((body: any) => body.result),
+        catchError(() => of('Error, could not load Specification from api'))
+      );
+  }
+
+  getProductDetails$(referenceId: string): Observable<any> {
+    return this.http
+      .get<IProductDetails[]>(
+        environment.serverUrl + this.productServiceRoute + '/' + referenceId + '/details',
+        this.httpOptions
+      )
       .pipe(
         map((body: any) => body.result),
         catchError(() => of('Error, could not load Specification from api'))

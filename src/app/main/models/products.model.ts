@@ -1,8 +1,9 @@
+import { ISpecificationAttribute } from "./specification.model";
+
 export class IProductResponce {
   result: IProduct[];
   totalCount: number;
 }
-
 
 export class IProduct {
   referenceId: string;
@@ -12,20 +13,32 @@ export class IProduct {
   isActive?: boolean;
 }
 
+export class IProductDetails {
+  referenceId: string;
+  editionReferenceId: string;
+  editionName: string;
+  editionAveragePrice: string;
+
+  specificationReferenceId: string;
+  specificationName: string;
+  specificationAveragePrice: string;
+
+  attributes: ISpecificationAttribute[];
+}
+
 export class IProductForAdd {
   name: string;
   brandName: string;
   categoryName: string;
 }
 
-export class DeleteProductRequest{
+export class DeleteProductRequest {
   referenceId: string;
   name: string;
 }
 
-export class RenameProductRequest{
+export class RenameProductRequest {
   referenceId: string;
   oldName: string;
   newName: string;
 }
-
