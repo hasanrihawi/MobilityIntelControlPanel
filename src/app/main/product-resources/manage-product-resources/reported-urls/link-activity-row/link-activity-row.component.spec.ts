@@ -8,9 +8,8 @@ describe('LinkActivityRowComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ LinkActivityRowComponent ]
-    })
-    .compileComponents();
+      declarations: [LinkActivityRowComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {

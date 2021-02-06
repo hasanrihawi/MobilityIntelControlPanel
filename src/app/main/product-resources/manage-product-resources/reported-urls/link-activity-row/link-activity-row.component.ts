@@ -4,8 +4,8 @@ import {
   IActivityDayStatusCount,
   ILinkActivityInfo,
 } from '@app/main/models/productResource.model';
-import { ProductResourcesService } from '../../product-resources.service';
 import { ISpecificationAttribute } from '@app/main/models/specification.model';
+import { ProductResourcesService } from '@app/main/product-resources/product-resources.service';
 
 @Component({
   selector: '[app-link-activity-row]',
@@ -16,7 +16,7 @@ export class LinkActivityRowComponent implements OnInit {
   @Input() linkActivityInfo: ILinkActivityInfo;
   @Input() showProductInfo: boolean;
   @Output() onDelete = new EventEmitter<string>();
-  constructor(private productResourcesService: ProductResourcesService) { }
+  constructor(private productResourcesService: ProductResourcesService) {}
   goodPosition: boolean = false;
   warnPosition: boolean = false;
   dangPosition: boolean = false;
@@ -73,7 +73,7 @@ export class LinkActivityRowComponent implements OnInit {
     return f;
   }
   reportLinkCommand(linkId: string) {
-    this.productResourcesService.sendLinkReport(linkId).subscribe(d => {
+    this.productResourcesService.sendLinkReport(linkId).subscribe((d) => {
       this.linkActivityInfo.isReported = true;
       this.linkActivityInfo.reportDate = new Date().toISOString();
     });

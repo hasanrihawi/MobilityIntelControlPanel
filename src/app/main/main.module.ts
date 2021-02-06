@@ -20,7 +20,6 @@ import { AddProductResourcesComponent } from './product-resources/add-product-re
 import { MainRoutingModule } from './main-routing.module';
 import { SelectModule } from 'ng-select';
 import { DiscoverSpecificationResourcesComponent } from './product-resources/discover-specification-resources/discover-specification-resources.component';
-import { LinkActivityRowComponent } from './product-resources/discover-specification-resources/link-activity-row/link-activity-row.component';
 import { ProductDefinitionComponent } from './product-definition/product-definition.component';
 import { ProductDefinitionRowComponent } from './product-definition/product-definition-row/product-definition-row.component';
 import { ProductSpecificationComponent } from './product-specification/product-specification.component';
@@ -51,6 +50,7 @@ import { NewAttributeValueComponentComponent } from './attributes/new-attribute-
 import { UrlsStatusComponent } from './product-resources/manage-product-resources/urls-status/urls-status.component';
 import { UrlStatusRowComponent } from './product-resources/manage-product-resources/urls-status/url-status-row/url-status-row.component';
 import { ProductdetailsRowComponent } from './product-specification/productdetails-spec-row/productdetails-row.component';
+import { LinkActivityRowComponent } from './product-resources/manage-product-resources/reported-urls/link-activity-row/link-activity-row.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
