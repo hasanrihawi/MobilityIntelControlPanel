@@ -264,10 +264,9 @@ export class ProductResourcesService {
   }
 
   getLinks$(context: ISearchCriteria) {
-    return this.http.post<ILinkInfoResponse>(environment.serverUrl + this.linksRoute, context, this.httpOptions).pipe(
-      map((body: any) => body),
-      catchError(() => of('Error, could not load categories from api'))
-    );
+    return this.http
+      .post<ILinkInfoResponse>(environment.serverUrl + this.linksRoute, context, this.httpOptions)
+      .pipe(map((body: ILinkInfoResponse) => body));
   }
 
   addSpecification(specificationRequest: ISpecificationRequest): Observable<ISpecification> {

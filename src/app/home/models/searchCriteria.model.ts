@@ -3,6 +3,7 @@ export class ISearchCriteria {
   skip: number;
   brandNames: string[];
   referenceId: string;
+  specificationReferenceId: string;
   categoryNames: string[];
   productName: string;
   editionName: string;
