@@ -36,23 +36,15 @@
   <span *ngIf="linkActivityInfo.status == 'Success'" class="text-success"> Success</span>
   <span *ngIf="linkActivityInfo.status != 'Success'" class="text-warning"> {{ linkActivityInfo.status }}</span>
 </td>
+
 <td style="cursor: pointer; width: 100px;">
   <div>
     <span class="" container="body" [ngbPopover]="popContent" placement="left">
-      <i class="fas fa-info-circle text-success"></i
-    ></span>
-    <span
-      [ngClass]="{ 'bg-success-lt': goodPosition, 'bg-warning-lt': warnPosition, 'bg-danger-lt': dangPosition }"
-      class="badge text-md"
-    >
-      {{ successStatusCount(linkActivityInfo.activityDayInfo.activityDayByStatus) }}
-    </span>
-    /
-    <span class="badge badge-primary text-uppercase">
-      {{ linkActivityInfo.activityDayInfo.count }}
+      <i class="fas fa-info-circle text-success"></i>
     </span>
   </div>
 </td>
+
 <td style="width: 100px;">
   <div class="item-except text-sm">
     <span>{{ linkActivityInfo.lastActivityDescription }}</span>

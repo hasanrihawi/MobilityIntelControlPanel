@@ -11,6 +11,13 @@ export class IProduct {
   brandName: string;
   categoryName: string;
   isActive?: boolean;
+  healthDetails: IKeyValue[];
+  healthFinalResult: number;
+}
+
+export class IKeyValue {
+  key: string;
+  value: number;
 }
 
 export class IProductDetails {

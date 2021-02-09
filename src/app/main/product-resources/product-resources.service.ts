@@ -138,6 +138,19 @@ export class ProductResourcesService {
       );
   }
 
+  getProductWithHealth$(context: ISearchCriteria): Observable<IProductResponce> {
+    return this.http
+      .post<IProductResponce>(
+        environment.serverUrl + this.productServiceRoute + '/FindProductsIncludingHealth',
+        context,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body),
+        catchError(() => of('Error, could not load Product from api'))
+      );
+  }
+
   getProductById$(productId: string) {
     return this.http
       .get<IProduct>(environment.serverUrl + this.productServiceRoute + '/' + productId, this.httpOptions)

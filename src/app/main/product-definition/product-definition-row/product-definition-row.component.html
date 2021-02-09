@@ -5,11 +5,41 @@
     <span class="category_color">{{ value.categoryName }}</span>
   </div>
 </td>
-<td>
+<td style="padding-left: 0px;">
   <span class="text-success"> Activated</span>
   <!-- <span *ngIf="value.isActive" class="text-success"> Activated</span>
     <span *ngIf="!value.isActive" class="text-danger"> Not Active</span> -->
 </td>
+
+<td style="width: 200px; padding-left: 0px;">
+  <ngb-progressbar
+    *ngIf="value.healthFinalResult >= 0 && value.healthFinalResult <= 65"
+    type="danger"
+    [value]="value.healthFinalResult"
+    >{{ value.healthFinalResult }}</ngb-progressbar
+  >
+  <ngb-progressbar
+    *ngIf="value.healthFinalResult > 65 && value.healthFinalResult <= 90"
+    type="warning"
+    [value]="value.healthFinalResult"
+    >{{ value.healthFinalResult }}</ngb-progressbar
+  >
+  <ngb-progressbar
+    *ngIf="value.healthFinalResult > 90 && value.healthFinalResult <= 100"
+    type="success"
+    [value]="value.healthFinalResult"
+    >{{ value.healthFinalResult }}</ngb-progressbar
+  >
+</td>
+
+<td style="cursor: pointer; width: 100px;">
+  <div>
+    <span class="" container="body" [ngbPopover]="popContent" placement="left">
+      <i class="fas fa-info-circle text-success"></i>
+    </span>
+  </div>
+</td>
+
 <td style="max-width: 40px;">
   <div class="row row-sm">
     <div class="col-12 center">
@@ -22,12 +52,18 @@
   </div>
 </td>
 <td style="max-width: 40px;">
-  <div  class="btn-group sideDropdown ml-2" ngbDropdown placement="bottom"
-    container="body" role="group" aria-label="Button group with nested dropdown">
+  <div
+    class="btn-group sideDropdown ml-2"
+    ngbDropdown
+    placement="bottom"
+    container="body"
+    role="group"
+    aria-label="Button group with nested dropdown"
+  >
     <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
     <div class="dropdown-menu" ngbDropdownMenu>
-      <a (click)="rename(content)"  ngbDropdownItem>Rename</a>
-      <a (click)="deleteProduct(deleteModal)"   ngbDropdownItem>Delete</a>
+      <a (click)="rename(content)" ngbDropdownItem>Rename</a>
+      <a (click)="deleteProduct(deleteModal)" ngbDropdownItem>Delete</a>
     </div>
   </div>
 </td>
@@ -42,16 +78,33 @@
   <div class="modal-body">
     <form>
       <div class="form-group">
-        <label style="color:black" for="oldName">You are about to change a product name, this action can't be undo, to approve it please enter the old name</label>
-        <label style="color:black" for="oldName">Old Name</label>
+        <label style="color: black;" for="oldName"
+          >You are about to change a product name, this action can't be undo, to approve it please enter the old
+          name</label
+        >
+        <label style="color: black;" for="oldName">Old Name</label>
         <div class="input-group">
-          <input style="color:black"  id="oldName" class="form-control" [(ngModel)]="oldProductName" placeholder="Old Name" name="oldName"  >
+          <input
+            style="color: black;"
+            id="oldName"
+            class="form-control"
+            [(ngModel)]="oldProductName"
+            placeholder="Old Name"
+            name="oldName"
+          />
         </div>
       </div>
       <div class="form-group">
-        <label style="color:black" for="newName">New Name</label>
+        <label style="color: black;" for="newName">New Name</label>
         <div class="input-group">
-          <input style="color:black"  id="newName" class="form-control" [(ngModel)]="newProductName" placeholder="New Name" name="newName"  >
+          <input
+            style="color: black;"
+            id="newName"
+            class="form-control"
+            [(ngModel)]="newProductName"
+            placeholder="New Name"
+            name="newName"
+          />
         </div>
       </div>
     </form>
@@ -71,10 +124,20 @@
   <div class="modal-body">
     <form>
       <div class="form-group">
-        <label style="color:black" for="oldName">You are about to Delete a product and all it's specs and links, this action can't be undo, to approve it please enter the product name</label>
-        <label style="color:black" for="oldName">Product Name</label>
+        <label style="color: black;" for="oldName"
+          >You are about to Delete a product and all it's specs and links, this action can't be undo, to approve it
+          please enter the product name</label
+        >
+        <label style="color: black;" for="oldName">Product Name</label>
         <div class="input-group">
-          <input style="color:black"  id="oldName" class="form-control"  [(ngModel)]="productName" placeholder="Product Name" name="productName"  >
+          <input
+            style="color: black;"
+            id="oldName"
+            class="form-control"
+            [(ngModel)]="productName"
+            placeholder="Product Name"
+            name="productName"
+          />
         </div>
       </div>
     </form>
@@ -84,3 +147,15 @@
   </div>
 </ng-template>
 
+<ng-template #popContent>
+  <div class="row row-sm" style="width: 500px;">
+    <div class="col">
+      <table>
+        <tr *ngFor="let i of value.healthDetails">
+          <td style="width: 450px;">{{ i.key }}</td>
+          <td style="width: 50px;">{{ i.value }}%</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</ng-template>
