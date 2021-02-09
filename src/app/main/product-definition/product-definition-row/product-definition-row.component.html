@@ -16,19 +16,19 @@
     *ngIf="value.healthFinalResult >= 0 && value.healthFinalResult <= 65"
     type="danger"
     [value]="value.healthFinalResult"
-    >{{ value.healthFinalResult }}</ngb-progressbar
+    >{{ value.healthFinalResult }}%</ngb-progressbar
   >
   <ngb-progressbar
     *ngIf="value.healthFinalResult > 65 && value.healthFinalResult <= 90"
     type="warning"
     [value]="value.healthFinalResult"
-    >{{ value.healthFinalResult }}</ngb-progressbar
+    >{{ value.healthFinalResult }}%</ngb-progressbar
   >
   <ngb-progressbar
     *ngIf="value.healthFinalResult > 90 && value.healthFinalResult <= 100"
     type="success"
     [value]="value.healthFinalResult"
-    >{{ value.healthFinalResult }}</ngb-progressbar
+    >{{ value.healthFinalResult }}%</ngb-progressbar
   >
 </td>
 
