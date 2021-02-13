@@ -9,10 +9,9 @@ import { AuthModule } from '@app/auth';
 import { ShellComponent } from './shell.component';
 import { HeaderComponent } from './header/header.component';
 import { AsideComponent } from './aside/aside.component';
-import { PagesModule } from '@app/pages/pages.module';
 
 @NgModule({
-  imports: [CommonModule, TranslateModule, NgbModule, AuthModule, I18nModule, RouterModule, PagesModule],
+  imports: [CommonModule, TranslateModule, NgbModule, AuthModule, I18nModule, RouterModule],
   declarations: [HeaderComponent, AsideComponent, ShellComponent],
 })
 export class ShellModule {}

@@ -10,8 +10,8 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ISpecification } from '@app/main/models/specification.model';
-import { ISearchCriteria } from '@app/home/models/searchCriteria.model';
 import { ILinkInfo, ILinkInfoResponse } from '@app/main/models/productResourceInfo.model';
+import { ISearchCriteria } from '@app/main/models/searchResponse.model';
 
 @Component({
   selector: 'app-discover-specification-resources',

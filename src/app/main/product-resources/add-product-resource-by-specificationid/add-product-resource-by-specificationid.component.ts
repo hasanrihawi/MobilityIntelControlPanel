@@ -6,7 +6,6 @@ import { IProduct } from '@app/main/models/products.model';
 import { ISpecification } from '@app/main/models/specification.model';
 import { IProvider } from '@app/main/models/provider.model';
 import { ProductResourcesService } from '../product-resources.service';
-import { IFilterSelected } from '@app/home/models/attributes.model';
 import { IOption } from 'ng-select';
 import { map, finalize } from 'rxjs/operators';
 import { isSyntheticPropertyOrListener } from '@angular/compiler/src/render3/util';

@@ -3,7 +3,6 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { retry, catchError, retryWhen, take, delay, concatMap, shareReplay, map } from 'rxjs/operators';
 import { environment } from '@env/environment';
-import { PersonalInfo, BusinessInfo } from '@app/home/models/profile.model';
 import { ICategory, IBrand } from '../models/cartegory.model';
 import {
   DeleteProductRequest,
@@ -17,7 +16,6 @@ import { ISpecification, ISpecificationRequest } from '../models/specification.m
 import { IProvider } from '../models/provider.model';
 import { ISearchCriteria } from '../models/searchResponse.model';
 import { IProductResourceRequest, ILinkActivityInfoResponse, ILinkActivityInfo } from '../models/productResource.model';
-import { IReportedLinkActivityInfoResponse } from '../models/reportedActivityLinks.model';
 import { IEdition } from '../models/editions.model';
 import { ILinkInfoResponse } from '../models/productResourceInfo.model';
 import { IAttribute, IAttributeForAdd, IAttributeValueItem } from '../models/attribute.model';
@@ -352,5 +350,14 @@ export class ProductResourcesService {
         this.httpOptions
       )
       .pipe(map((body: any) => body));
+  }
+
+  approveLink(linkId:string){
+    return this.http
+    .post<IProduct>(environment.serverUrl + this.linksRoute + '/' + linkId + '/ForceRead', {}, this.httpOptions)
+    .pipe(
+      map((body: any) => body),
+      catchError(() => of('Error, could not load Product from api'))
+    );
   }
 }

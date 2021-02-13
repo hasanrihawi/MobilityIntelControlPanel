@@ -8,6 +8,7 @@ export class ILinkInfo {
   brandName: string;
   categoryName: string;
   referenceId: string;
+  forceRead:boolean;
   linkReferenceId: string;
   specificationReferenceId: string;
   providerName: string;

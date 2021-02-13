@@ -1,4 +1,4 @@
-<td class="d-none">{{ linkInfo.linkReferenceId }}</td>
+<td class="d-none">{{ linkInfo.referenceId }}</td>
 <td [ngClass]="{ removedRow: isDeleted }" *ngIf="showProductInfo">
   <span class="item-title text-color text-sm">{{ getProductName(linkInfo.specificationName) }}</span>
 
@@ -12,10 +12,8 @@
     <span class="category_color">{{ getSpecValues(linkInfo.specificationName) }}</span>
   </div>
 </td>
-<td
-  [ngClass]="{ removedRow: isDeleted }"
-  style="max-width: 300px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"
->
+<td [ngClass]="{ removedRow: isDeleted }"
+  style="max-width: 300px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
   <div class="item-except text-sm">
     <span class="brand_color"> {{ linkInfo.providerName }}</span>
     <a [attr.href]="linkInfo.url" target="_blank"><i class="fas fa-external-link-alt"></i></a>
@@ -62,32 +60,24 @@
 
 <td>
   <div *ngIf="proceesed" class="loading"></div>
-  <div
-    *ngIf="!isDeleted && !proceesed"
-    class="btn-group sideDropdown ml-2"
-    ngbDropdown
-    container="body"
-    role="group"
-    aria-label="Button group with nested dropdown"
-  >
+  <div *ngIf="!isDeleted && !proceesed" class="btn-group sideDropdown ml-2" ngbDropdown container="body" role="group"
+    aria-label="Button group with nested dropdown">
     <a ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
     <div class="dropdown-menu" ngbDropdownMenu>
+      <button [swal]="approveRead" *ngIf="showApproveLink()"  ngbDropdownItem>
+        Approve Link
+      </button>
+      <swal #approveRead title="Is this a valid price?" text="you are approving that price is correct, it's status will be changed after the next iteration period of reading this link" icon="question"
+        [showCancelButton]="true" [focusCancel]="true" (confirm)="approveLink()">
+      </swal>
       <button
         [routerLink]="['/ReplaceResource', { id: linkInfo.referenceId, specId: linkInfo.specificationReferenceId }]"
-        ngbDropdownItem
-      >
+        ngbDropdownItem>
         Replace Link
       </button>
       <button [swal]="deleteSwal" ngbDropdownItem>Delete</button>
-      <swal
-        #deleteSwal
-        title="This Link Will Be Deleted"
-        text="you'll not be able undone"
-        icon="question"
-        [showCancelButton]="true"
-        [focusCancel]="true"
-        (confirm)="deleteSpec(linkInfo.linkReferenceId)"
-      >
+      <swal #deleteSwal title="This Link Will Be Deleted" text="you'll not be able undone" icon="question"
+        [showCancelButton]="true" [focusCancel]="true" (confirm)="deleteSpec(linkInfo.referenceId)">
       </swal>
     </div>
   </div>

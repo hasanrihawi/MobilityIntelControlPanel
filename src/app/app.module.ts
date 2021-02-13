@@ -13,7 +13,6 @@ import { AuthModule } from '@app/auth';
 import { ShellModule } from './shell/shell.module';
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
-import { PagesModule } from './pages/pages.module';
 import { CookieService } from 'ngx-cookie-service';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -33,7 +32,6 @@ import { SnotifyModule, SnotifyService, ToastDefaults } from 'ng-snotify';
     CoreModule,
     SharedModule,
     ShellModule,
-    PagesModule,
     MainModule,
     NgxSpinnerModule,
     NgsRevealModule,

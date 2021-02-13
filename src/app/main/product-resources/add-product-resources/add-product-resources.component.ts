@@ -5,7 +5,6 @@ import { Observable } from 'rxjs';
 import { IProduct, IProductResponce } from '@app/main/models/products.model';
 import { ISpecification, ISpecificationAttribute, ISpecificationRequest } from '@app/main/models/specification.model';
 import { ProductResourcesService } from '../product-resources.service';
-import { IFilterSelected } from '@app/home/models/attributes.model';
 import { IOption } from 'ng-select';
 import { map, finalize, tap, retry } from 'rxjs/operators';
 import { isSyntheticPropertyOrListener } from '@angular/compiler/src/render3/util';

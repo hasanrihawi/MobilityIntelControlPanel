@@ -12,7 +12,7 @@ export class LinkInfoRowComponent implements OnInit {
   @Input() linkInfo: ILinkInfo;
   @Input() showProductInfo: boolean;
   @Output() onDelete = new EventEmitter<string>();
-  constructor(private productResourcesService: ProductResourcesService) {}
+  constructor(private productResourcesService: ProductResourcesService) { }
   goodPosition: boolean = false;
   warnPosition: boolean = false;
   dangPosition: boolean = false;
@@ -29,11 +29,27 @@ export class LinkInfoRowComponent implements OnInit {
       this.proceesed = false;
     });
   }
-  ngOnInit(): void {}
+  ngOnInit(): void { 
+    if(this.linkInfo.forceRead && this.linkInfo.lastStatus=="Failed_PriceOutOfRange"){
+      this.linkInfo.lastStatus = "Approved";
+    }
+  }
   showErrorDetails: boolean = false;
 
   getProductName(name: string) {
     return name.split(':')[0];
+  }
+  approveLink() {
+    console.log(this.linkInfo);
+    this.productResourcesService.approveLink(this.linkInfo.referenceId).subscribe(h => {
+      this.linkInfo.lastStatus= "Approved"
+    });
+  }
+  showApproveLink() {
+    if (this.linkInfo.lastStatus == "Failed_PriceOutOfRange") {
+      return true;
+    } else
+      return false;
   }
   getSpecValues(name: string) {
     return name.split(':')[1];
